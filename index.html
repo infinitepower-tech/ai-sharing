@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>无限电 AI 交流分享会 · 把 AI 带入生活</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#F3F0E8;--bg2:#EAE5D8;--ink:#141414;--mut:#77746c;--y:#F6C21C;--y2:#FFD84A;--gold:#EDBA3C;
+  --c:#29E0F5;--c2:#7CF3FF;--dark:#0E0F12;--dark2:#17191e;--navy:#172540;
+  --zh:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --en:'Oxanium','Noto Sans SC','PingFang SC',sans-serif;
+  --mono:'JetBrains Mono','SFMono-Regular',Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#050608;overflow:hidden;font-family:var(--zh);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#06070a}
+img{display:block;user-select:none;-webkit-user-drag:none}
+.abs{position:absolute}
+.en{font-family:var(--en)}
+
+/* ---------------- space + camera ---------------- */
+#space{position:absolute;inset:0}
+#cam3d{position:absolute;inset:0;transform-origin:50% 50%}
+#world{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
+.frame{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;border-radius:20px;
+  box-shadow:0 50px 140px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07)}
+.frame.light{background:radial-gradient(circle at 1px 1px,rgba(20,20,20,.08) 1.2px,transparent 1.3px) 0 0/34px 34px,
+  radial-gradient(circle at 96% 2%,rgba(255,226,122,.5),transparent 32%),radial-gradient(circle at 3% 104%,rgba(185,243,251,.6),transparent 35%),var(--bg)}
+.frame.dark{color:#f4f1e9;background:radial-gradient(ellipse at 50% 120%,#2a2410 0%,transparent 55%),radial-gradient(ellipse at 88% -10%,#0d3a44 0%,transparent 50%),var(--dark)}
+.frame.navy{color:#f4f1e9;background:radial-gradient(ellipse at 15% 0%,#24406e 0%,transparent 55%),radial-gradient(ellipse at 90% 110%,#3a3212 0%,transparent 50%),#121d33}
+.frame.dark::before,.frame.navy::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/60px 60px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 50%,#000 30%,transparent 80%)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-10px;height:480px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;pointer-events:none;
+  background:linear-gradient(rgba(246,194,28,.32) 2px,transparent 2px) 0 0/100% 70px,linear-gradient(90deg,rgba(41,224,245,.25) 2px,transparent 2px) 0 0/90px 100%;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 85%);mask-image:linear-gradient(to top,#000 10%,transparent 85%);animation:floor 3s linear infinite}
+@keyframes floor{to{background-position:0 70px,0 0}}
+/* portal = a live picture-in-picture of the next slide */
+.portal{position:absolute;border-radius:14px;box-shadow:0 0 0 3px rgba(41,224,245,.85),0 0 40px 6px rgba(41,224,245,.45),0 24px 60px rgba(0,0,0,.5);cursor:pointer}
+.portal::after{content:"";position:absolute;inset:-14px;border-radius:22px;border:2px solid rgba(41,224,245,.6);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{opacity:.9;transform:scale(.96)}to{opacity:0;transform:scale(1.12)}}
+
+/* ---------------- shared bits ---------------- */
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font:700 24px/1 var(--en);letter-spacing:.16em}
+.eyebrow b{background:var(--ink);color:var(--y);padding:8px 14px;border-radius:6px;letter-spacing:.08em}
+.dark .eyebrow b,.navy .eyebrow b{background:var(--y);color:var(--ink)}
+.h1{font-weight:900;font-size:84px;line-height:1.14;letter-spacing:-.01em}
+.sub{font-size:30px;color:var(--mut);font-weight:500;line-height:1.5}
+.dark .sub,.navy .sub{color:#a9a49a}
+.y{color:var(--y)}.c{color:var(--c)}
+.mark{position:relative;display:inline-block;z-index:0}
+.mark::before{content:"";position:absolute;left:-6px;right:-6px;bottom:.08em;height:.36em;background:var(--y);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease) .4s}
+.here .mark::before,.static .mark::before,.mark.on::before{transform:scaleX(1)}
+.bubble{position:absolute;background:#fff;color:var(--ink);font-weight:700;font-size:26px;line-height:1.35;padding:18px 24px;border-radius:22px;box-shadow:0 14px 40px rgba(0,0,0,.14),0 0 0 3px var(--ink) inset;white-space:nowrap}
+.bubble::after{content:"";position:absolute;width:26px;height:26px;background:#fff;box-shadow:3px 3px 0 0 var(--ink);transform:rotate(45deg)}
+.bubble.bl::after{left:42px;bottom:-11px}.bubble.br::after{right:42px;bottom:-11px}
+.bot{position:absolute}.bot img{width:100%;height:auto}
+.bot .lid{position:absolute;background:#04161c;border-radius:40%;transform:scaleY(0);transform-origin:50% 0;animation:lid 4.6s infinite}
+@keyframes lid{0%,92%,100%{transform:scaleY(0)}95%{transform:scaleY(1)}}
+.bob{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+.ic svg{width:100%;height:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;font-weight:700;font-size:22px}
+.foot{font-size:18px;color:var(--mut)}.dark .foot,.navy .foot{color:#7f7a70}
+.shine{overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 48%,rgba(124,243,255,.3) 52%,transparent 62%);background-size:260% 100%;background-position:160% 0;pointer-events:none;mix-blend-mode:overlay}
+.here .shine::after{animation:sheen 2.2s ease-in-out .6s}
+@keyframes sheen{to{background-position:-120% 0}}
+/* case header */
+.ctag{font:800 22px/1 var(--en);letter-spacing:.24em;color:var(--y)}
+.ctitle{font-size:72px;font-weight:900;line-height:1.1;margin-top:14px}
+.say{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:16px 24px;border-radius:16px;background:rgba(246,194,28,.1);box-shadow:0 0 0 1.5px rgba(246,194,28,.55) inset;font-size:28px;font-weight:700;color:#fff}
+.say b{font:800 16px/1 var(--en);letter-spacing:.18em;background:var(--y);color:#111;padding:8px 10px;border-radius:6px;white-space:nowrap}
+.light .say{color:var(--ink);background:rgba(246,194,28,.18);box-shadow:0 0 0 2px var(--y) inset}
+.steps{display:flex;flex-direction:column;gap:14px}
+.stp{display:flex;align-items:center;gap:18px;font-size:26px;font-weight:700;opacity:.35;transform:translateX(-8px);transition:.6s var(--ease)}
+.stp i{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 18px/1 var(--en);font-style:normal;background:rgba(255,255,255,.08);color:#ddd;box-shadow:0 0 0 1.5px rgba(255,255,255,.2) inset;transition:.5s}
+.stp em{font-style:normal;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid rgba(41,224,245,.6);border-radius:6px;padding:3px 7px;margin-left:4px}
+.stp.on{opacity:1;transform:none}
+.stp.on i{background:var(--y);color:#111;box-shadow:0 0 20px rgba(246,194,28,.5)}
+.static .stp{opacity:1;transform:none}.static .stp i{background:var(--y);color:#111}
+.win{border-radius:16px;overflow:hidden;background:#111;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.win .tb{height:38px;background:#1c1e23;display:flex;align-items:center;gap:8px;padding:0 16px;font-size:16px;color:#aaa;font-weight:700}
+.win .tb i{width:12px;height:12px;border-radius:50%;background:#555}.win .tb i:nth-child(1){background:#ff5f57}.win .tb i:nth-child(2){background:#febc2e}.win .tb i:nth-child(3){background:#28c840}
+.win .tb span{margin-left:10px}
+.win img{width:100%}
+.callout{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#111;background:var(--y);padding:10px 16px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(10px) scale(.9);transition:.5s var(--ease);white-space:nowrap}
+.callout::before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--y);box-shadow:0 0 0 6px rgba(246,194,28,.35);animation:pulse 1.6s infinite}
+.callout.dl::before{left:-30px;top:50%;margin-top:-9px}.callout.dr::before{right:-30px;top:50%;margin-top:-9px}.callout.dt::before{left:50%;margin-left:-9px;top:-30px}.callout.db::before{left:50%;margin-left:-9px;bottom:-30px}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(246,194,28,0)}}
+.callout.on,.static .callout{opacity:1;transform:none}
+
+/* ---------------- F0 cover ---------------- */
+#f0 .logo{left:120px;top:92px;width:420px;height:88px}
+#f0 .logo .em{position:absolute;left:0;top:0;width:88px;height:88px;background:#141414;border-radius:50%}
+#f0 .logo .wm{position:absolute;left:0;top:0;width:420px;clip-path:inset(0 0 0 24%)}
+#f0 .tag{left:120px;top:236px;display:flex;gap:14px}
+#f0 .tag span{font-weight:700;font-size:24px;background:var(--y);padding:10px 18px;border-radius:6px}
+#f0 .tag span:nth-child(2){background:var(--ink);color:var(--y)}
+#f0 .tag span:nth-child(3){background:transparent;box-shadow:0 0 0 2.5px var(--ink) inset}
+#f0 .title{left:112px;top:300px;font-weight:900;font-size:158px;line-height:1.06;letter-spacing:-.02em}
+#f0 .title .ai{font-family:var(--en);font-weight:800;position:relative;display:inline-block}
+#f0 .title .ai::after{content:"";position:absolute;right:-30px;top:18px;width:26px;height:26px;background:var(--c);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:twinkle 2s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.4) rotate(90deg);opacity:.5}}
+#f0 .slogan{left:120px;top:660px;font-size:64px;font-weight:900}
+#f0 .slogan small{font:700 22px/1 var(--en);letter-spacing:.3em;color:var(--mut);display:block;margin-top:26px}
+#f0 .start{left:120px;top:850px;font:800 26px/1 var(--en);letter-spacing:.3em;display:flex;align-items:center;gap:16px}
+#f0 .start i{display:inline-block;border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#f0 .poster{left:1146px;top:112px;width:660px;border-radius:20px;overflow:hidden;box-shadow:-30px 40px 90px rgba(20,20,20,.3),0 0 0 8px #fff}
+#f0 .poster img{width:100%}
+#f0 .chipx{display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:16px;background:rgba(14,15,18,.85);color:#dffbff;font-weight:700;font-size:22px;box-shadow:0 0 0 1.5px rgba(41,224,245,.7) inset,0 0 30px rgba(41,224,245,.35)}
+#f0 .chipx svg{width:26px;height:26px;color:var(--c)}
+
+/* ---------------- F1 ---------------- */
+#f1 .hd{left:120px;top:110px}
+#f1 .phone{left:200px;top:290px;width:620px;height:700px;border-radius:44px;background:#1a1c21;box-shadow:0 0 0 10px #2a2d33,0 50px 120px rgba(0,0,0,.6);padding:40px 34px;transition:transform 1s var(--ease)}
+#f1 .phone .ph{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:#ddd;padding-bottom:22px;border-bottom:1px solid #2e3138}
+#f1 .phone .ph i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4d8bff,#29e0f5)}
+#f1 .bub{max-width:460px;margin-top:34px;padding:22px 26px;border-radius:24px;font-size:28px;line-height:1.55}
+#f1 .bub.me{margin-left:auto;background:var(--y);color:#111;border-bottom-right-radius:6px;font-weight:700}
+#f1 .bub.ai{background:#2a2d34;color:#eee;border-bottom-left-radius:6px;min-height:150px}
+#f1 .phone .lab{position:absolute;left:0;right:0;top:-70px;text-align:center;font-size:30px;font-weight:900;color:#a9a49a;opacity:0;transition:.6s}
+#f1 .q0{left:960px;top:360px;width:860px;transition:.7s var(--ease)}
+#f1 .q0 .big{font-size:96px;font-weight:900;line-height:1.2}
+#f1 .q0 p{font-size:44px;font-weight:700;margin-top:40px;color:#bdb8ad;line-height:1.5}
+#f1 .q1{left:940px;top:230px;width:900px;opacity:0;transform:translateX(60px);transition:.8s var(--ease) .15s}
+#f1 .q1 .big{font-size:64px;font-weight:900;line-height:1.25}
+#f1 .pipe{display:flex;align-items:center;gap:0;margin-top:46px}
+#f1 .pipe div{flex:none;text-align:center;width:170px}
+#f1 .pipe div i{display:grid;place-items:center;width:96px;height:96px;margin:0 auto;border-radius:26px;background:var(--y);color:#111}
+#f1 .pipe div i svg{width:50px;height:50px}
+#f1 .pipe div b{display:block;font-size:24px;margin-top:14px}
+#f1 .pipe s{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--y) 0 10px,transparent 10px 18px);margin-top:-40px;text-decoration:none}
+#f1 .eg{margin-top:56px;padding:28px 32px;border-radius:22px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
+#f1 .eg .q{font-size:28px;font-weight:700}
+#f1 .eg .q span{color:var(--y)}
+#f1 .eg .outs{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap}
+#f1 .eg .outs span{font-size:24px;font-weight:700;padding:10px 18px;border-radius:12px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 1.5px rgba(43,217,160,.5) inset}
+#f1.st1 .phone{transform:translate(-60px,40px) scale(.78)}
+#f1.st1 .phone .lab{opacity:1}
+#f1.st1 .q0{opacity:0;transform:translateX(-40px)}
+#f1.st1 .q1{opacity:1;transform:none}
+#f1 .tl{left:120px;top:110px;transition:.6s}
+#f1 .tl2{left:120px;top:110px;opacity:0;transition:.6s}
+#f1.st1 .tl{opacity:0}#f1.st1 .tl2{opacity:1}
+
+/* ---------------- F2 car ---------------- */
+#f2 .hd{left:120px;top:130px}
+#f2 .car{left:570px;top:380px;width:790px;height:385px}
+#f2 .car svg{width:100%;height:100%;overflow:visible}
+#f2 .part{transition:.6s}
+#f2 .glowp{opacity:0;transition:.6s}
+#f2.st1 .g1,#f2.st2 .g2,#f2.st3 .g3,#f2.st4 .g4{opacity:1}
+.lay{position:absolute;width:420px;height:300px;border-radius:24px;padding:28px 30px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset;opacity:.28;transform:scale(.96);transition:.7s var(--ease)}
+.lay .k{display:flex;align-items:center;gap:14px}
+.lay .k i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--lc);color:#111;box-shadow:0 0 30px color-mix(in srgb,var(--lc) 50%,transparent)}
+.lay .k small{display:block;font:700 16px/1 var(--en);letter-spacing:.2em;color:var(--lc)}
+.lay h4{font-size:34px;white-space:nowrap;font-weight:900;margin-top:4px}
+.lay h4 span{color:var(--lc)}
+.lay p{font-size:23px;line-height:1.55;color:#cfd6e4;margin-top:16px}
+.lay .ex{position:absolute;left:30px;bottom:24px;font-size:18px;font-weight:700;color:#8fa0bf}
+#f2.st1 .l1,#f2.st2 .l2,#f2.st3 .l3,#f2.st4 .l4{opacity:1;transform:none;box-shadow:0 0 0 2.5px var(--lc) inset,0 0 50px color-mix(in srgb,var(--lc) 30%,transparent)}
+#f2.st2 .l1,#f2.st3 .l1,#f2.st3 .l2,#f2.st4 .l1,#f2.st4 .l2,#f2.st4 .l3{opacity:.85;transform:none}
+.static#f2 .lay,.static .lay{opacity:1;transform:none}
+#f2 .sum{left:120px;top:980px;width:1680px;text-align:center;font-size:27px;font-weight:700;color:#cfd6e4;opacity:0;transition:.8s}
+#f2.st4 .sum{opacity:1}
+#f2 .sum b{color:var(--y)}
+
+/* ---------------- F3 models ---------------- */
+#f3 .hd{left:120px;top:120px}
+.camp{position:absolute;top:290px;width:820px;height:560px;border-radius:30px;padding:34px 36px}
+.camp.w{left:120px;background:#fff;box-shadow:0 20px 60px rgba(30,25,10,.08)}
+.camp.e{left:980px;background:var(--ink);color:#fff}
+.camp h3{font-size:40px;font-weight:900;display:flex;align-items:center;gap:14px}
+.camp h3 small{font:700 18px/1 var(--en);letter-spacing:.2em;color:var(--mut)}
+.camp.e h3 small{color:#8b877e}
+.eng{display:flex;align-items:center;gap:20px;margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--bg)}
+.camp.e .eng{background:#1f2228}
+.eng .av{flex:none;width:72px;height:72px;border-radius:20px;display:grid;place-items:center;font:800 22px/1 var(--en);color:#fff;background:var(--hc)}
+.eng .av.zh{font:900 26px/1 var(--zh)}
+.eng b{font-size:30px;font-weight:900}
+.eng b small{font-size:18px;font-weight:600;color:var(--mut);margin-left:10px}
+.camp.e .eng b small{color:#8b877e}
+.eng p{font-size:22px;color:#555;margin-top:4px}
+.camp.e .eng p{color:#bbb}
+.camp.e .eng.sm{padding:12px 18px;margin-top:14px}
+.camp.e .eng.sm .av{width:60px;height:60px}
+#f3 .vs{left:922px;top:530px;width:76px;height:76px;border-radius:50%;background:var(--y);display:grid;place-items:center;font:800 28px/1 var(--en);box-shadow:0 0 0 8px var(--bg);z-index:2}
+#f3 .notes{left:120px;top:880px;width:1680px;display:flex;gap:30px}
+#f3 .notes div{flex:1;padding:20px 26px;border-radius:20px;font-size:25px;font-weight:700;background:rgba(246,194,28,.2);box-shadow:0 0 0 2px var(--y) inset;display:flex;gap:14px;align-items:center;line-height:1.45}
+#f3 .notes div span{font-size:36px}
+
+
+
+/* ===== shared pop-in ===== */
+.here .pop{animation:popin .8s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes popin{from{opacity:0;translate:0 24px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+.static .pop{animation:none!important}
+.lvb{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:40px;font-size:20px;font-weight:700;color:#ddd;background:rgba(255,255,255,.06);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
+.lvb b{font-size:20px;font-weight:900;padding:6px 14px;border-radius:30px;color:#0b2a1f;background:#3ff0a8;box-shadow:0 0 22px rgba(63,240,168,.45)}
+.lvb span{color:#3ff0a8;letter-spacing:2px}.lvb em{font-style:normal;font:700 17px/1 var(--zh);color:#a9a49a}
+.lvb.j b{background:#9B8CFF;color:#120c33;box-shadow:0 0 22px rgba(155,140,255,.5)}.lvb.j span{color:#b9adff}
+.case .col{left:100px}
+.tool{margin-top:26px;font-size:21px;color:#a9a49a;font-weight:600}
+
+/* ===== F3 models v3 ===== */
+.eng2{position:absolute;top:300px;width:820px;height:470px;border-radius:32px;padding:36px 40px;background:#fff;overflow:hidden;
+  box-shadow:0 0 0 2.5px color-mix(in srgb,var(--hc) 55%,transparent) inset,0 30px 80px rgba(30,25,10,.12)}
+.eng2 .glow{position:absolute;right:-120px;top:-140px;width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--hc) 30%,transparent),transparent 65%);animation:breath 4s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.15);opacity:.7}}
+.eng2 .top{display:flex;align-items:center;gap:22px;position:relative}
+.eng2 .av{width:104px;height:104px;border-radius:28px;background:var(--hc);color:#fff;display:grid;place-items:center;font:800 32px/1 var(--en);box-shadow:0 14px 36px color-mix(in srgb,var(--hc) 45%,transparent)}
+.eng2 b{font-size:66px;font-weight:900;display:block;line-height:1}
+.eng2 small{font:700 20px/1 var(--en);color:var(--mut)}
+.eng2 .tag{margin-left:auto;align-self:flex-start;font-size:24px;font-weight:900;color:#fff;background:var(--hc);padding:10px 18px;border-radius:12px}
+.eng2 ul{list-style:none;margin-top:30px;position:relative}
+.eng2 li{font-size:30px;line-height:1.75;font-weight:700;color:#2a2a2a;padding-left:34px;position:relative}
+.eng2 li::before{content:"";position:absolute;left:2px;top:20px;width:14px;height:14px;border-radius:4px;background:var(--hc)}
+.eng2 .fit{position:absolute;left:40px;right:40px;bottom:32px;display:flex;align-items:center;gap:12px;padding-top:22px;border-top:2px dashed #e6e1d4}
+.eng2 .fit em{font-style:normal;font-size:20px;font-weight:700;color:var(--mut);margin-right:6px}
+.eng2 .fit span{font-size:22px;font-weight:800;padding:8px 16px;border-radius:10px;background:color-mix(in srgb,var(--hc) 14%,#fff);color:color-mix(in srgb,var(--hc) 75%,#000)}
+.others{left:120px;top:800px;width:1680px;display:flex;align-items:center;gap:14px}
+.others .ol{font-size:22px;font-weight:700;color:var(--mut);margin-right:6px}
+.oc{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:40px;background:rgba(255,255,255,.75);box-shadow:0 0 0 1.5px rgba(20,20,20,.08) inset;font-size:20px;color:#666}
+.oc i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 16px/1 var(--zh);font-style:normal}
+.oc b{font-size:21px;color:#333;font-weight:800}
+.notes2{left:120px;top:900px;width:1680px;display:flex;gap:24px}
+.notes2 span{flex:1;padding:18px 24px;border-radius:18px;font-size:23px;font-weight:700;background:rgba(246,194,28,.18);box-shadow:0 0 0 2px var(--y) inset}
+
+/* ===== hub v2 ===== */
+.lane{position:absolute;left:120px;width:200px;border-radius:24px;padding:26px 24px}
+.lane b{font:800 18px/1 var(--en);letter-spacing:.2em;padding:7px 10px;border-radius:6px}
+.lane h4{font-size:42px;font-weight:900;margin-top:16px}
+.lane p{font-size:20px;line-height:1.5;color:#bdb8ad;margin-top:10px}
+.lane.z{top:282px;height:253px;background:rgba(63,240,168,.08);box-shadow:0 0 0 2px rgba(63,240,168,.6) inset}
+.lane.z b{background:#3ff0a8;color:#0b2a1f}.lane.z h4{color:#3ff0a8}
+.lane.j{top:652px;height:186px;background:rgba(155,140,255,.1);box-shadow:0 0 0 2px rgba(155,140,255,.65) inset;padding-top:20px}
+.lane.j b{background:#9B8CFF;color:#120c33}.lane.j h4{color:#b9adff;margin-top:10px;font-size:38px}
+.lane.j p{margin-top:6px}
+.stair{left:150px;top:540px;width:110px;height:110px}
+.portal.pj{box-shadow:0 0 0 3px rgba(155,140,255,.9),0 0 40px 6px rgba(155,140,255,.45),0 24px 60px rgba(0,0,0,.5)}
+.portal.pj::after{border-color:rgba(155,140,255,.6)}
+#f5 .lbl.sm{font-size:22px}
+.alsoppt{left:360px;top:960px;font-size:24px;font-weight:800;color:var(--y)}
+
+/* ===== Z1 phone photo edit ===== */
+.phone2{left:720px;top:96px;width:426px;height:880px;border-radius:58px;background:#0b0c0f;padding:14px;box-shadow:0 0 0 3px #2c2f36,0 0 0 12px #15171b,0 60px 140px rgba(0,0,0,.7),0 0 80px rgba(41,224,245,.12)}
+.phone2 video{width:100%;height:100%;object-fit:cover;border-radius:46px;background:#000}
+.phone2 .island{position:absolute;left:50%;top:26px;width:120px;height:32px;margin-left:-60px;border-radius:20px;background:#000;z-index:2}
+.refcard,.origcard{border-radius:16px;overflow:hidden;background:#fff;padding:10px 10px 0;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.refcard img,.origcard img{width:100%;border-radius:9px}
+.refcard span,.origcard span{display:block;text-align:center;font-size:20px;font-weight:900;color:#e2412f;padding:10px 0 12px}
+.origcard span{color:#141414}
+.refcard{left:1196px;top:120px;width:290px;transform:rotate(-5deg);transform-origin:0 0;z-index:3;transition:transform .9s var(--ease)}
+#z1.rev .refcard{transform:translate(-6px,-20px) rotate(-8deg) scale(.6)}
+.origcard{left:1500px;top:200px;width:330px;transform:rotate(4deg);transform-origin:0 0;z-index:2;transition:left .9s var(--ease),top .9s var(--ease),transform .9s var(--ease),opacity .4s .55s}
+#z1.rev .origcard{left:1360px;top:110px;transform:rotate(0) scale(1.424);transform-origin:0 0;opacity:0}
+.styarrow{left:1300px;top:600px;font-size:24px;font-weight:900;color:#111;background:var(--y);padding:12px 20px;border-radius:30px;transform:rotate(-4deg);box-shadow:0 12px 30px rgba(0,0,0,.4);transition:opacity .3s}
+.pend{left:1196px;top:790px;width:640px;height:190px;border-radius:22px;border:2px dashed rgba(246,194,28,.6);background:rgba(246,194,28,.06);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .3s}
+.pend .pl{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;color:#d8d3c8}
+.pend .pl i{width:9px;height:9px;border-radius:50%;background:var(--y);animation:th 1s infinite}
+.pend .pl i:nth-child(2){animation-delay:.15s}.pend .pl i:nth-child(3){animation-delay:.3s;margin-right:6px}
+@keyframes th{50%{transform:translateY(-7px);opacity:.4}}
+.revbtn{font:900 26px/1 var(--zh);padding:18px 34px;border:0;border-radius:40px;background:var(--y);color:#111;cursor:pointer;box-shadow:0 8px 0 #a37d00,0 0 40px rgba(246,194,28,.45);animation:rb 1.6s ease-in-out infinite}
+@keyframes rb{50%{box-shadow:0 8px 0 #a37d00,0 0 70px rgba(246,194,28,.8)}}
+.revbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #a37d00}
+.pend .ph{font-size:17px;color:#8f8a80}
+#z1.rev .styarrow,#z1.rev .pend{opacity:0;pointer-events:none;animation:none}
+#z1.rev .origcard{animation:none}
+.ba{left:1360px;top:110px;width:470px;height:627px;border-radius:20px;overflow:hidden;cursor:ew-resize;user-select:none;box-shadow:0 0 0 3px var(--y),0 40px 100px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .4s .5s}
+#z1.rev .ba{opacity:1;pointer-events:auto}
+.ba img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,100%))}
+.ba .full{position:absolute;inset:0;clip-path:inset(0 0 100% 0)}
+.ba .scanl{position:absolute;left:-10%;right:-10%;height:8px;top:0;margin-top:-4px;background:linear-gradient(90deg,transparent,#7CF3FF 20%,#fff 50%,#7CF3FF 80%,transparent);box-shadow:0 0 34px 10px rgba(124,243,255,.65);opacity:0}
+#z1.rev .ba .full{animation:fullin 1.9s cubic-bezier(.45,0,.25,1) 1.0s forwards}
+#z1.rev .ba .scanl{animation:scanl 1.9s cubic-bezier(.45,0,.25,1) 1.0s forwards}
+@keyframes fullin{to{clip-path:inset(0 0 0 0)}}
+@keyframes scanl{0%{opacity:1;top:0}96%{opacity:1;top:100%}100%{opacity:0;top:100%}}
+.ba .gen{position:absolute;left:50%;top:18px;transform:translateX(-50%);font-size:20px;font-weight:900;color:#111;background:#7CF3FF;padding:8px 16px;border-radius:20px;box-shadow:0 0 30px rgba(124,243,255,.7);opacity:0;white-space:nowrap}
+#z1.rev .ba .gen{animation:gen 2.9s ease forwards}
+@keyframes gen{0%,10%{opacity:0}20%,85%{opacity:1}100%{opacity:0}}
+#z1.done .ba .full,#z1.done .ba .scanl{display:none}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,100%);width:4px;margin-left:-2px;background:var(--y);box-shadow:0 0 20px rgba(246,194,28,.8)}
+.ba .bar i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--y);color:#111;display:grid;place-items:center;font-style:normal;font-size:26px;font-weight:900;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.ba span{position:absolute;bottom:16px;font-size:20px;font-weight:900;padding:7px 14px;border-radius:10px;background:rgba(0,0,0,.65);color:#fff}
+.ba .l{left:16px}.ba .r{right:16px;background:var(--y);color:#111}
+.ba .bar,.ba span.l,.ba span.r{opacity:0;transition:opacity .5s}
+#z1.done .ba .bar,#z1.done .ba span.l,#z1.done .ba span.r{opacity:1}
+.bacap{left:1360px;top:752px;width:470px;text-align:center;font-size:19px;line-height:1.5;color:#d8d3c8;font-weight:700;opacity:0;transition:opacity .6s}
+.gpp{left:1196px;top:830px;width:640px;border-radius:18px;padding:18px 22px;background:#0f1114;box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s var(--ease)}
+.gpp small{font:700 15px/1 var(--zh);letter-spacing:.12em;color:var(--c)}
+.gpp p{font-size:20px;line-height:1.6;color:#e9f8fa;margin-top:8px}
+#z1.done .bacap,#z1.done .gpp{opacity:1;transform:none}
+.vsync .stp{cursor:pointer}
+.stp.now{opacity:1;transform:none}
+.stp.now i{background:var(--y);color:#111;box-shadow:0 0 24px rgba(246,194,28,.7);animation:nowp 1.2s ease-in-out infinite}
+@keyframes nowp{50%{transform:scale(1.12)}}
+.stp.now{color:var(--y)}
+
+/* ===== Z2 poster scan-in ===== */
+.here .scanin{animation:scanin 1.6s var(--ease) both;animation-delay:calc(var(--d,0s) + .2s)}
+@keyframes scanin{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.static .scanin{animation:none!important}
+
+/* ===== Z3 game ===== */
+.gprompt{left:100px;top:360px;width:640px;border-radius:24px;padding:26px 30px;background:#111317;box-shadow:0 0 0 1.5px rgba(41,224,245,.5) inset,0 0 40px rgba(41,224,245,.12)}
+.gprompt .who{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;color:var(--c);margin-bottom:12px}
+.gprompt .who i{width:12px;height:12px;border-radius:50%;background:var(--c);animation:pulse 1.6s infinite}
+.gprompt p{font-size:25px;line-height:1.7;color:#f0f6f7;font-weight:500;min-height:250px}
+.gfeat{left:100px;top:740px;width:640px;display:flex;flex-wrap:wrap;gap:12px}
+.gfeat .gh{width:100%;font-size:21px;font-weight:800;color:#bdb8ad}
+.gfeat span{font-size:21px;font-weight:800;padding:10px 16px;border-radius:12px;background:rgba(246,194,28,.12);color:#ffe28a;box-shadow:0 0 0 1.5px rgba(246,194,28,.45) inset}
+.gamebox{left:790px;top:130px;width:1040px;height:585px;border-radius:22px;background:#0b1630;box-shadow:0 0 0 4px var(--y),0 0 70px rgba(246,194,28,.35),0 40px 120px rgba(0,0,0,.6);transition:all .7s var(--ease)}
+.gamebox .gb-in{position:absolute;inset:0;border-radius:20px;overflow:hidden}
+.gamebox .gposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gamebox iframe{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;transform:scale(.65);transform-origin:0 0;background:transparent;opacity:0;transition:opacity .6s}
+.gamebox.live iframe{opacity:1}
+.gbtn{position:absolute;right:18px;bottom:-74px;font:900 24px/1 var(--zh);padding:16px 26px;border:0;border-radius:40px;background:var(--y);color:#111;cursor:pointer;box-shadow:0 8px 0 #a37d00,0 16px 30px rgba(0,0,0,.4)}
+.gbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #a37d00}
+.gbtn.gx{display:none;right:auto;left:50%;bottom:auto;top:-70px;transform:translateX(-50%);background:#fff}
+.gamebox.big{left:0;top:0;width:1920px;height:1080px;border-radius:0;z-index:40;box-shadow:none}
+.gamebox.big .gb-in{border-radius:0}
+.gamebox.big iframe{transform:scale(1.2)}
+.gamebox.big #gbig{display:none}.gamebox.big .gx{display:block;top:auto;bottom:22px;left:auto;right:24px;transform:none;z-index:3;font-size:20px;padding:12px 20px;opacity:.92}
+.glive{left:790px;top:742px;display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:#ff6b6b}
+.glive i{width:12px;height:12px;border-radius:50%;background:#ff3b3b;animation:blink 1s steps(1) infinite}
+.static .gamebox iframe{display:none}
+#stage.playing #hud{opacity:0;pointer-events:none}
+
+/* ===== J1 video ===== */
+#j1 .out video{width:100%;height:100%;object-fit:cover}
+#j1 .out .badge{background:var(--y);color:#111}
+
+
+.vwrap{position:relative;width:100%;height:100%;background:#000 center/cover no-repeat;overflow:hidden}
+.vwrap video{opacity:0;transition:opacity .4s}.vwrap.ready video{opacity:1}
+.phone2 .vwrap{border-radius:46px}.bkwin .vwrap{height:auto;aspect-ratio:16/9}
+/* ===== J4 booking video ===== */
+.bkwin{left:560px;top:170px;width:1280px}
+.bkwin video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.bkwin .tb em{margin-left:auto;font-style:normal;font-size:15px;font-weight:800;color:#ff5f57;letter-spacing:.06em}
+.bkcap{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);white-space:nowrap;font-size:28px;font-weight:900;color:#111;background:var(--y);padding:12px 26px;border-radius:40px;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s}
+.bkcap:empty{opacity:0}
+/* ---------------- F4 workbench vs agent ---------------- */
+#f4 .hd{left:120px;top:120px}
+.mode2{position:absolute;top:300px;height:690px;border-radius:30px;padding:36px 40px}
+.mode2.wb{left:120px;width:640px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
+.mode2.ag{left:800px;width:1000px;background:linear-gradient(160deg,rgba(155,140,255,.18),rgba(41,224,245,.06));box-shadow:0 0 0 2.5px rgba(155,140,255,.7) inset,0 0 80px rgba(155,140,255,.2)}
+.mode2 .k{display:flex;align-items:center;gap:16px}
+.mode2 .k i{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;font-size:38px;font-style:normal;background:var(--lc)}
+.mode2 .k small{font:700 17px/1 var(--en);letter-spacing:.2em;color:var(--lc);display:block}
+.mode2 h4{font-size:42px;font-weight:900;margin-top:4px}
+.mode2 .d{font-size:26px;line-height:1.6;margin-top:22px;color:#d7d3ca}
+.mode2 .d b{color:var(--lc)}
+.mode2 .reps{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.mode2 .reps span{font:700 19px/1 var(--en);padding:9px 14px;border-radius:8px;background:rgba(255,255,255,.08);color:#eee}
+.mode2 .fit{margin-top:22px;font-size:22px;color:#a9a49a}
+.mini{margin-top:34px;display:flex;flex-direction:column;gap:14px}
+.mini div{max-width:440px;padding:14px 20px;border-radius:18px;font-size:22px}
+.mini .u{align-self:flex-end;background:var(--y);color:#111;font-weight:700}
+.mini .a{background:#2a2d34;color:#ddd}
+.term{margin-top:24px;border-radius:18px;background:#0a0b0e;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset;padding:22px 26px;font:500 21px/1.8 var(--zh);color:#cfe9ee;height:370px}
+.term .t1{color:var(--y);font-weight:700}
+.ln{opacity:.18;transition:.4s}
+.ln.on{opacity:1}
+.ln .ok{color:#2bd9a0}.ln .run{color:var(--c)}
+.static .ln{opacity:1}
+#f4 .bot{left:1650px;top:780px;width:120px}
+
+/* ---------------- F5 hub ---------------- */
+#f5 .hd{left:120px;top:96px}
+#f5 .lbl{position:absolute;font-size:26px;font-weight:800;display:flex;align-items:center;gap:12px}
+#f5 .lbl b{font:800 22px/1 var(--en);color:var(--y)}
+#f5 .six{left:1280px;top:690px;width:520px;height:292px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#2a2510,#111);box-shadow:0 0 0 3px var(--y),0 0 40px rgba(246,194,28,.35)}
+#f5 .six img{position:absolute;right:-10px;top:-20px;width:230px;transform:rotate(6deg);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#f5 .six p{position:absolute;left:28px;top:46px;font-size:34px;font-weight:900;line-height:1.35;color:#fff}
+#f5 .six p span{color:var(--y)}
+#f5 .bot{left:1700px;top:110px;width:110px}
+
+/* ---------------- cases ---------------- */
+.case .hd{left:100px;top:120px}
+#z2 .col{left:100px;top:330px;width:650px}
+#z2 .prompt{left:100px;top:690px;width:650px;height:330px;border-radius:22px;background:#0a0b0e;box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset;padding:22px 26px}
+#z2 .prompt small{font:700 15px/1 var(--en);letter-spacing:.22em;color:var(--c)}
+#z2 .prompt p{font:500 21px/1.7 var(--mono);color:#e9f8fa;margin-top:12px}
+#z2 .p1{left:800px;top:120px;width:500px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#z2 .p1 img,#z2 .p2 img{width:100%}
+#z2 .p2{left:1340px;top:220px;width:480px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+#z2 .cap{position:absolute;font-size:22px;font-weight:800;color:#cfcac0;display:flex;gap:10px;align-items:center}
+#z2 .cap b{font:800 16px/1 var(--en);letter-spacing:.14em;background:#2bd9a0;color:#062;padding:6px 9px;border-radius:6px}
+#j1 .col{left:100px;top:330px;width:560px}
+.vin{position:absolute;left:690px;width:330px;height:186px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
+.vin img{width:100%;height:100%;object-fit:cover}
+.vin span{position:absolute;left:10px;top:10px;font-size:17px;font-weight:800;color:#fff;background:rgba(0,0,0,.6);padding:5px 10px;border-radius:8px}
+.vin span b{color:var(--y);font-family:var(--en)}
+#j1 svg.wires{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#j1 .wires path{fill:none;stroke:var(--y);stroke-width:3;stroke-dasharray:8 8;opacity:.75;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-32}}
+#j1 .out{left:1100px;top:300px;width:740px;height:416px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--y),0 40px 100px rgba(0,0,0,.6)}
+#j1 .out img{width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+#j1 .out .pl{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,rgba(0,0,0,.75));display:flex;align-items:center;gap:16px;padding:0 20px;color:#fff;font:700 16px/1 var(--en)}
+#j1 .out .pl i{width:0;height:0;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent}
+#j1 .out .pl s{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;text-decoration:none;overflow:hidden}
+#j1 .out .pl s::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--y);animation:prog 10s linear infinite}
+@keyframes prog{to{width:100%}}
+#j1 .out .badge{position:absolute;right:16px;top:16px;font:800 16px/1 var(--en);letter-spacing:.14em;background:#e2412f;color:#fff;padding:8px 10px;border-radius:6px}
+#j1 .real{left:1100px;top:760px;width:400px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+#j1 .real img{width:100%}
+#j1 .realcap{left:1530px;top:790px;width:320px;font-size:22px;line-height:1.55;color:#bdb8ad;font-weight:600}
+#j1 .realcap b{color:#fff}
+#j2 .col{left:100px;top:330px;width:560px}
+#j2 .tt{left:640px;top:560px;width:270px;height:440px}
+#j2 .tt .ped{position:absolute;left:10px;right:10px;bottom:0;height:70px;border-radius:50%;background:radial-gradient(ellipse,rgba(41,224,245,.55),rgba(41,224,245,.05) 65%,transparent 70%);box-shadow:0 0 0 2px rgba(41,224,245,.5)}
+#j2 .tt img{position:absolute;left:50%;bottom:30px;height:340px;width:auto;transform:translateX(-50%);opacity:0}
+#j2 .tt img.on{opacity:1}
+#j2 .tt p{position:absolute;left:0;right:0;top:-6px;text-align:center;font-size:19px;font-weight:800;color:var(--c)}
+#j2 .bb{left:940px;top:240px;width:900px}
+#j2 .printer{left:940px;top:830px;width:900px;height:150px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset;padding:24px 28px}
+#j2 .printer .r1{display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:800}
+#j2 .printer .r1 span{font:700 18px/1 var(--en);color:#2bd9a0;display:flex;gap:8px;align-items:center}
+#j2 .printer .r1 span i{width:10px;height:10px;border-radius:50%;background:#2bd9a0;animation:blink 1s steps(1) infinite}
+#j2 .printer .bar{margin-top:20px;height:14px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+#j2 .printer .bar i{display:block;height:100%;width:30%;border-radius:8px;background:linear-gradient(90deg,var(--y),#ff9b3d);transition:width 4s ease-out}
+#j2.here .printer .bar i,.static#j2 .printer .bar i{width:72%}
+#j2 .printer .r2{display:flex;justify-content:space-between;margin-top:12px;font-size:19px;color:#a9a49a}
+#j2 .printer .dots{display:flex;gap:8px}
+#j2 .printer .dots i{width:20px;height:20px;border-radius:6px}
+#j3 .shot{left:300px;top:352px;width:1320px}
+#j4 .col{left:100px;top:330px;width:500px}
+#j4 .feat{display:flex;flex-direction:column;gap:22px;margin-top:10px}
+#j4 .feat div{padding:22px 24px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
+#j4 .feat b{display:block;font-size:28px;font-weight:900}
+#j4 .feat span{display:block;font-size:22px;color:#bdb8ad;margin-top:6px}
+#j4 .tilt{left:620px;top:200px;width:1220px;perspective:2200px}
+#j4 .tilt .win{transform:rotateY(-7deg) rotateX(3deg);animation:tilt 9s ease-in-out infinite alternate}
+@keyframes tilt{to{transform:rotateY(5deg) rotateX(-1deg)}}
+
+/* ---------------- F6 personas ---------------- */
+#f6 .hd{left:120px;top:120px}
+#f6 .grid{left:120px;top:330px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pc{height:315px;border-radius:26px;background:#fff;padding:30px 32px;box-shadow:0 18px 50px rgba(30,25,10,.08);position:relative;display:flex;flex-direction:column}
+.pc .top{display:flex;align-items:center;gap:16px}
+.pc .ic{width:62px;height:62px;border-radius:18px;background:var(--y);display:grid;place-items:center;padding:13px}
+.pc h4{font-size:32px;font-weight:900}
+.pc q{display:block;font-size:26px;font-weight:700;line-height:1.55;margin-top:18px;quotes:"「" "」";color:#222}
+.pc .out{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pc .out em{font-style:normal;font:800 16px/1 var(--en);letter-spacing:.14em;color:var(--mut)}
+.pc .out span{font-size:20px;font-weight:800;padding:7px 14px;border-radius:10px;background:var(--ink);color:var(--y)}
+
+/* ---------------- F7 boss ---------------- */
+#f7 .hd{left:0;right:0;top:100px;text-align:center}
+#f7 .boss{font-size:112px;font-weight:900;line-height:1.1;margin-top:12px;position:relative;display:inline-block}
+#f7 .boss::before,#f7 .boss::after{content:attr(data-t);position:absolute;inset:0;opacity:0}
+#f7 .boss::before{color:var(--c);clip-path:inset(0 0 55% 0);animation:gl1 3s infinite steps(1)}
+#f7 .boss::after{color:#ff3e7f;clip-path:inset(55% 0 0 0);animation:gl2 3s infinite steps(1)}
+@keyframes gl1{0%,88%,100%{transform:none;opacity:0}90%{transform:translate(-8px,-2px);opacity:.8}94%{transform:translate(6px,2px);opacity:.8}}
+@keyframes gl2{0%,88%,100%{transform:none;opacity:0}91%{transform:translate(8px,2px);opacity:.8}95%{transform:translate(-6px,0);opacity:.8}}
+#f7 .modes{left:120px;top:372px;width:1680px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px 30px}
+.mode{height:284px;border-radius:24px;padding:24px 28px;background:rgba(20,22,27,.88);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset;cursor:pointer;position:relative;transition:transform .4s var(--ease),box-shadow .4s}
+.mode:hover{transform:translateY(-10px);box-shadow:0 0 0 3px var(--y) inset,0 0 50px rgba(246,194,28,.45)}
+.mode .no{font:800 44px/1 var(--en);color:transparent;-webkit-text-stroke:2px rgba(246,194,28,.8)}
+.mode .ic{position:absolute;right:24px;top:22px;width:58px;height:58px;border-radius:16px;background:var(--y);color:#111;display:grid;place-items:center;padding:12px}
+.mode h4{font-size:36px;font-weight:900;margin-top:18px}
+.mode p{font-size:22px;color:#c9c4b9;margin-top:8px;line-height:1.5}
+.mode .who{position:absolute;left:28px;bottom:62px;font-size:19px;font-weight:700;color:var(--c)}
+.mode .lv{position:absolute;left:28px;bottom:24px;font-size:18px;font-weight:700;color:#8b877e}
+.mode .lv i{font-style:normal;color:var(--y);letter-spacing:2px}
+.mode .go{position:absolute;right:26px;bottom:24px;font:800 17px/1 var(--en);letter-spacing:.18em;color:var(--y)}
+#f7 .luck{left:1430px;top:310px;width:256px;text-align:center;font-size:21px;font-weight:800;color:var(--y)}
+#f7 .bot{left:1712px;top:140px;width:110px}
+/* ---------------- F8 lottery ---------------- */
+#f8 .hd{left:120px;top:110px;width:860px}
+#f8 .pmt{left:120px;top:440px;width:760px;background:var(--dark2);border-radius:22px;padding:26px 30px;box-shadow:0 0 0 1.5px rgba(41,224,245,.4) inset}
+#f8 .pmt small{font:700 15px/1 var(--en);letter-spacing:.24em;color:var(--c);display:block;margin-bottom:12px}
+#f8 .pmt p{font:500 23px/1.6 var(--mono);color:#e9f8fa}
+#f8 .names{left:120px;top:660px;width:760px}
+#f8 .names label{font-size:22px;color:#a9a49a;display:flex;justify-content:space-between;margin-bottom:10px}
+#f8 textarea{width:100%;height:230px;border-radius:18px;border:0;background:rgba(255,255,255,.06);box-shadow:0 0 0 1.5px rgba(255,255,255,.15) inset;color:#fff;font:500 22px/1.55 var(--zh);padding:16px 20px;resize:none;outline:none}
+#f8 textarea:focus{box-shadow:0 0 0 2px var(--y) inset}
+#f8 .machine{left:990px;top:150px;width:810px;height:780px;border-radius:40px;background:linear-gradient(170deg,#2a2510,#111);box-shadow:0 0 0 4px var(--y),0 0 80px rgba(246,194,28,.35);padding:50px;text-align:center}
+#f8 .lights{display:flex;justify-content:space-between;padding:0 10px}
+#f8 .lights i{width:16px;height:16px;border-radius:50%;background:var(--y);animation:bulb 1s infinite}
+#f8 .lights i:nth-child(odd){animation-delay:.5s}
+@keyframes bulb{50%{opacity:.25}}
+#f8 .mtitle{font:800 28px/1 var(--en);letter-spacing:.3em;color:var(--y);margin-top:26px}
+#f8 .slot{margin:34px auto 0;height:300px;border-radius:26px;background:#fff;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:inset 0 14px 30px rgba(0,0,0,.25),inset 0 -14px 30px rgba(0,0,0,.25)}
+#lname{font-size:120px;font-weight:900;color:var(--ink);white-space:nowrap}
+#lname.spin{filter:blur(1.5px)}
+#lname.done{animation:winpop .7s var(--ease)}
+@keyframes winpop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+#f8 .btn{margin-top:40px;font:900 40px/1 var(--zh);padding:26px 70px;border-radius:80px;border:0;background:var(--y);color:#111;cursor:pointer;box-shadow:0 10px 0 #a37d00,0 20px 40px rgba(0,0,0,.4)}
+#f8 .btn:active{transform:translateY(8px);box-shadow:0 2px 0 #a37d00}
+#f8 .opts{margin-top:28px;font-size:20px;color:#bbb;display:flex;justify-content:center;gap:26px;align-items:center}
+#f8 .opts input{accent-color:var(--y);width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+#f8 .opts button{font:600 18px/1 var(--zh);background:none;border:1.5px solid #666;color:#bbb;border-radius:8px;padding:6px 12px;cursor:pointer}
+#f8 .hist{position:absolute;left:0;right:0;bottom:-58px;font-size:20px;color:#a9a49a}
+#f8 .bot{left:1700px;top:700px;width:170px}
+
+/* ---------------- F9 start ---------------- */
+#f9 .hd{left:120px;top:130px}
+#f9 .quote{left:120px;top:300px;width:760px;font-size:96px;font-weight:900;line-height:1.3}
+#f9 .quote small{display:block;font-size:30px;font-weight:500;color:var(--mut);margin-top:30px;line-height:1.6}
+#f9 .stps{left:960px;top:270px;width:840px;display:flex;flex-direction:column;gap:24px}
+#f9 .s{display:flex;gap:26px;align-items:center;padding:28px 32px;border-radius:26px;background:#fff;box-shadow:0 18px 50px rgba(30,25,10,.08)}
+#f9 .s.dk{background:var(--ink);color:#fff}
+#f9 .s b{flex:none;font:800 64px/1 var(--en);color:var(--bg2);width:90px}
+#f9 .s.dk b{color:#33363d}
+#f9 .s h4{font-size:36px;font-weight:900}
+#f9 .s p{font-size:23px;color:#666;margin-top:6px;line-height:1.5}
+#f9 .s.dk p{color:#bbb}
+#f9 .s p span{font-family:var(--en);font-weight:700;color:var(--ink)}
+#f9 .s.dk p span{color:var(--y)}
+#f9 .cta{left:120px;top:900px;width:1680px;height:96px;border-radius:24px;background:var(--y);display:flex;align-items:center;padding:0 36px;gap:22px;font-size:30px;font-weight:900}
+#f9 .cta small{font:800 18px/1 var(--en);letter-spacing:.2em;background:var(--ink);color:var(--y);padding:9px 12px;border-radius:6px}
+#f9 .cta span{font-weight:500;color:#4a3c00}
+#f9 .bot{left:1660px;top:640px;width:150px}
+
+/* ---------------- F10 end ---------------- */
+#f10 .beam{position:absolute;left:50%;top:-10%;width:900px;height:120%;margin-left:-450px;background:radial-gradient(ellipse at 50% 66%,rgba(246,194,28,.45),transparent 45%);animation:beam 4s ease-in-out infinite alternate}
+@keyframes beam{to{opacity:.6;transform:scale(1.08)}}
+#f10 .logo{left:680px;top:84px;width:560px}
+#f10 .msg{left:0;right:0;top:250px;text-align:center}
+#f10 .msg h2{font-size:82px;font-weight:900;line-height:1.3}
+#f10 .portalring{left:740px;top:560px;width:440px;height:440px;transform:scaleY(.42)}
+#f10 .portalring i{position:absolute;inset:0;border-radius:50%;border:3px dashed rgba(246,194,28,.8);box-shadow:0 0 40px rgba(246,194,28,.35);animation:spin 16s linear infinite}
+#f10 .portalring i+i{inset:50px;border:2px solid rgba(124,243,255,.6);animation-direction:reverse;animation-duration:10s}
+@keyframes spin{to{transform:rotate(360deg)}}
+#f10 .walker{left:880px;top:575px;width:160px}
+#f10 .walker img{width:100%;animation:sway .9s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+#f10 .next{left:120px;top:660px;width:640px}
+#f10 .next h5{font-size:30px;font-weight:900;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+#f10 .next h5 b{font:800 18px/1 var(--en);letter-spacing:.2em;background:var(--y);color:#111;padding:8px 12px;border-radius:6px}
+#f10 .topics{display:flex;flex-wrap:wrap;gap:12px}
+#f10 .topics span{font-size:23px;font-weight:700;padding:10px 18px;border-radius:30px;background:rgba(255,255,255,.06);box-shadow:0 0 0 1.5px rgba(255,255,255,.2) inset;color:#e9e4d6}
+#f10 .thx{left:1240px;top:650px;width:560px;text-align:right}
+#f10 .thx b{display:block;font-size:96px;font-weight:900;line-height:1}
+#f10 .thx p{font-size:26px;color:#a9a49a;margin-top:18px;line-height:1.6}
+#f10 .motto{left:0;right:0;bottom:70px;text-align:center;font:800 26px/1 var(--en);letter-spacing:.42em;color:var(--y)}
+#f10 .motto span{font-family:var(--zh);letter-spacing:.3em;color:#e9e4d6;font-weight:700;margin-left:24px}
+
+/* ---------------- HUD ---------------- */
+#hud{position:absolute;inset:0;pointer-events:none;z-index:50}
+#brand{position:absolute;left:56px;top:40px;display:flex;align-items:center;gap:16px;transition:opacity .5s}
+#brand .em{width:54px;height:54px;position:relative}
+#brand .em img{width:100%;height:100%;background:#141414;border-radius:50%}
+#brand .em::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(237,186,60,.55);animation:spin 14s linear infinite}
+#brand .wm{height:36px;width:auto}
+#brand .wm.l{display:none}
+#stage.hud-dark #brand .wm.d{display:none}#stage.hud-dark #brand .wm.l{display:block}
+#lvl{position:absolute;right:56px;top:50px;font:700 20px/1 var(--en);letter-spacing:.14em;color:var(--ink);display:flex;align-items:center;gap:12px;transition:color .4s,opacity .4s}
+#lvl i{width:12px;height:12px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(246,194,28,.25)}
+#stage.hud-dark #lvl{color:#e9e4d6}
+#stage.no-hud #brand,#stage.no-hud #lvl{opacity:0}
+#stage.flying #brand,#stage.flying #lvl{opacity:0}
+#bar{position:absolute;left:56px;right:56px;bottom:30px;height:30px;display:flex;align-items:center;gap:22px}
+#dots{position:relative;flex:1;height:30px;pointer-events:auto;cursor:pointer}
+#dots .dot{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);opacity:.25;transition:transform .3s,opacity .3s}
+#dots .dot.big{width:16px;height:16px;margin:-8px 0 0 -8px;background:var(--gold);opacity:.9}
+#dots .dot.eaten{transform:scale(0);opacity:0}
+#stage.hud-dark #dots .dot{background:#fff}#stage.hud-dark #dots .dot.big{background:var(--gold)}
+#pac{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;transition:left 1.4s var(--ease)}
+#pac::before,#pac::after{content:"";position:absolute;left:0;width:30px;height:15px;background:var(--gold)}
+#pac::before{top:0;border-radius:15px 15px 0 0;transform-origin:50% 100%;animation:chompT .28s ease-in-out infinite alternate}
+#pac::after{bottom:0;border-radius:0 0 15px 15px;transform-origin:50% 0;animation:chompB .28s ease-in-out infinite alternate}
+@keyframes chompT{from{transform:rotate(-32deg)}to{transform:rotate(0)}}
+@keyframes chompB{from{transform:rotate(32deg)}to{transform:rotate(0)}}
+#pg{font:700 22px/1 var(--en);letter-spacing:.1em;color:var(--ink);min-width:92px;text-align:right}
+#stage.hud-dark #pg{color:#e9e4d6}
+#help{position:absolute;left:56px;bottom:76px;font:500 18px/1 var(--zh);color:var(--mut);letter-spacing:.06em;z-index:55;transition:opacity .6s;white-space:nowrap}
+#help kbd{font:700 15px/1 var(--en);border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;margin:0 4px}
+#ovcap{position:absolute;left:0;right:0;bottom:90px;text-align:center;color:#fff;opacity:0;transition:opacity 1s;z-index:56;pointer-events:none}
+#ovcap h2{font-size:64px;font-weight:900;text-shadow:0 6px 40px rgba(0,0,0,.8)}
+#ovcap h2 span{color:var(--y)}
+#ovcap p{font-size:28px;color:#d8d3c8;margin-top:14px;text-shadow:0 4px 20px rgba(0,0,0,.8)}
+#stage.at-ov #ovcap{opacity:1}
+#notes{position:absolute;right:56px;bottom:80px;width:620px;max-height:560px;overflow:auto;padding:26px 28px;border-radius:20px;background:#fffdf5;color:#222;box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 3px var(--y) inset;z-index:60;font-size:21px;line-height:1.7;opacity:0;transform:translateY(20px);pointer-events:none;transition:.45s var(--ease)}
+#notes.show{opacity:1;transform:none;pointer-events:auto}
+#notes h6{font:700 16px/1 var(--en);letter-spacing:.2em;margin-bottom:10px;color:#a37d00}
+#modal{position:absolute;inset:0;z-index:70;display:grid;place-items:center;background:rgba(5,6,8,.72);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .35s}
+#modal.show{opacity:1;pointer-events:auto}
+#modal .box{width:1220px;border-radius:32px;background:#fffdf6;color:var(--ink);padding:56px 64px;position:relative;transform:scale(.92) translateY(30px);transition:transform .45s var(--ease);box-shadow:0 0 0 4px var(--y),0 40px 120px rgba(0,0,0,.5)}
+#modal.show .box{transform:none}
+#modal .x{position:absolute;right:28px;top:26px;width:52px;height:52px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:30px;cursor:pointer}
+#modal .mno{font:800 22px/1 var(--en);letter-spacing:.24em;color:#a37d00}
+#modal h3{font-size:64px;font-weight:900;margin-top:12px}
+#modal .desc{font-size:28px;color:#555;margin-top:10px}
+#modal .mwho{display:flex;gap:12px;margin-top:14px;font-size:20px;font-weight:700}
+#modal .mwho span{padding:6px 12px;border-radius:8px;background:#f1ede2}
+#modal .mwho span.t{background:var(--ink);color:var(--y)}
+#modal .stp2{display:flex;gap:18px;margin-top:34px}
+#modal .stp2 div{flex:1;background:#f1ede2;border-radius:18px;padding:20px 22px;font-size:24px;font-weight:700;line-height:1.45}
+#modal .stp2 b{display:block;font:800 18px/1 var(--en);color:#a37d00;letter-spacing:.2em;margin-bottom:10px}
+#modal .pr{margin-top:28px;background:var(--dark);color:#e9f8fa;border-radius:18px;padding:24px 28px;font:500 24px/1.6 var(--mono);position:relative}
+#modal .pr small{display:block;font:700 15px/1 var(--en);letter-spacing:.24em;color:var(--c);margin-bottom:12px}
+#modal .pr button{position:absolute;right:18px;top:16px;font:700 16px/1 var(--zh);padding:9px 14px;border-radius:8px;border:0;background:var(--y);cursor:pointer}
+#modal .tip{margin-top:22px;font-size:24px;font-weight:700;display:flex;gap:10px;align-items:center}
+#modal .tip span{background:var(--y);padding:4px 10px;border-radius:6px;font-size:20px}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:65}
+.static #help{display:none}
+#rot{display:none}
+@media (orientation:portrait) and (max-width:900px){#rot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(14,15,18,.92);color:#F6C21C;font:700 15px/1.4 'Noto Sans SC','PingFang SC',sans-serif;letter-spacing:.04em}}
+</style>
+</head>
+<body>
+<div id="rot">📱 横过手机看效果更好 · 左右滑动翻页，点屏幕右侧也可以下一页</div>
+<div id="viewport"><div id="stage">
+<canvas id="space" width="1920" height="1080"></canvas>
+<div id="cam3d"><div id="world">
+
+<!-- ===================== F0 COVER ===================== -->
+<section class="frame light" id="f0" data-pos="0,0,1,0" data-lv="START" data-hud="none"
+ data-note="开场：指一指海报和机器人——今天的海报、视频、系统、这份 PPT，都是 AI 做的。一句话定调：今天不是上课，是一起玩。然后说：我们钻进机器人面前这块屏幕里看看。">
+  <div class="abs logo"><img class="wm" src="assets/logo_dark_deep.png" alt=""><img class="em" src="assets/emblem.png" alt=""></div>
+  <div class="abs tag"><span>一起看</span><span>一起试</span><span>一起玩</span></div>
+  <div class="abs title"><div>无限电 <span class="ai">AI</span></div><div>交流分享会</div></div>
+  <div class="abs slogan"><span class="mark">把 AI 带入生活</span><small>INFINITE POWER GAME CLUB × AI SHARING</small></div>
+  <div class="abs start"><i></i><span>PRESS START · 按 → 开始</span></div>
+  <div class="abs poster"><img src="assets/poster_top.jpg" alt=""></div>
+  <div class="portal" id="pt-f1" style="left:1489px;top:521px;width:161px;height:90.5px"></div>
+  <div class="abs" style="left:1040px;top:200px"><div class="chipx bob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>对话</div></div>
+  <div class="abs" style="left:1746px;top:330px"><div class="chipx bob" style="animation-delay:-1s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>图片</div></div>
+  <div class="abs" style="left:1760px;top:700px"><div class="chipx bob" style="animation-delay:-2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>视频</div></div>
+  <div class="abs" style="left:1050px;top:440px"><div class="chipx bob" style="animation-delay:-.5s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg>干活</div></div>
+  <div class="bot bob" style="left:985px;top:662px;width:215px" data-bot="front"><img src="assets/robot_front.png" alt=""></div>
+  <div class="bubble bl" style="left:930px;top:560px">嗨！钻进屏幕看看～</div>
+</section>
+
+<!-- ===================== F1 HOOK (inside the poster hologram) ===================== -->
+<section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="1" data-lv="PART 1 · 打破误会" data-hud="dark"
+ data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、调用软件、把成品交给你。这就是今天的主题：AI 不只是聊天，是能帮你干活。">
+  <div class="abs tl"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">你以为的 AI</div></div>
+  <div class="abs tl2"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">现在的 AI</div></div>
+  <div class="abs phone">
+    <div class="lab">对话型 AI：你问，它答</div>
+    <div class="ph"><i></i>AI 助手</div>
+    <div class="bub me">帮我写一条周末活动的朋友圈</div>
+    <div class="bub ai" id="f1ai">周末来无限电，和朋友开黑上分 🎮 大屏 + 电竞外设，等你来战！</div>
+  </div>
+  <div class="abs q0">
+    <div class="big">问一句，<br>答一句。</div>
+    <p>答完了——<br><span class="y">活，还得你自己干。</span></p>
+  </div>
+  <div class="abs q1">
+    <div class="big">说一个目标，<br>它把<span class="y">整件事</span>做完。</div>
+    <div class="pipe">
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><b>你说目标</b></div><s></s>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>它拆计划</b></div><s></s>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></i><b>它开软件干</b></div><s></s>
+      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>交付成品</b></div>
+    </div>
+    <div class="eg"><div class="q">比如只说一句：<span>「给周末开黑活动做一套宣传」</span></div>
+      <div class="outs"><span>✓ 海报</span><span>✓ 朋友圈文案</span><span>✓ 报名小页面</span><span>✓ 发到你手机</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== F2 CAR ===================== -->
+<section class="frame navy" id="f2" data-pos="2500,250,1,3" data-steps="4" data-lv="PART 2 · AI 是什么" data-hud="dark"
+ data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，GPT、Claude 这些，决定 AI 多聪明；③驾驶舱：工作台，比如 Cherry Studio、Kelivo，方向盘在你手里，一问一答；④自动驾驶：Agent，比如 Codex、Claude Code，说出目的地，它自己规划、动手、交付。今天重点讲的就是自动驾驶。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>一分钟搞懂 AI</div><div class="h1" style="margin-top:22px">用「<span class="y">开电动车</span>」来理解</div></div>
+  <div class="abs car"><svg viewBox="0 0 800 390">
+    <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e9"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient>
+      <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    <ellipse cx="410" cy="352" rx="360" ry="22" fill="#000" opacity=".35"/>
+    <path class="part" d="M60 262 Q66 206 150 194 L262 122 Q306 94 382 92 L520 92 Q592 94 642 150 L708 192 Q764 204 772 252 L772 292 Q772 304 760 304 L74 304 Q56 304 56 288 Z" fill="url(#body)"/>
+    <path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="#203a62"/>
+    <path d="M400 104 L400 152" stroke="#f4f1e9" stroke-width="6"/>
+    <g class="glowp g3"><path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="#29E0F5" filter="url(#gl)" opacity=".9"/><path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="none" stroke="#29E0F5" stroke-width="4"/>
+      <circle cx="356" cy="136" r="16" fill="none" stroke="#fff" stroke-width="4"/></g>
+    <g class="glowp g1"><rect x="230" y="276" width="360" height="26" rx="8" fill="#F6C21C" filter="url(#gl)"/></g>
+    <rect x="230" y="276" width="360" height="26" rx="8" fill="#3a4660"/>
+    <g class="glowp g1"><rect x="230" y="276" width="360" height="26" rx="8" fill="#F6C21C"/><path d="M414 280 L402 291 L412 291 L404 300 L420 288 L410 288 Z" fill="#141414"/></g>
+    <g class="glowp g2"><circle cx="640" cy="232" r="38" fill="#FF7A45" filter="url(#gl)"/><circle cx="640" cy="232" r="26" fill="#FF7A45"/><circle cx="640" cy="232" r="10" fill="#141414"/></g>
+    <g class="glowp g4"><path d="M414 92 Q414 72 430 66" stroke="#9B8CFF" stroke-width="5" fill="none"/><circle cx="432" cy="64" r="9" fill="#9B8CFF"/>
+      <path d="M452 50 Q472 64 452 82" stroke="#9B8CFF" stroke-width="4" fill="none"/><path d="M466 36 Q500 64 466 96" stroke="#9B8CFF" stroke-width="4" fill="none" opacity=".7"/><path d="M480 22 Q526 64 480 110" stroke="#9B8CFF" stroke-width="4" fill="none" opacity=".4"/></g>
+    <circle cx="214" cy="304" r="54" fill="#141414"/><circle cx="214" cy="304" r="26" fill="#5b6478"/><circle cx="214" cy="304" r="9" fill="#141414"/>
+    <circle cx="618" cy="304" r="54" fill="#141414"/><circle cx="618" cy="304" r="26" fill="#5b6478"/><circle cx="618" cy="304" r="9" fill="#141414"/>
+    <rect x="740" y="206" width="26" height="12" rx="5" fill="#F6C21C"/><rect x="62" y="226" width="20" height="12" rx="5" fill="#ff5f57"/>
+  </svg></div>
+  <div class="lay l1" style="--lc:#F6C21C;left:120px;top:330px"><div class="k"><i>⚡</i><div><small>TOKEN</small><h4><span>电</span> = Token</h4></div></div><p>AI 的能源，按用量计费。<br>没电，再好的车也跑不动。</p><div class="ex">相当于：充电桩</div></div>
+  <div class="lay l2" style="--lc:#FF7A45;left:120px;top:660px"><div class="k"><i>🧠</i><div><small>LARGE MODEL</small><h4><span>发动机</span> = 大模型</h4></div></div><p>决定 AI 有多聪明。<br>GPT、Claude、DeepSeek……就是不同品牌。</p><div class="ex">决定：跑多快、多稳</div></div>
+  <div class="lay l3" style="--lc:#29E0F5;left:1380px;top:330px"><div class="k"><i>🖥️</i><div><small>WORKBENCH</small><h4><span>驾驶舱</span> = 工作台</h4></div></div><p>方向盘在你手里：<br>你问一句，它答一句。</p><div class="ex">Cherry Studio · Kelivo</div></div>
+  <div class="lay l4" style="--lc:#9B8CFF;left:1380px;top:660px"><div class="k"><i>🤖</i><div><small>AGENT</small><h4><span>自动驾驶</span> = Agent</h4></div></div><p>说出目的地就行：<br>它自己规划、动手、交付结果。</p><div class="ex">Codex · Claude Code</div></div>
+  <div class="abs sum">你坐进<b>驾驶舱</b>自己开，或者交给<b>自动驾驶</b>；车跑多快看<b>发动机</b>；所有车都得<b>充电</b>。</div>
+</section>
+
+<!-- ===================== F3 MODELS ===================== -->
+<section class="frame light" id="f3" data-pos="5000,-100,1,-2.5" data-lv="PART 2 · 发动机" data-hud="light"
+ data-note="发动机有很多牌子：GPT、Claude、Gemini，国内的 DeepSeek、通义千问、Kimi、豆包，各有所长。今天演示用的是这两台：GPT 全能、反应快，修图、出图特别强；Claude 逻辑严、写代码最强，一个大任务能连着干几个小时不跑偏。豆包 App、ChatGPT 网页，是把发动机和驾驶舱打包好的「整车」。日常小事各家差不多，复杂、长时间的活，差距才拉开。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>发动机 · 大模型</div><div class="h1" style="margin-top:22px">发动机有很多，<span class="mark">今天演示用这两台</span></div></div>
+  <div class="eng2 pop" style="--hc:#10a37f;left:120px;--d:.15s">
+    <div class="glow"></div>
+    <div class="top"><div class="av">GPT</div><div><b>GPT</b><small>OpenAI</small></div><span class="tag">全能型选手</span></div>
+    <ul><li>综合能力强，反应快</li><li>看图、生图、修图特别能打</li><li>问答、写作，日常什么都能聊</li></ul>
+    <div class="fit"><em>适合交给它</em><span>修图</span><span>出海报</span><span>看图出同款</span></div>
+  </div>
+  <div class="eng2 pop" style="--hc:#d97757;left:980px;--d:.3s">
+    <div class="glow"></div>
+    <div class="top"><div class="av" style="font-size:24px">Claude</div><div><b>Claude</b><small>Anthropic</small></div><span class="tag">智力担当</span></div>
+    <ul><li>逻辑严密，写代码最强</li><li>大任务能连着干几个小时</li><li>让 Agent 干活，非常靠谱</li></ul>
+    <div class="fit"><em>适合交给它</em><span>做游戏</span><span>做系统</span><span>做 PPT</span></div>
+  </div>
+  <div class="abs others">
+    <span class="ol">其他也很常见：</span>
+    <span class="oc pop" style="--d:.5s"><i style="background:#4285f4">G</i><b>Gemini</b>看图看视频</span>
+    <span class="oc pop" style="--d:.58s"><i style="background:#4d6bfe">D</i><b>DeepSeek</b>推理强</span>
+    <span class="oc pop" style="--d:.66s"><i style="background:#615ced">通</i><b>通义千问</b>中文好</span>
+    <span class="oc pop" style="--d:.74s"><i style="background:#2b2b2b">K</i><b>Kimi</b>读长文档</span>
+    <span class="oc pop" style="--d:.82s"><i style="background:#3a7bff">豆</i><b>豆包</b>生活问答</span>
+  </div>
+  <div class="abs notes2"><span>🚗 豆包 App、ChatGPT 网页 = 发动机 + 驾驶舱打包好的「整车」</span><span>🏁 小事各家差不多，复杂、长时间的活才拉开差距</span></div>
+  <div class="abs foot" style="left:120px;top:986px">* 特点为日常使用感受，不是评测排名</div>
+</section>
+
+<!-- ===================== F4 WORKBENCH VS AGENT ===================== -->
+<section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-lv="PART 2 · 驾驶舱 vs 自动驾驶" data-hud="dark"
+ data-note="同一台发动机，两种开法。左边工作台（Cherry Studio、Kelivo）：你说翻成英文它翻，你说再口语一点它再改，每一步你都得盯着。右边 Agent（Codex、Claude Code）：只说目的地——把 20 段旅行视频剪成 1 分钟 vlog——它自己挑镜头、开剪辑软件、调色、加字幕、配音乐、导出。你去喝杯奶茶，回来验收就行。从「它回答你」变成「它替你干」。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>驾驶舱 vs 自动驾驶</div><div class="h1" style="margin-top:22px">同一台发动机，<span class="y">两种开法</span></div></div>
+  <div class="mode2 wb" style="--lc:#29E0F5"><div class="k"><i>🖥️</i><div><small>WORKBENCH · 工作台</small><h4>你自己开</h4></div></div>
+    <div class="d">方向盘在你手里：<b>你问一句，它答一句</b>，每一步你说了算。</div>
+    <div class="reps"><span>Cherry Studio</span><span>Kelivo</span></div>
+    <div class="fit">适合：问答 · 写作 · 翻译 · 整理资料</div>
+    <div class="mini"><div class="u">这段话帮我翻成英文</div><div class="a">好的，翻译如下……</div><div class="u">再改得口语一点</div></div>
+  </div>
+  <div class="mode2 ag" style="--lc:#9B8CFF"><div class="k"><i>🤖</i><div><small>AGENT · 智能体</small><h4>说目的地，它自己开</h4></div></div>
+    <div class="d">它会<b>拆任务、开软件、读写文件、操作电脑</b>，跑完把结果交给你验收。</div>
+    <div class="reps"><span>Codex</span><span>Claude Code</span></div>
+    <div class="term" id="term">
+      <div class="ln t1">› 你：把这 20 段旅行视频剪成 1 分钟 vlog，调成电影感，配字幕和音乐</div>
+      <div class="ln"><span class="ok">✓</span> 看完 20 段素材，挑出 14 个好看的镜头</div>
+      <div class="ln"><span class="ok">✓</span> 打开剪辑软件（达芬奇 / ChatCut），按节奏粗剪</div>
+      <div class="ln"><span class="ok">✓</span> 统一调色：暖调电影感，肤色自然</div>
+      <div class="ln"><span class="ok">✓</span> 识别语音，自动加上字幕</div>
+      <div class="ln"><span class="ok">✓</span> 配背景音乐，人声和音乐音量自动平衡</div>
+      <div class="ln"><span class="run">◐</span> 导出 1080P 成片，发到你手机……</div>
+    </div>
+  </div>
+  <div class="bot bob" data-bot="front"><img src="assets/robot_front.png" alt=""></div>
+</section>
+
+<!-- ===================== F5 HUB ===================== -->
+<section class="frame dark" id="f5" data-pos="2350,2450,1.25,0" data-lv="PART 3 · 真实案例" data-hud="dark"
+ data-note="接下来是 7 个真实案例，全部出自我们店。分成两档：上面一排是零基础——会打字、会发图就能做；下面一排是有基础——装个软件、多走几步，能做出更大的东西。我们从最简单的开始，一个一个钻进去看。（也可以直接点某个小屏幕跳过去）">
+  <div class="abs hd"><div class="eyebrow"><b>PART 3</b>7 个真实案例 · 全部出自无限电</div><div class="h1" style="margin-top:22px">由浅入深，<span class="mark">你也能做</span></div></div>
+  <div class="lane z"><b>LV1</b><h4>零基础</h4><p>会打字、会发图<br>手机就能做</p></div>
+  <div class="lane j"><b>LV2</b><h4>有基础</h4><p>装个软件<br>做更大的东西</p></div>
+  <svg class="abs stair" viewBox="0 0 120 120"><path d="M20 10 C 20 70, 100 50, 100 110" fill="none" stroke="#F6C21C" stroke-width="5" stroke-dasharray="10 9"/><path d="M88 96 L100 112 L112 96" fill="none" stroke="#F6C21C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="portal" id="pt-z1" data-go="z1" style="left:360px;top:282px;width:450px;height:253.125px"></div>
+  <div class="portal" id="pt-z2" data-go="z2" style="left:855px;top:282px;width:450px;height:253.125px"></div>
+  <div class="portal" id="pt-z3" data-go="z3" style="left:1350px;top:282px;width:450px;height:253.125px"></div>
+  <div class="lbl" style="left:360px;top:552px"><b>01</b>手机修图 · 照着喜欢的风格修</div>
+  <div class="lbl" style="left:855px;top:552px"><b>02</b>海报 · 看图出同款</div>
+  <div class="lbl" style="left:1350px;top:552px"><b>03</b>游戏 · 一段话做棋牌</div>
+  <div class="portal pj" id="pt-j1" data-go="j1" style="left:360px;top:652px;width:330px;height:185.625px"></div>
+  <div class="portal pj" id="pt-j2" data-go="j2" style="left:730px;top:652px;width:330px;height:185.625px"></div>
+  <div class="portal pj" id="pt-j3" data-go="j3" style="left:1100px;top:652px;width:330px;height:185.625px"></div>
+  <div class="portal pj" id="pt-j4" data-go="j4" style="left:1470px;top:652px;width:330px;height:185.625px"></div>
+  <div class="lbl sm" style="left:360px;top:852px"><b>04</b>国风动画短片</div>
+  <div class="lbl sm" style="left:730px;top:852px"><b>05</b>3D 建模 · 打印手办</div>
+  <div class="lbl sm" style="left:1100px;top:852px"><b>06</b>门店营业系统</div>
+  <div class="lbl sm" style="left:1470px;top:852px"><b>07</b>3D 逛店预约</div>
+  <div class="abs alsoppt">✦ 彩蛋：你正在看的这份 PPT，也是 AI 做的</div>
+  <div class="bot bob" data-bot="front" style="left:1712px;top:96px;width:100px"><img src="assets/robot_front.png" alt=""></div>
+</section>
+
+<!-- ===================== Z1 PHOTO EDIT (phone) ===================== -->
+<section class="frame dark case" id="z1" data-in="f5:pt-z1" data-lv="零基础 01 · 手机修图" data-hud="dark"
+ data-note="第一个，最简单，手机就能做。右上角这张，是我刷到的一张广告图，很喜欢这种像素游戏的感觉；下面这张，是我自己在店里拍的照片。想把自己的照片也修成这种风格，但不知道这叫什么——直接把图发给 GPT 问：这是什么风格？再把自己的照片发过去：照这个风格修我。它自己写好提示词……（等视频播到出图，右边会自动揭晓；也可以直接点「揭晓」）——就是这张！身后的赛车座椅变成了像素游戏风，头上还多了一顶像素帽，人一点没变。拖一下中间的线，前后对比。全程就是在手机上聊天。">
+  <div class="abs hd"><div class="lvb z"><b>零基础</b><span>★☆</span><em>手机就能做 · 01 / 03</em></div><div class="ctitle" style="font-size:64px;margin-top:20px">看到喜欢的风格，<br>让 GPT 照着<br>修<span class="y">我的照片</span></div></div>
+  <div class="abs col" style="top:470px;width:560px"><div class="steps vsync" data-video="v-photo">
+    <div class="stp" data-t="0"><i>01</i>存一张喜欢的图，发给 GPT</div>
+    <div class="stp" data-t="6"><i>02</i>问它：这是什么风格？</div>
+    <div class="stp" data-t="9.1"><i>03</i>发自己的照片：照这个改我</div>
+    <div class="stp" data-t="14.1"><i>04</i>它自己写好提示词</div>
+    <div class="stp" data-t="21.2"><i>05</i>直接出图，保存到相册 ✓</div>
+  </div><div class="tool">📱 用的是：手机上的 AI 工作台 + GPT</div></div>
+  <div class="abs phone2"><div class="island"></div><video id="v-photo" src="assets/photo_edit.mp4" poster="assets/photo_poster.jpg" muted loop playsinline preload="auto"></video></div>
+  <div class="abs refcard pop" style="--d:.4s"><img src="assets/pe_ref.jpg" alt=""><span>❤ 刷到一张喜欢的图</span></div>
+  <div class="abs styarrow pop" style="--d:.9s">照这个风格，修我 ➜</div>
+  <div class="abs origcard pop" style="--d:.65s"><img src="assets/pe_before.jpg" alt=""><span>📷 我自己的照片</span></div>
+  <div class="abs pend pop" style="--d:1.2s"><div class="pl"><i></i><i></i><i></i>GPT 正在照着修…</div>
+    <button class="revbtn" id="z1go">✦ 揭晓 GPT 修好的效果</button><div class="ph">视频播到出图那一刻，会自动揭晓</div></div>
+  <div class="abs ba" id="ba"><img src="assets/pe_before.jpg" alt=""><div class="after"><img src="assets/pe_after.jpg" alt=""></div>
+    <div class="full"><img src="assets/pe_after.jpg" alt=""></div><div class="scanl"></div><div class="gen">✦ GPT 出图中…</div>
+    <div class="bar"><i>⟷</i></div><span class="l">原图</span><span class="r">AI 修好</span></div>
+  <div class="abs bacap">拖动中间的线对比 ✦ 身后的赛车座椅变成像素游戏风，头上多了一顶像素帽</div>
+  <div class="abs gpp"><small>✦ GPT 自己写的提示词（节选）</small><p>保留原照片的构图和人物：脸、长发、红色赛车服、动作都不变；只把身后的赛车模拟器换成复古 16-bit 像素风；在她头上自然加一顶红色像素棒球帽。</p></div>
+</section>
+
+<!-- ===================== Z2 POSTER ===================== -->
+<section class="frame dark case" id="z2" data-in="f5:pt-z2" data-lv="零基础 02 · 海报" data-hud="dark"
+ data-note="第二个，还是零基础。看到一张喜欢的海报，不会写提示词没关系——把图丢给 AI，让它先读图，反推出一段描述，再照着画，最后放上我们的 logo。万圣节这张、今天这张活动海报，都是这么做出来的。">
+  <div class="abs hd"><div class="lvb z"><b>零基础</b><span>★☆</span><em>会发图就能做 · 02 / 03</em></div><div class="ctitle" style="margin-top:20px">看到喜欢的图，<br>一句话出<span class="y">同款</span></div></div>
+  <div class="abs col" style="top:400px"><div class="steps" data-seq>
+    <div class="stp"><i>01</i>丢给 AI 一张喜欢的图</div>
+    <div class="stp"><i>02</i>AI 读图，反推出提示词 <em>GPT</em></div>
+    <div class="stp"><i>03</i>照着出图</div>
+    <div class="stp"><i>04</i>放上 logo、排好版，出成品</div>
+  </div></div>
+  <div class="abs prompt"><small>✦ AI 反推出的提示词</small><p data-type>3D 国潮插画，月夜万圣节；琥珀色透明南瓜车里，两只戴耳机、拿手柄的白色小幽灵在打游戏；满月、蝙蝠、落叶；金色立体书法标题「万圣一起鬼混」；底部大理石铭牌放无限电 logo；暖橙 + 深蓝，电影级光影，竖版 9:16</p></div>
+  <div class="abs p1 shine scanin"><img src="assets/case_halloween.jpg" alt=""></div>
+  <div class="abs p2 shine scanin" style="--d:.5s"><img src="assets/poster_top.jpg" alt=""></div>
+  <div class="cap" style="left:1340px;top:860px"><b>同一招</b>今天这张活动海报</div>
+  <div class="callout dl" style="left:1060px;top:180px">金色标题也是 AI 写的字</div>
+  <div class="callout dl" style="left:1020px;top:960px">logo 自动放上铭牌</div>
+</section>
+
+<!-- ===================== Z3 GAME ===================== -->
+<section class="frame dark case" id="z3" data-in="f5:pt-z3" data-lv="零基础 03 · 小游戏" data-hud="dark"
+ data-note="第三个，也是零基础——但做出来的东西一点都不简单。我们只说了左边这一段话，没写一行代码。AI 交回来一整套棋牌游戏：斗地主、掼蛋、麻将，能和电脑练、能联网、离线也能玩，牌面都是我们店的品牌。右边这个不是截图，是真的游戏，现在就能玩——点「放大来玩」全屏，玩完点退出。">
+  <div class="abs hd"><div class="lvb z"><b>零基础</b><span>★☆</span><em>只说了一段话 · 03 / 03</em></div><div class="ctitle" style="font-size:62px;margin-top:20px">说一段话，做出<br>一整套<span class="y">棋牌游戏</span></div></div>
+  <div class="abs gprompt"><div class="who"><i></i>我只说了这一段 ↓</div><p data-type data-speed="22">帮我做一个无限电娱乐休闲的小游戏，后面可以放在我们的小程序。现在可以只是本地开发，离线安装就可以，包括掼蛋、斗地主、麻将，参考成熟的那些游戏 app，可以支持自己训练或者联网，画面要精美，要好用好玩。</p></div>
+  <div class="abs gfeat">
+    <div class="gh">AI 交回来的 →</div>
+    <span class="pop" style="--d:1.0s">🃏 斗地主 · 掼蛋 · 麻将</span>
+    <span class="pop" style="--d:1.15s">🤖 AI 陪练，新手 / 高手两档</span>
+    <span class="pop" style="--d:1.3s">📶 局域网联机，扫码进房</span>
+    <span class="pop" style="--d:1.45s">✈️ 离线可玩，能装到手机</span>
+    <span class="pop" style="--d:1.6s">⚡ 无限电品牌牌面 + 炸弹特效</span>
+  </div>
+  <div class="abs gamebox" id="gamebox"><div class="gb-in"><img class="gposter" src="assets/game_lobby.jpg" alt=""><iframe id="gframe" title="无限电欢乐棋牌" allow="autoplay; fullscreen"></iframe></div>
+    <button class="gbtn" id="gbig">⛶ 放大来玩</button><button class="gbtn gx" id="gexit">✕ 退出游戏</button></div>
+  <div class="abs glive"><i></i>LIVE · 这不是截图，现在就能玩</div>
+</section>
+
+<!-- ===================== J1 VIDEO ===================== -->
+<section class="frame dark case" id="j1" data-in="f5:pt-j1" data-lv="有基础 01 · 视频" data-hud="dark"
+ data-note="进阶一点。一个人做一支国风动画短片：场景图、角色三视图、开头和结尾的画面，全是 AI 画的；把开头和结尾交给视频模型，它自己补出中间的动作。右边就是做出来的成片。以前这要一个团队，现在一个人一个下午。">
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>多用几个工具 · 01 / 04</em></div><div class="ctitle" style="margin-top:20px">一个人，<br>做一支<span class="y">国风动画</span></div></div>
+  <div class="abs col" style="top:400px;width:560px"><div class="say" style="margin:0 0 30px;font-size:24px"><b>一句话</b>做一段孙悟空踏云而来的 10 秒动画</div><div class="steps" data-seq>
+    <div class="stp"><i>01</i>AI 写剧本、拆分镜</div>
+    <div class="stp"><i>02</i>AI 画场景、角色三视图</div>
+    <div class="stp"><i>03</i>AI 出首帧、尾帧</div>
+    <div class="stp"><i>04</i>首尾帧 → 生成视频</div>
+    <div class="stp"><i>05</i>剪辑、配音、出片</div>
+  </div></div>
+  <svg class="wires" viewBox="0 0 1920 1080"><path d="M1020 343 C1060 343 1060 508 1100 508"/><path d="M1020 547 C1060 547 1060 508 1100 508"/><path d="M1020 751 C1060 751 1060 508 1100 508"/><path d="M1020 955 C1080 955 1050 520 1100 520"/></svg>
+  <div class="vin" style="top:250px"><img src="assets/vid_scene.jpg" alt=""><span><b>AI</b> 场景图</span></div>
+  <div class="vin" style="top:454px"><img src="assets/vid_char.jpg" alt=""><span><b>AI</b> 角色三视图</span></div>
+  <div class="vin" style="top:658px"><img src="assets/vid_first.jpg" alt=""><span><b>AI</b> 首帧</span></div>
+  <div class="vin" style="top:862px"><img src="assets/vid_last.jpg" alt=""><span><b>AI</b> 尾帧</span></div>
+  <div class="abs out"><video src="assets/case_video.mp4" poster="assets/case_video_poster.jpg" muted loop playsinline preload="auto"></video><span class="badge">▶ AI 生成的成片</span></div>
+  <div class="abs real"><img src="assets/case_video_full.jpg" alt=""></div>
+  <div class="abs realcap"><b>真实工作台截图</b><br>每一张图都是 AI 画的，<br>连成一条线就是一部片</div>
+</section>
+
+<!-- ===================== J2 3D PRINT ===================== -->
+<section class="frame dark case" id="j2" data-in="f5:pt-j2" data-lv="有基础 02 · 3D 打印" data-hud="dark"
+ data-note="这个是我们店的机器人。先让 AI 设计出它的四个角度，然后交给 Agent：它自己去操作 3D 建模软件，把模型建出来、拆成头和身体、分好四种颜色，再打开打印机的切片软件，直接送去打印。从一句话到摆在桌上的实物，我们一行建模都没学。">
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 02 / 04</em></div><div class="ctitle" style="margin-top:20px">一句话，变成<br>桌上的<span class="y">手办</span></div></div>
+  <div class="abs col" style="top:400px"><div class="steps" data-seq>
+    <div class="stp"><i>01</i>AI 设计形象（四视图）</div>
+    <div class="stp"><i>02</i>Agent 自动 3D 建模 <em>Blender</em></div>
+    <div class="stp"><i>03</i>自动拆件，分配 4 种颜色</div>
+    <div class="stp"><i>04</i>Bambu Studio 切片</div>
+    <div class="stp"><i>05</i>打印机开打 → 拿到实物</div>
+  </div></div>
+  <div class="abs tt" id="tt"><p>AI 设计 · 四视图</p><div class="ped"></div><img class="on" src="assets/robot_front.png" alt=""><img src="assets/robot_sideR.png" alt=""><img src="assets/robot_back.png" alt=""><img src="assets/robot_sideL.png" alt=""></div>
+  <div class="abs bb"><div class="win"><div class="tb"><i></i><i></i><i></i><span>Bambu Studio — Robot_Mini_P2S_AMS</span></div><img src="assets/case_bambu.jpg" alt=""></div></div>
+  <div class="callout dl" style="left:1230px;top:560px">4 色耗材，自动分配</div>
+  <div class="callout db" style="left:1450px;top:380px">头 / 身体，自动拆件</div>
+  <div class="abs printer"><div class="r1">🖨️ Bambu Lab P2S · 打印中<span><i></i>PRINTING</span></div><div class="bar"><i></i></div>
+    <div class="r2"><span>第 128 / 420 层 · 预计 3 小时</span><span class="dots"><i style="background:#f4f4f4"></i><i style="background:#222;box-shadow:0 0 0 1px #555"></i><i style="background:var(--y)"></i><i style="background:var(--c)"></i></span></div></div>
+</section>
+
+<!-- ===================== J3 ERP ===================== -->
+<section class="frame dark case" id="j3" data-in="f5:pt-j3" data-lv="有基础 03 · 门店系统" data-hud="dark"
+ data-note="这是我们店每天在用的营业系统：机位计时、到点提醒、预约没到自动标出来、暂停、加单、续时、结账，两家门店一起管。它不是买的软件，是用 Agent 一句一句说出来的，哪里不顺手，当天说一句当天就改好。">
+  <div class="abs hd" style="top:110px"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 03 / 04</em></div><div class="ctitle" style="font-size:56px;margin-top:16px">一句话，做出我们店<span class="y">每天在用</span>的系统</div>
+    <div class="say"><b>一句话</b>做一个门店营业台：机位计时、预约、加单、结账，多门店一起管</div></div>
+  <div class="abs shot"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 主营业台</span></div><img src="assets/case_erp.jpg" alt=""></div></div>
+  <div class="callout dt" style="left:341px;top:489px">多门店切换</div>
+  <div class="callout dl" style="left:754px;top:682px">实时计时 · 到点提醒</div>
+  <div class="callout db" style="left:396px;top:609px">预约未到，自动标出来</div>
+  <div class="callout db" style="left:630px;top:929px">暂停 · 加单 · 续时 · 结账</div>
+</section>
+
+<!-- ===================== J4 BOOKING (recorded) ===================== -->
+<section class="frame dark case" id="j4" data-in="f5:pt-j4" data-lv="有基础 04 · 预约小程序" data-hud="dark"
+ data-note="最后一个，顾客用的预约页面，大家看视频：拖一拖，360 度看全店；一键俯视，所有机位一目了然；点「走进去」，就像真的站在店里；点开一个区域，只看想坐的地方；再点一台机位，弹出实拍照片，一键锁定。这么沉浸的 3D 逛店，以前得专门找团队做，现在也是描述出来的。">
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 04 / 04</em></div><div class="ctitle" style="font-size:64px;margin-top:20px">顾客先<span class="y">3D 逛店</span>，<br>再选座</div></div>
+  <div class="abs col" style="top:390px;width:430px"><div class="steps vsync" data-video="v-book">
+    <div class="stp" data-t="0"><i>01</i>拖一拖，360° 看全店</div>
+    <div class="stp" data-t="8"><i>02</i>一键俯视，机位一目了然</div>
+    <div class="stp" data-t="12.5"><i>03</i>走进去，像站在店里</div>
+    <div class="stp" data-t="21"><i>04</i>点开区域，只看想坐的</div>
+    <div class="stp" data-t="25.8"><i>05</i>点一台机位：实拍照片</div>
+    <div class="stp" data-t="31"><i>06</i>一键锁定，生成预约卡</div>
+  </div></div>
+  <div class="abs bkwin"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 机位预约 — 1308 / GAME SPACE</span><em class="rec">● 真实操作录屏</em></div><video id="v-book" src="assets/booking3d.mp4" poster="assets/booking_poster.jpg" muted loop playsinline preload="auto"></video></div>
+    <div class="bkcap" id="bkcap"></div></div>
+</section>
+
+<!-- ===================== F6 PERSONAS ===================== -->
+<section class="frame light" id="f6" data-pos="-350,2650,1,-3" data-lv="PART 4 · 换成你" data-hud="light"
+ data-note="换成在座的各位，也都有一件可以交给它的事。注意：不是问它问题，是交给它一件完整的事，它把成品交回来。可以请对应行业的朋友说说，自己最想交出去的是哪件事。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 4</b>换成你，也一样</div><div class="h1" style="margin-top:22px">不是问它问题，是<span class="mark">交给它一件事</span></div></div>
+  <div class="abs grid">
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M4 9v11h16V9M9 20v-6h6v6"/></svg></div><h4>开店的老板</h4></div><q>双十二做一套活动：海报、朋友圈文案、报名小页面全出好</q><div class="out"><em>交付 →</em><span>海报</span><span>文案</span><span>报名页</span></div></div>
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/></svg></div><h4>美妆造型 · 理发</h4></div><q>用顾客照片生成 3 款发型效果图，做成对比卡发给她</q><div class="out"><em>交付 →</em><span>效果图</span><span>对比卡</span></div></div>
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/></svg></div><h4>健身 · 餐饮</h4></div><q>做一个会员打卡小程序，自动统计到店次数和排行榜</q><div class="out"><em>交付 →</em><span>小程序</span><span>排行榜</span></div></div>
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><h4>宝妈 · 家庭</h4></div><q>把孩子画的小怪兽变成 3D 模型，打印成真的玩具</q><div class="out"><em>交付 →</em><span>3D 模型</span><span>实物玩具</span></div></div>
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/></svg></div><h4>设计 · 创作</h4></div><q>按这套风格，一次出 20 张不同尺寸的电商图</q><div class="out"><em>交付 →</em><span>20 张成品图</span></div></div>
+    <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/></svg></div><h4>玩家 · 数码</h4></div><q>做一个战绩记录小工具，每周自动生成一张战报海报</q><div class="out"><em>交付 →</em><span>小工具</span><span>战报图</span></div></div>
+  </div>
+</section>
+
+<!-- ===================== F7 BOSS ===================== -->
+<section class="frame dark" id="f7" data-pos="-150,5050,1,2" data-lv="PART 5 · BOSS 关" data-hud="dark"
+ data-note="看了这么多，该大家上手了。6 个玩法：修图、出海报、照片变手办、做 PPT、做小工具，还有你自己的难题。每个都是一句话开局，几分钟出结果。点卡片能看到具体怎么说，可以直接照着用。谁先来？右上角，先抽一位幸运儿。（做 PPT 最耗时，可以先开跑，最后回来看成品）">
+  <div class="floor"></div>
+  <div class="abs hd"><div class="eyebrow"><b>PART 5</b>BOSS 关 · 今天的重头戏</div><br><div class="boss" data-t="大家一起玩">大家一起玩</div><div class="sub">一句话开局，几分钟出结果 · 点卡片看玩法</div></div>
+  <div class="portal" id="pt-f8" data-go="f8" style="left:1430px;top:150px;width:256px;height:144px"></div>
+  <div class="abs luck">🎰 先抽一位幸运儿上台</div>
+  <div class="abs modes">
+    <div class="mode" data-mode="0"><div class="no">01</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg></div><h4>一键修图</h4><p>换背景、去路人、老照片修复上色</p><div class="who">👥 美业 · 摄影 · 所有人</div><div class="lv">难度 <i>★☆☆</i></div><span class="go">START ▶</span></div>
+    <div class="mode" data-mode="1"><div class="no">02</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h4>3 分钟出海报</h4><p>报出你的活动，海报和朋友圈文案一起出</p><div class="who">👥 开店 · 餐饮 · 健身</div><div class="lv">难度 <i>★☆☆</i></div><span class="go">START ▶</span></div>
+    <div class="mode" data-mode="2"><div class="no">03</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M8 21v-4a4 4 0 0 1 8 0v4M5 21h14"/></svg></div><h4>照片变手办</h4><p>把你变成 Q 版 3D 手办、卡通头像</p><div class="who">👥 所有人 · 情侣 · 宝妈</div><div class="lv">难度 <i>★☆☆</i></div><span class="go">START ▶</span></div>
+    <div class="mode" data-mode="3"><div class="no">04</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 12l3-3 3 3 4-4"/></svg></div><h4>一句话做 PPT</h4><p>给个主题，直接出一份带动画的 PPT</p><div class="who">👥 上班族 · 老师 · 销售</div><div class="lv">难度 <i>★★☆</i></div><span class="go">START ▶</span></div>
+    <div class="mode" data-mode="4"><div class="no">05</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div><h4>一句话做工具</h4><p>计费器、记账本、抽奖器，说完就能用</p><div class="who">👥 小店老板 · 所有人</div><div class="lv">难度 <i>★★☆</i></div><span class="go">START ▶</span></div>
+    <div class="mode" data-mode="5"><div class="no">06</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div><h4>你的难题现场办</h4><p>说一件最烦的事，现场交给 AI 做完</p><div class="who">👥 每一个人</div><div class="lv">难度 <i>★★★</i></div><span class="go">START ▶</span></div>
+  </div>
+  <div class="bot bob" data-bot="front"><img src="assets/robot_front.png" alt=""></div>
+</section>
+
+<!-- ===================== F8 LOTTERY (inside BOSS card 02) ===================== -->
+<section class="frame dark" id="f8" data-in="f7:pt-f8" data-lv="PART 5 · 现场彩蛋" data-hud="dark"
+ data-note="这个抽奖器也是一句话做出来的，左边就是那句话。名单可以现场改。开抽！抽到谁，谁上来选第一个玩法。玩完一个，按 ← 回到 BOSS 关，再抽下一位。">
+  <div class="abs hd"><div class="eyebrow"><b>LIVE</b>抽一位幸运儿上台</div><div class="h1" style="margin-top:22px;font-size:76px">这个抽奖器，<br>是<span class="y">一句话</span>做出来的</div></div>
+  <div class="abs pmt"><small>✦ 只说了这一句</small><p>「帮我做一个网页抽奖器：名字可以自己填，老虎机一样滚动，抽中了放彩带。」</p></div>
+  <div class="abs names"><label><span>参与名单（一行一个，可直接改）</span><span id="ncount"></span></label><textarea id="nlist" spellcheck="false">阿杰
+小雨
+大熊
+Momo
+老王
+小鹿
+阿珍
+橙子
+小白
+凯凯
+楠楠
+豆豆</textarea></div>
+  <div class="abs machine">
+    <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mtitle">LUCKY · 无限电</div>
+    <div class="slot"><div id="lname">？</div></div>
+    <button class="btn" id="lgo">开 抽 ！</button>
+    <div class="opts"><label><input type="checkbox" id="lnorep" checked>抽过的不再抽</label><button id="lreset">重置</button></div>
+    <div class="hist" id="lhist"></div>
+  </div>
+  <div class="bot bob" data-bot="front"><img src="assets/robot_front.png" alt=""></div>
+</section>
+
+<!-- ===================== F9 HOW TO START ===================== -->
+<section class="frame light" id="f9" data-pos="2500,5250,1,-2" data-lv="PART 6 · 怎么开始" data-hud="light"
+ data-note="最后一句话带回家：别问它问题，交给它任务。开始很简单：先装一个工作台练手，熟了再上 Agent，然后把你最烦的那件真事交给它。今晚就试一件小事。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 6</b>带回家的一句话</div></div>
+  <div class="abs quote">别问它问题，<br><span class="mark">交给它任务。</span><small>说清楚目标和要交付什么，<br>剩下的让它自己去跑。</small></div>
+  <div class="abs stps">
+    <div class="s"><b>01</b><div><h4>先有个驾驶舱</h4><p>装一个工作台，接上 GPT / Claude：<span>Cherry Studio · Kelivo</span></p></div></div>
+    <div class="s"><b>02</b><div><h4>再试自动驾驶</h4><p>上手 Agent，交代目标：<span>Codex · Claude Code</span></p></div></div>
+    <div class="s dk"><b>03</b><div><h4>交一件真事给它</h4><p>海报、表格、小工具……<span>从你最烦的那件开始</span></p></div></div>
+  </div>
+  <div class="abs cta"><small>今晚的小作业</small>回家交给 AI 一件完整的事<span>—— 不是问一句，是让它做完一件</span></div>
+  <div class="bot bob" data-bot="front"><img src="assets/robot_front.png" alt=""></div>
+</section>
+
+<!-- ===================== F10 END ===================== -->
+<section class="frame dark" id="f10" data-pos="5100,5000,1,0" data-lv="SEE YOU" data-hud="none"
+ data-note="收尾：把重复的事交给 AI，把时间留给更重要的事。我们每月一期，问问大家下期想聊什么。再按一次 →，镜头会拉远，看看今天走过的一整条路。">
+  <div class="floor"></div><div class="beam"></div>
+  <img class="abs logo" src="assets/logo_light.png" alt="">
+  <div class="abs msg"><h2>把重复的事交给 AI，</h2><h2>把时间留给<span class="y">更重要的事</span>。</h2></div>
+  <div class="abs portalring"><i></i><i></i></div>
+  <div class="abs walker"><img src="assets/robot_back.png" alt=""></div>
+  <div class="abs next"><h5><b>NEXT</b>每月一期 · 下期你想玩什么？</h5>
+    <div class="topics"><span>AI 做短视频</span><span>AI 帮店铺引流</span><span>AI 修图做图</span><span>AI 做小程序</span><span>AI 3D 打印</span><span>AI 规划旅行</span></div></div>
+  <div class="abs thx"><b>谢谢大家</b><p>想继续玩？<br>欢迎回店里看真实系统和案例</p></div>
+  <div class="abs motto">TO INFINITY AND BEYOND<span>奔赴无限 · 超越极限</span></div>
+</section>
+
+</div></div>
+
+<!-- ===================== HUD ===================== -->
+<div id="hud">
+  <div id="brand"><div class="em"><img src="assets/emblem.png" alt=""></div><img class="wm d" src="assets/wordmark_dark_deep.png" alt=""><img class="wm l" src="assets/wordmark_light.png" alt=""></div>
+  <div id="lvl"><i></i><span id="lvtxt"></span></div>
+  <div id="bar"><div id="dots"><div id="pac"></div></div><div id="pg"></div></div>
+  <div id="help"><kbd>←</kbd><kbd>→</kbd>翻页　<kbd>F</kbd>全屏　<kbd>N</kbd>讲者备注　<kbd>O</kbd>全景</div>
+</div>
+<div id="ovcap"><h2>这一路，<span>都是 AI 做的</span></h2><p>海报 · 视频 · 3D 打印 · 门店系统 · 小程序 · 还有你刚看完的这份 PPT</p></div>
+<div id="notes"><h6>SPEAKER NOTES · 讲者备注</h6><div id="ntext"></div></div>
+<div id="modal"><div class="box"><button class="x" id="mx">×</button><div class="mno" id="mno"></div><h3 id="mt"></h3><div class="mwho" id="mwho"></div><div class="desc" id="md"></div><div class="stp2" id="ms"></div><div class="pr"><small>可以直接照着说的指令</small><span id="mp"></span><button id="mcopy">复制</button></div><div class="tip" id="mtip"></div></div></div>
+<canvas id="confetti" width="1920" height="1080"></canvas>
+</div></div>
+
+<script>
+(()=>{
+const stage=document.getElementById('stage'),world=document.getElementById('world'),cam3d=document.getElementById('cam3d');
+const STATIC=/static/.test(location.search);
+if(STATIC)stage.classList.add('static');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+addEventListener('scroll',()=>scrollTo(0,0));
+['viewport','stage'].forEach(id=>document.getElementById(id).addEventListener('scroll',e=>{e.target.scrollTop=0;e.target.scrollLeft=0}));
+
+/* ---------- complex helpers ---------- */
+const cm=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],ca=(a,b)=>[a[0]+b[0],a[1]+b[1]],cs=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const cd=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const cp=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+
+/* ---------- lay out frames in the world (nested ones sit exactly on their portal) ---------- */
+const F={};
+function offIn(el,root){let x=0,y=0;while(el&&el!==root){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent;}return[x,y];}
+document.querySelectorAll('.frame').forEach(el=>{
+  let x,y,s,r,parent=null;
+  if(el.dataset.pos){[x,y,s,r]=el.dataset.pos.split(',').map(Number);}
+  else{
+    const [pid,portId]=el.dataset.in.split(':');const p=F[pid];parent=pid;
+    const port=document.getElementById(portId);const [ox,oy]=offIn(port,p.el);
+    s=p.s*port.offsetWidth/1920;r=p.r;
+    const rr=p.r*Math.PI/180;
+    x=p.x+p.s*(ox*Math.cos(rr)-oy*Math.sin(rr));y=p.y+p.s*(ox*Math.sin(rr)+oy*Math.cos(rr));
+  }
+  el.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
+  F[el.id]={el,x,y,s,r,parent,steps:+(el.dataset.steps||0)};
+});
+// nested frames: corner radius in their own units so that it matches the portal (14px in parent units)
+
+// the journey line that links every top-level slide
+(()=>{const ids=['f0','f2','f3','f4','f5','f6','f7','f9','f10'];const pts=ids.map(id=>camOf(F[id]).C);
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs)-200,y0=Math.min(...ys)-200,w=Math.max(...xs)-x0+200,h=Math.max(...ys)-y0+200;
+  let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a[0]+b[0])/2;d+=` C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`;}
+  const NS='http://www.w3.org/2000/svg';const sv=document.createElementNS(NS,'svg');
+  sv.setAttribute('viewBox',`${x0} ${y0} ${w} ${h}`);Object.assign(sv.style,{position:'absolute',left:x0+'px',top:y0+'px',width:w+'px',height:h+'px',overflow:'visible'});
+  sv.innerHTML=`<path d="${d}" fill="none" stroke="#F6C21C" stroke-opacity=".18" stroke-width="60" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#F6C21C" stroke-width="10" stroke-dasharray="40 40" stroke-linecap="round" opacity=".7"/>`;
+  world.insertBefore(sv,world.firstChild);})();
+function camOf(f){
+  const rr=f.r*Math.PI/180;
+  const C=[f.x+f.s*(960*Math.cos(rr)-540*Math.sin(rr)),f.y+f.s*(960*Math.sin(rr)+540*Math.cos(rr))];
+  const m=cp(1/f.s,-rr);return{m,c:cs([960,540],cm(m,C)),C};
+}
+function camOverview(){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  Object.values(F).forEach(f=>{if(f.parent)return;const rr=f.r*Math.PI/180;
+    [[0,0],[1920,0],[0,1080],[1920,1080]].forEach(([u,v])=>{const X=f.x+f.s*(u*Math.cos(rr)-v*Math.sin(rr)),Y=f.y+f.s*(u*Math.sin(rr)+v*Math.cos(rr));
+      x0=Math.min(x0,X);y0=Math.min(y0,Y);x1=Math.max(x1,X);y1=Math.max(y1,Y);});});
+  const s=Math.max((x1-x0)/1840,(y1-y0)/760)*1.04;
+  const C=[(x0+x1)/2,(y0+y1)/2];const m=[1/s,0];return{m,c:cs([960,430],cm(m,C)),C};
+}
+function applyCam(k,tilt){
+  world.style.transform=`matrix(${k.m[0]},${k.m[1]},${-k.m[1]},${k.m[0]},${k.c[0]},${k.c[1]})`;
+  cam3d.style.transform=tilt?`perspective(2000px) rotateY(${tilt[0]}deg) rotateX(${tilt[1]}deg)`:'';
+  cull(k);drawSpace(k);
+}
+function cull(k){
+  const sc=Math.hypot(k.m[0],k.m[1]);
+  Object.values(F).forEach(f=>{
+    const w=1920*f.s*sc;const fc=camOf(f).C;const p=ca(cm(k.m,fc),k.c);const R=w*0.6;
+    const vis=w>6&&p[0]+R>-200&&p[0]-R<2120&&p[1]+R>-200&&p[1]-R<1280;
+    f.el.style.visibility=vis?'visible':'hidden';
+  });
+}
+
+/* ---------- star field that drifts with the camera ---------- */
+const sp=document.getElementById('space'),sx=sp.getContext('2d');
+const STARS=[...Array(260)].map(()=>({x:Math.random(),y:Math.random(),z:Math.random()*.9+.1,s:Math.random()*1.6+.3}));
+function drawSpace(k){
+  const g=sx.createRadialGradient(960,540,100,960,540,1300);g.addColorStop(0,'#10141d');g.addColorStop(1,'#040507');
+  sx.fillStyle=g;sx.fillRect(0,0,1920,1080);
+  const C=cd(cs([960,540],k.c),k.m);const sc=Math.hypot(k.m[0],k.m[1]);
+  STARS.forEach(st=>{
+    const px=((st.x*3000-C[0]*0.05*st.z)%3000+3000)%3000-540, py=((st.y*1800-C[1]*0.05*st.z)%1800+1800)%1800-360;
+    sx.globalAlpha=.25+.6*st.z;sx.fillStyle=st.z>.8?'#F6C21C':'#cfe9ff';
+    sx.beginPath();sx.arc(px,py,st.s*Math.min(2.2,Math.max(.6,Math.pow(sc,.08))),0,7);sx.fill();
+  });sx.globalAlpha=1;
+}
+
+/* ---------- camera flight: zoom about the fixed point, with a pull-back between siblings ---------- */
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function isAncestor(a,b){let f=F[b];while(f&&f.parent){if(f.parent===a)return true;f=F[f.parent];}return false;}
+let cur=null,anim=null;
+function fly(A,B,opt,done){
+  if(anim)cancelAnimationFrame(anim.id);
+  const q=cd(B.m,A.m);const mag=Math.hypot(q[0],q[1]),ang=Math.atan2(q[1],q[0]);
+  const spiral=Math.abs(Math.log(mag))>0.04||Math.abs(ang)>0.004;
+  let P,Q;if(spiral){P=cd(cs(B.c,A.c),cs(A.m,B.m));Q=ca(cm(A.m,P),A.c);}
+  const W0=cd(cs([960,540],A.c),A.m),W1=cd(cs([960,540],B.c),B.m);
+  const dist=Math.hypot(W1[0]-W0[0],(W1[1]-W0[1])*1.6);
+  const smax=Math.max(1/Math.hypot(A.m[0],A.m[1]),1/Math.hypot(B.m[0],B.m[1]));
+  const dip=opt.nested?0:Math.min(2.6,.3+dist/(1920*smax)*.6);
+  const scrB=ca(cm(A.m,W1),A.c);const dir=Math.sign(scrB[0]-960)||1;
+  const dur=(opt.dur||(opt.nested?1900:1700))*(/slow/.test(location.search)?8:1);const t0=performance.now();
+  stage.classList.add('flying');world.style.willChange='transform';
+  const step=now=>{
+    let t=Math.min(1,(now-t0)/dur);const fz=location.search.match(/freeze=([\d.]+)/);if(fz&&t>=+fz[1]){t=+fz[1];}const e=ease(t);
+    let k;
+    if(spiral){const mt=cm(A.m,cp(Math.pow(mag,e),ang*e));k={m:mt,c:cs(Q,cm(mt,P))};}
+    else{const mt=cm(A.m,cp(Math.pow(mag,e),ang*e));const Wt=[W0[0]+(W1[0]-W0[0])*e,W0[1]+(W1[1]-W0[1])*e];k={m:mt,c:cs([960,540],cm(mt,Wt))};}
+    const f=1/(1+dip*Math.sin(Math.PI*e));
+    if(f!==1)k={m:[k.m[0]*f,k.m[1]*f],c:[k.c[0]*f+960*(1-f),k.c[1]*f+540*(1-f)]};
+    const sw=Math.sin(Math.PI*e);
+    applyCam(k,opt.nested?[0,0]:[-dir*7*sw,2.5*sw]);
+    if(fz&&t>=+fz[1])return;
+    if(t<1)anim={id:requestAnimationFrame(step)};
+    else{anim=null;stage.classList.remove('flying');world.style.willChange='auto';applyCam(B,null);done&&done();}
+  };
+  anim={id:requestAnimationFrame(step)};
+}
+
+/* ---------- stops & steps ---------- */
+const STOPS=['f0','f1','f2','f3','f4','f5','z1','z2','z3','j1','j2','j3','j4','f6','f7','f8','f9','f10','ov'];
+let si=-1,step=0,camNow=null;
+const camFor=id=>id==='ov'?camOverview():camOf(F[id]);
+function setStep(n){
+  const f=F[STOPS[si]];if(!f)return;step=n;
+  for(let k=1;k<=f.steps;k++)f.el.classList.toggle('st'+k,k<=n);
+}
+function go(i,opt={}){
+  if(i<0||i>=STOPS.length)return;
+  if(stage.classList.contains('playing'))document.getElementById('gexit').click();
+  const from=STOPS[si],to=STOPS[i];
+  if(si>=0&&F[from])F[from].el.classList.remove('here');
+  const target=camFor(to);
+  const arrive=()=>{
+    camNow=target;
+    if(F[to]){F[to].el.classList.add('here');arriveFx(to);}
+    stage.classList.toggle('at-ov',to==='ov');
+  };
+  const prevSi=si;si=i;
+  const f=F[to];
+  setStep(opt.atEnd&&f?f.steps:0);
+  hud(to);
+  if(!camNow||opt.instant){applyCam(target,null);arrive();return;}
+  const nested=!!(F[from]&&F[to]&&(isAncestor(from,to)||isAncestor(to,from)));
+  fly(camNow,target,{nested,dur:to==='ov'?2600:undefined},arrive);
+}
+function next(){const f=F[STOPS[si]];if(f&&step<f.steps){setStep(step+1);return;}go(si+1);}
+function prev(){if(step>0){setStep(step-1);return;}go(si-1,{atEnd:true});}
+
+/* ---------- HUD ---------- */
+const dots=document.getElementById('dots'),pac=document.getElementById('pac'),N=STOPS.length;const dotEls=[];
+for(let i=0;i<N;i++)for(let k=0;k<2;k++){const ff=(i+k/2)/(N-1);if(ff>1)break;const d=document.createElement('div');d.className='dot'+(k===0?' big':'');d.style.left=(ff*100)+'%';d.dataset.f=ff;dots.appendChild(d);dotEls.push(d);}
+dots.addEventListener('click',e=>{const r=dots.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(N-1)))});
+function hud(id){
+  const f=F[id];const theme=f?f.el.dataset.hud:'dark';
+  stage.classList.toggle('hud-dark',theme!=='light');stage.classList.toggle('no-hud',theme==='none'||id==='ov');
+  document.getElementById('lvtxt').textContent=f?f.el.dataset.lv:'OVERVIEW';
+  document.getElementById('ntext').textContent=f?f.el.dataset.note:'全景：今天走过的一整条路。';
+  const ff=si/(N-1);pac.style.left=(ff*100)+'%';dotEls.forEach(d=>d.classList.toggle('eaten',+d.dataset.f<=ff+1e-6));
+  document.getElementById('pg').textContent=String(si+1).padStart(2,'0')+' / '+N;
+  document.getElementById('help').style.opacity=si===0?1:0;
+  history.replaceState(null,'',location.search+'#'+(si+1));
+}
+
+/* ---------- arrival effects (things that only appear once you are "inside" a slide) ---------- */
+let timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,ms));
+function arriveFx(id){
+  timers.forEach(clearTimeout);timers=[];
+  const el=F[id].el;
+  el.querySelectorAll('[data-seq] .stp').forEach((s,i)=>{s.classList.remove('on');later(()=>s.classList.add('on'),STATIC?0:500+i*650);});
+  el.querySelectorAll('.callout').forEach((c,i)=>{c.classList.remove('on');later(()=>c.classList.add('on'),STATIC?0:1400+i*700);});
+  el.querySelectorAll('.ln').forEach((l,i)=>{l.classList.remove('on');later(()=>l.classList.add('on'),STATIC?0:400+i*800);});
+  el.querySelectorAll('[data-type]').forEach(p=>{
+    if(!p.dataset.full)p.dataset.full=p.textContent;if(STATIC){p.textContent=p.dataset.full;return;}
+    const t=p.dataset.full;const sp=+(p.dataset.speed||38);p.textContent='';[...t].forEach((ch,i)=>later(()=>p.textContent+=ch,900+i*sp));});
+  if(id==='f1'&&!STATIC){const a=document.getElementById('f1ai');if(!a.dataset.full)a.dataset.full=a.textContent;const t=a.dataset.full;a.textContent='';[...t].forEach((ch,i)=>later(()=>a.textContent+=ch,900+i*55));}
+  if(id==='f8')updCount();
+  syncVideos(id);
+  if(id==='z1'){if(!STATIC)z1Reset();}else if(window.baStop)baStop();
+  if(id==='z3')later(()=>gameLoad(),STATIC?0:1800);
+}
+// 3D turntable on case 03
+(()=>{const imgs=[...document.querySelectorAll('#tt img')];let k=0;setInterval(()=>{imgs[k].classList.remove('on');k=(k+1)%imgs.length;imgs[k].classList.add('on');},520);})();
+
+
+/* videos: show the poster until real frames are playing */
+document.querySelectorAll('.frame video').forEach(v=>{const w=document.createElement('div');w.className='vwrap';w.style.backgroundImage=`url("${v.getAttribute('poster')}")`;
+  v.parentNode.insertBefore(w,v);w.appendChild(v);v.addEventListener('playing',()=>w.classList.add('ready'));});
+/* ---------- videos: play only while you're on that slide; steps follow the video ---------- */
+function syncVideos(id){
+  document.querySelectorAll('.frame video').forEach(v=>{const fr=v.closest('.frame');const on=F[id]&&(F[id].el.contains(v)||(F[fr.id]&&F[fr.id].parent===id));if(on&&!STATIC){v.currentTime=0;v.play().catch(()=>{});}else v.pause();});
+}
+document.querySelectorAll('.vsync').forEach(box=>{
+  const v=document.getElementById(box.dataset.video);if(!v)return;const st=[...box.querySelectorAll('.stp')];
+  const ts=st.map(x=>+x.dataset.t);const cap=v.closest('.bkwin')?document.getElementById('bkcap'):null;
+  v.addEventListener('timeupdate',()=>{let k=0;ts.forEach((t,i)=>{if(v.currentTime>=t)k=i;});
+    st.forEach((x,i)=>{x.classList.toggle('on',i<=k);x.classList.toggle('now',i===k);});
+    if(cap){const t=st[k].textContent.replace(/^\d+/,'').trim();if(cap.textContent!==t)cap.textContent=t;}});
+  st.forEach((x,i)=>x.addEventListener('click',e=>{e.stopPropagation();if(box.closest('#z1')&&ts[i]<21.2&&window.z1Reset)z1Reset();v.currentTime=ts[i]+.05;v.play().catch(()=>{});}));
+});
+/* before / after slider */
+(()=>{const ba=document.getElementById('ba');if(!ba)return;let drag=false,auto=null;
+  const set=x=>ba.style.setProperty('--x',(Math.max(0,Math.min(1,x))*100)+'%');
+  const pos=e=>{const r=ba.getBoundingClientRect();return (e.clientX-r.left)/r.width;};
+  ba.addEventListener('pointerdown',e=>{drag=true;stopAuto();set(pos(e));e.stopPropagation();});
+  addEventListener('pointermove',e=>{if(drag)set(pos(e));});addEventListener('pointerup',()=>drag=false);
+  ba.addEventListener('click',e=>e.stopPropagation());
+  function stopAuto(){if(auto){cancelAnimationFrame(auto);auto=null;}}
+  window.baSweep=()=>{stopAuto();const t0=performance.now();const f=n=>{const t=(n-t0)/1000;set(.5-.44*Math.cos(t*1.0));auto=requestAnimationFrame(f);};auto=requestAnimationFrame(f);};
+  window.baStop=stopAuto;set(1);
+  const z=document.getElementById('z1'),v=document.getElementById('v-photo');let tm=[];
+  window.z1Reset=()=>{tm.forEach(clearTimeout);tm=[];stopAuto();z.classList.remove('rev','done');set(1);};
+  window.z1Reveal=(jump)=>{if(z.classList.contains('rev'))return;z.classList.add('rev');set(1);if(jump&&v){v.currentTime=21.3;v.play().catch(()=>{});}
+    tm.push(setTimeout(()=>{set(.06);z.classList.add('done');window.baSweep();},2950));};
+  if(v)v.addEventListener('timeupdate',()=>{if(v.currentTime>=21.2&&v.currentTime<26&&z.classList.contains('here'))z1Reveal();});
+  document.getElementById('z1go').addEventListener('click',e=>{e.stopPropagation();z1Reveal(true);});
+  if(STATIC){z.classList.add('rev','done');set(.5);}
+})();
+/* live game inside the slide */
+(()=>{const box=document.getElementById('gamebox'),fr=document.getElementById('gframe');if(!box)return;
+  let loaded=false;
+  window.gameLoad=()=>{if(loaded||STATIC||!window.GAME_HTML)return;loaded=true;fr.srcdoc=window.GAME_HTML;fr.onload=()=>{setTimeout(()=>box.classList.add('live'),400);
+    try{fr.contentWindow.addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'&&stage.classList.contains('playing')){document.getElementById('gexit').click();return;}
+      if(!stage.classList.contains('playing')&&['PageDown','PageUp','ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();window.focus();(k==='PageDown'||k==='ArrowRight'?next:prev)();}});}catch(err){}};};
+  document.getElementById('gbig').addEventListener('click',e=>{e.stopPropagation();gameLoad();box.classList.add('big');stage.classList.add('playing');});
+  document.getElementById('gexit').addEventListener('click',e=>{e.stopPropagation();box.classList.remove('big');stage.classList.remove('playing');});
+  box.addEventListener('click',e=>e.stopPropagation());
+})();
+
+/* ---------- robots blink ---------- */
+document.querySelectorAll('[data-bot="front"]').forEach((b,i)=>{[[29.5,23.6],[57.6,23.6]].forEach(([l,t])=>{const d=document.createElement('i');d.className='lid';Object.assign(d.style,{left:l+'%',top:t+'%',width:'11%',height:'14.4%',animationDelay:(-i*1.3)+'s'});b.appendChild(d);});});
+
+/* ---------- clicks: portals jump, BOSS cards open modes ---------- */
+document.querySelectorAll('.portal[data-go]').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();go(STOPS.indexOf(p.dataset.go));}));
+document.getElementById('pt-f1').addEventListener('click',e=>{e.stopPropagation();go(1);});
+const MODES=[
+ {t:'一键修图',w:'美业 · 摄影 · 宝妈 · 所有人',tool:'Kelivo / Cherry Studio + GPT',d:'换背景、去路人、老照片修复上色——不用会 PS，说一句就改好。',s:['现场找一位朋友，要一张他手机里的照片','说清楚想怎么改','不满意就接着说，改到满意'],p:'把这张照片的背景换成海边日落，去掉后面的路人，人物和衣服保持不变，光线自然一点。',tip:'用在座朋友自己的照片，效果最有说服力'},
+ {t:'3 分钟出海报',w:'开店 · 餐饮 · 健身',tool:'Kelivo / Cherry Studio + GPT',d:'报出你的活动，海报和朋友圈文案一起出，拿去就能发。',s:['请一位老板报出自己店的活动','AI 出海报 + 3 条文案','改字、改颜色，一句话的事'],p:'我开奶茶店，周六第二杯半价。做一张竖版海报，清新夏日风，主图是一杯水果茶；再写 3 条朋友圈文案。',tip:'海报上的中文字，现在也能写得很准了'},
+ {t:'照片变手办',w:'所有人 · 情侣 · 宝妈',tool:'Kelivo / Cherry Studio + GPT',d:'把你的照片变成 Q 版 3D 手办、卡通头像——喜欢的话，我们还能真的打印出来。',s:['拍一张现场朋友的照片','一句话变成 Q 版手办','做完直接拿去当头像'],p:'把这张照片里的人做成一个 Q 版 3D 手办，站在透明底座上，旁边放一个印着他名字的包装盒，产品摄影质感。',tip:'最容易引爆全场的一个，适合热场'},
+ {t:'一句话做 PPT',w:'上班族 · 老师 · 销售',tool:'Codex / Claude Code',d:'给一个主题和资料，Agent 直接做出带动画的 PPT——就像你正在看的这份。',s:['给一段资料或一个主题','说清楚页数、风格','先开跑，最后回来看成品'],p:'用下面这段店铺介绍，做一份 6 页的招商 PPT：黑黄配色，每页都有动画，最后一页放联系方式。',tip:'这个最耗时，可以先开始，等其他玩法做完再回来看'},
+ {t:'一句话做工具',w:'小店老板 · 所有人',tool:'Codex / Claude Code',d:'不会编程也没关系：说清楚想要什么，它直接做出能用的小工具。',s:['想一个你天天在算、在记的东西','一句话说需求','打开就能用，不顺手让它改'],p:'做一个网页版游戏计费器：可以选机位，点开始计时，结束自动按小时算钱，黑黄配色。',tip:'右上角那个抽奖器，就是一句话做出来的'},
+ {t:'你的难题现场办',w:'每一个人',tool:'Cherry Studio + Claude / Codex',d:'说一件你工作里最烦、最重复的事，现场交给 AI 做完，交回成品。',s:['说一件最烦、最重复的事','一起把目标和要交的东西说清楚','交给 AI，看它做完'],p:'这是我这个月的流水截图，帮我整理成表格，算出每天的营业额，再画一张趋势图。',tip:'不是问它问题，是让它交回一个成品'}
+];
+const modal=document.getElementById('modal');
+document.querySelectorAll('.mode').forEach(m=>m.addEventListener('click',()=>{
+  const i=+m.dataset.mode,o=MODES[i];
+  document.getElementById('mno').textContent='MODE 0'+(i+1)+' · 大家一起玩';
+  document.getElementById('mt').textContent=o.t;document.getElementById('md').textContent=o.d;
+  document.getElementById('mwho').innerHTML=`<span>👥 ${o.w}</span><span class="t">🛠 演示用：${o.tool}</span>`;
+  document.getElementById('ms').innerHTML=o.s.map((x,k)=>`<div><b>STEP ${k+1}</b>${x}</div>`).join('');
+  document.getElementById('mp').textContent=o.p;document.getElementById('mtip').innerHTML='<span>TIP</span>'+o.tip;
+  document.getElementById('mcopy').textContent='复制';modal.classList.add('show');
+}));
+function closeModal(){modal.classList.remove('show')}
+document.getElementById('mx').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.getElementById('mcopy').onclick=e=>{const t=document.getElementById('mp').textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>e.target.textContent='已复制 ✓').catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();e.target.textContent='已复制 ✓';});};
+
+/* ---------- lottery ---------- */
+const nlist=document.getElementById('nlist'),lname=document.getElementById('lname');let drawn=[];
+const names=()=>nlist.value.split(/\n|,|，/).map(s=>s.trim()).filter(Boolean);
+const pool=()=>{const a=names();return document.getElementById('lnorep').checked?a.filter(n=>!drawn.includes(n)):a};
+function updCount(){document.getElementById('ncount').textContent=names().length+' 人 · 剩 '+pool().length+' 人可抽'}
+nlist.addEventListener('input',updCount);document.getElementById('lnorep').addEventListener('change',updCount);
+document.getElementById('lreset').onclick=()=>{drawn=[];lname.textContent='？';document.getElementById('lhist').textContent='';updCount()};
+let spinning=false;
+document.getElementById('lgo').onclick=e=>{e.currentTarget.blur();if(spinning)return;const p=pool();if(!p.length){lname.textContent='抽完啦';return;}
+  spinning=true;lname.classList.remove('done');lname.classList.add('spin');const all=names(),win=p[Math.random()*p.length|0];let delay=40,el=0;
+  const tick=()=>{lname.textContent=all[Math.random()*all.length|0];el+=delay;
+    if(el<2600){delay=delay*1.07+2;setTimeout(tick,delay)}else{lname.textContent=win;lname.classList.remove('spin');void lname.offsetWidth;lname.classList.add('done');drawn.push(win);document.getElementById('lhist').textContent='已抽中：'+drawn.join('、');updCount();confetti();spinning=false;}};tick();};
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let parts=[],raf=null;
+function confetti(){const cols=['#F6C21C','#29E0F5','#ffffff','#FF6FA3','#141414'];
+  for(let i=0;i<220;i++)parts.push({x:1395+(Math.random()-.5)*300,y:420,vx:(Math.random()-.5)*26,vy:-Math.random()*24-8,s:Math.random()*14+6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%5],life:0});if(!raf)loop();}
+function loop(){cx.clearRect(0,0,1920,1080);parts.forEach(p=>{p.vy+=.55;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
+  parts=parts.filter(p=>p.y<1150&&p.life<300);raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,1920,1080),null);}
+
+/* tap to navigate on touch screens */
+addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches)return;if(e.target.closest('.portal,.mode,#modal,textarea,button,input,label,#dots,#notes,#gamebox,#ba,.vsync,video'))return;(e.clientX>innerWidth/2?next:prev)();});
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{
+  if(stage.classList.contains('playing')){if(e.key==='Escape')document.getElementById('gexit').click();return;}
+  if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return;}
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();if(modal.classList.contains('show')){closeModal();return;}next();}
+  else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev();}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='o'||k==='O'){go(si===N-1?0:N-1);}
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('show');
+  else if(k==='Escape'){closeModal();document.getElementById('notes').classList.remove('show');}
+});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)(d<0?next:prev)();tx=null});
+
+window.deck={go,next,prev,F,STOPS};
+/* ---------- start ---------- */
+const h=parseInt(location.hash.slice(1));const sm=location.search.match(/step=(\d+)/);
+go(h>0&&h<=N?h-1:0,{instant:true});
+if(/autonext/.test(location.search))setTimeout(()=>{const f=F[STOPS[si]];if(f)setStep(f.steps);go(si+1);},300);
+if(sm)setStep(+sm[1]);else if(STATIC&&F[STOPS[si]])setStep(F[STOPS[si]].steps);
+})();
+</script>
+<script src="assets/game.js"></script>
+</body>
+</html>
