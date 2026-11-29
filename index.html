@@ -2,7 +2,10 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#050608">
 <title>无限电 AI 交流分享会 · 把 AI 带入生活</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -15,9 +18,10 @@
   --ease:cubic-bezier(.16,1,.3,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#050608;overflow:hidden;font-family:var(--zh);color:var(--ink);-webkit-font-smoothing:antialiased}
-#viewport{position:fixed;inset:0;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;background:#06070a}
+html,body{width:100%;height:100%;background:#050608;overflow:hidden;position:fixed;inset:0;overscroll-behavior:none;touch-action:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;font-family:var(--zh);color:var(--ink);-webkit-font-smoothing:antialiased}
+#viewport{position:fixed;inset:0;overflow:hidden;touch-action:none}
+#stage textarea{-webkit-user-select:text;user-select:text;touch-action:auto}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow:hidden;background:#06070a}
 img{display:block;user-select:none;-webkit-user-drag:none}
 .abs{position:absolute}
 .en{font-family:var(--en)}
@@ -296,6 +300,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 .gpp{left:1196px;top:830px;width:640px;border-radius:18px;padding:18px 22px;background:#0f1114;box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s var(--ease)}
 .gpp small{font:700 15px/1 var(--zh);letter-spacing:.12em;color:var(--c)}
 .gpp p{font-size:20px;line-height:1.6;color:#e9f8fa;margin-top:8px}
+.gpp,.bacap{pointer-events:none}
 #z1.done .bacap,#z1.done .gpp{opacity:1;transform:none}
 .vsync .stp{cursor:pointer}
 .stp.now{opacity:1;transform:none}
@@ -589,6 +594,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #pg{font:700 22px/1 var(--en);letter-spacing:.1em;color:var(--ink);min-width:92px;text-align:right}
 #stage.hud-dark #pg{color:#e9e4d6}
 #help{position:absolute;left:56px;bottom:76px;font:500 18px/1 var(--zh);color:var(--mut);letter-spacing:.06em;z-index:55;transition:opacity .6s;white-space:nowrap}
+#help .tc{display:none}.touch #help .kb{display:none}.touch #help .tc{display:inline;font-size:24px}
 #help kbd{font:700 15px/1 var(--en);border:1.5px solid currentColor;border-radius:6px;padding:3px 7px;margin:0 4px}
 #ovcap{position:absolute;left:0;right:0;bottom:90px;text-align:center;color:#fff;opacity:0;transition:opacity 1s;z-index:56;pointer-events:none}
 #ovcap h2{font-size:64px;font-weight:900;text-shadow:0 6px 40px rgba(0,0,0,.8)}
@@ -619,12 +625,13 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 #modal .tip span{background:var(--y);padding:4px 10px;border-radius:6px;font-size:20px}
 #confetti{position:absolute;inset:0;pointer-events:none;z-index:65}
 .static #help{display:none}
-#rot{display:none}
-@media (orientation:portrait) and (max-width:900px){#rot{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:999;align-items:center;justify-content:center;gap:10px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(14,15,18,.92);color:#F6C21C;font:700 15px/1.4 'Noto Sans SC','PingFang SC',sans-serif;letter-spacing:.04em}}
+#rot{position:fixed;left:50%;top:50%;z-index:999;transform:translate(-50%,-50%) rotate(var(--rr,0deg));display:none;align-items:center;gap:12px;padding:14px 22px;border-radius:40px;
+  background:rgba(14,15,18,.9);color:#F6C21C;font:700 15px/1.4 'Noto Sans SC','PingFang SC',sans-serif;letter-spacing:.04em;box-shadow:0 0 0 1.5px rgba(246,194,28,.5);white-space:nowrap;pointer-events:none;transition:opacity .6s}
+#rot.show{display:flex}#rot.hide{opacity:0}
 </style>
 </head>
 <body>
-<div id="rot">📱 横过手机看效果更好 · 左右滑动翻页，点屏幕右侧也可以下一页</div>
+<div id="rot">📱 横过手机看 · 左右滑动或点两侧翻页</div>
 <div id="viewport"><div id="stage">
 <canvas id="space" width="1920" height="1080"></canvas>
 <div id="cam3d"><div id="world">
@@ -1011,7 +1018,7 @@ Momo
   <div id="brand"><div class="em"><img src="assets/emblem.webp" alt=""></div><img class="wm d" src="assets/wordmark_dark_deep.webp" alt=""><img class="wm l" src="assets/wordmark_light.webp" alt=""></div>
   <div id="lvl"><i></i><span id="lvtxt"></span></div>
   <div id="bar"><div id="dots"><div id="pac"></div></div><div id="pg"></div></div>
-  <div id="help"><kbd>←</kbd><kbd>→</kbd>翻页　<kbd>F</kbd>全屏　<kbd>N</kbd>讲者备注　<kbd>O</kbd>全景</div>
+  <div id="help"><span class="kb"><kbd>←</kbd><kbd>→</kbd>翻页　<kbd>F</kbd>全屏　<kbd>N</kbd>讲者备注　<kbd>O</kbd>全景</span><span class="tc">👆 左右滑动 / 点屏幕两侧翻页</span></div>
 </div>
 <div id="ovcap"><h2>这一路，<span>都是 AI 做的</span></h2><p>海报 · 视频 · 3D 打印 · 门店系统 · 小程序 · 还有你刚看完的这份 PPT</p></div>
 <div id="notes"><h6>SPEAKER NOTES · 讲者备注</h6><div id="ntext"></div></div>
@@ -1024,8 +1031,20 @@ Momo
 const stage=document.getElementById('stage'),world=document.getElementById('world'),cam3d=document.getElementById('cam3d');
 const STATIC=/static/.test(location.search);
 if(STATIC)stage.classList.add('static');
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
-addEventListener('resize',fit);fit();
+const TOUCH=matchMedia('(pointer:coarse)').matches||('ontouchstart' in window&&navigator.maxTouchPoints>0);
+if(TOUCH)document.documentElement.classList.add('touch');
+let ROT=0,SC=1;
+function fit(){const vv=window.visualViewport,w=vv?vv.width:innerWidth,h=vv?vv.height:innerHeight;
+  ROT=(TOUCH&&h>w*1.05)?90:0;
+  SC=ROT?Math.min(h/1920,w/1080):Math.min(w/1920,h/1080);
+  stage.style.transform=`translate(-50%,-50%) rotate(${ROT}deg) scale(${SC})`;
+  const r=document.getElementById('rot');if(r){r.style.setProperty('--rr',ROT+'deg');}
+  if(TOUCH)stage.classList.add('touch');window.__rot=ROT;}
+/* screen point -> 1920x1080 stage point (handles the auto-rotation) */
+window.stagePt=(cx,cy)=>{const r=document.getElementById('viewport').getBoundingClientRect();let dx=cx-(r.left+r.width/2),dy=cy-(r.top+r.height/2);
+  if(ROT){const t=dx;dx=dy;dy=-t;}return{x:960+dx/SC,y:540+dy/SC};};
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+if(TOUCH){const r=document.getElementById('rot');r.classList.add('show');setTimeout(()=>r.classList.add('hide'),3200);setTimeout(()=>r.classList.remove('show','hide'),4000);}
 addEventListener('scroll',()=>scrollTo(0,0));
 ['viewport','stage'].forEach(id=>document.getElementById(id).addEventListener('scroll',e=>{e.target.scrollTop=0;e.target.scrollLeft=0}));
 
@@ -1166,7 +1185,7 @@ function prev(){if(step>0){setStep(step-1);return;}go(si-1,{atEnd:true});}
 /* ---------- HUD ---------- */
 const dots=document.getElementById('dots'),pac=document.getElementById('pac'),N=STOPS.length;const dotEls=[];
 for(let i=0;i<N;i++)for(let k=0;k<2;k++){const ff=(i+k/2)/(N-1);if(ff>1)break;const d=document.createElement('div');d.className='dot'+(k===0?' big':'');d.style.left=(ff*100)+'%';d.dataset.f=ff;dots.appendChild(d);dotEls.push(d);}
-dots.addEventListener('click',e=>{const r=dots.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(N-1)))});
+dots.addEventListener('click',e=>{if(TOUCH)return;const r=dots.getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*(N-1)))});
 function hud(id){
   const f=F[id];const theme=f?f.el.dataset.hud:'dark';
   stage.classList.toggle('hud-dark',theme!=='light');stage.classList.toggle('no-hud',theme==='none'||id==='ov');
@@ -1219,8 +1238,8 @@ document.querySelectorAll('.vsync').forEach(box=>{
 /* before / after slider */
 (()=>{const ba=document.getElementById('ba');if(!ba)return;let drag=false,auto=null;
   const set=x=>ba.style.setProperty('--x',(Math.max(0,Math.min(1,x))*100)+'%');
-  const pos=e=>{const r=ba.getBoundingClientRect();return (e.clientX-r.left)/r.width;};
-  ba.addEventListener('pointerdown',e=>{drag=true;stopAuto();set(pos(e));e.stopPropagation();});
+  const pos=e=>{const p=stagePt(e.clientX,e.clientY);return (p.x-ba.offsetLeft)/ba.offsetWidth;};
+  ba.addEventListener('pointerdown',e=>{drag=true;stopAuto();set(pos(e));e.stopPropagation();try{ba.setPointerCapture(e.pointerId)}catch(_){}});
   addEventListener('pointermove',e=>{if(drag)set(pos(e));});addEventListener('pointerup',()=>drag=false);
   ba.addEventListener('click',e=>e.stopPropagation());
   function stopAuto(){if(auto){cancelAnimationFrame(auto);auto=null;}}
@@ -1270,8 +1289,8 @@ document.querySelectorAll('.vsync').forEach(box=>{
     show(((Math.round(pos)%N)+N)%N);render();
     if(ring.closest('.frame').classList.contains('here')&&!drag&&now>idle&&Math.abs(target-pos)<.01){target+=1;idle=now+4200;}
     requestAnimationFrame(tick);}
-  ring.addEventListener('pointerdown',e=>{e.stopPropagation();drag={x:e.clientX,p:pos,moved:false};ring.setPointerCapture(e.pointerId);});
-  ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;pos=drag.p-dx/300;});
+  ring.addEventListener('pointerdown',e=>{e.stopPropagation();drag={x:stagePt(e.clientX,e.clientY).x,p:pos,moved:false};ring.setPointerCapture(e.pointerId);});
+  ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=stagePt(e.clientX,e.clientY).x-drag.x;if(Math.abs(dx)>4)drag.moved=true;pos=drag.p-dx/300;});
   ring.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;idle=performance.now()+9000;
     if(moved){target=Math.round(pos);}else{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.pc3');if(c)goTo(cards.indexOf(c),true);}});
   ring.addEventListener('click',e=>e.stopPropagation());
@@ -1326,7 +1345,6 @@ function loop(){cx.clearRect(0,0,1920,1080);parts.forEach(p=>{p.vy+=.55;p.vx*=.9
   parts=parts.filter(p=>p.y<1150&&p.life<300);raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,1920,1080),null);}
 
 /* tap to navigate on touch screens */
-addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches)return;if(e.target.closest('.portal,.mode,#modal,textarea,button,input,label,#dots,#notes,#gamebox,#ba,.vsync,video,#ring'))return;(e.clientX>innerWidth/2?next:prev)();});
 /* ---------- keys ---------- */
 addEventListener('keydown',e=>{
   if(stage.classList.contains('playing')){if(e.key==='Escape')document.getElementById('gexit').click();return;}
@@ -1340,8 +1358,19 @@ addEventListener('keydown',e=>{
   else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('show');
   else if(k==='Escape'){closeModal();document.getElementById('notes').classList.remove('show');}
 });
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)(d<0?next:prev)();tx=null});
+/* ---------- touch: swipe / tap to navigate (one action per gesture, debounced) ---------- */
+(()=>{let t0=null,lastNav=0;const INTER='.portal,.mode,#modal,textarea,button,input,label,#notes,#gamebox,#ba,.vsync,#ring,a';
+  const nav=f=>{const now=performance.now();if(now-lastNav<650)return;lastNav=now;f();};
+  addEventListener('touchstart',e=>{if(e.touches.length!==1){t0=null;return;}const t=e.touches[0];t0={x:t.clientX,y:t.clientY,t:performance.now(),inter:!!e.target.closest(INTER)};},{passive:true});
+  addEventListener('touchmove',e=>{if(e.target.closest('textarea'))return;if(e.cancelable)e.preventDefault();},{passive:false});
+  addEventListener('touchend',e=>{if(!t0)return;const t=e.changedTouches[0];let dx=t.clientX-t0.x,dy=t.clientY-t0.y;const dt=performance.now()-t0.t;const inter=t0.inter;t0=null;
+    if(ROT){const q=dx;dx=dy;dy=-q;}
+    if(stage.classList.contains('playing'))return;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2&&dt<900){if(inter&&e.target.closest('#ring,#ba'))return;nav(dx<0?next:prev);return;}
+    if(Math.abs(dx)<12&&Math.abs(dy)<12&&dt<450&&!inter){const p=stagePt(t.clientX,t.clientY);if(document.getElementById('modal').classList.contains('show'))return;
+      if(e.cancelable)e.preventDefault();nav(p.x>960?next:prev);}},{passive:false});
+  addEventListener('gesturestart',e=>e.preventDefault());
+})();
 
 window.deck={go,next,prev,F,STOPS};
 /* ---------- start ---------- */
