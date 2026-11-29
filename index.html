@@ -385,15 +385,29 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 /* ---------------- cases ---------------- */
 .case .hd{left:100px;top:120px}
-#z2 .col{left:100px;top:330px;width:650px}
-#z2 .prompt{left:100px;top:690px;width:650px;height:330px;border-radius:22px;background:#0a0b0e;box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset;padding:22px 26px}
-#z2 .prompt small{font:700 15px/1 var(--en);letter-spacing:.22em;color:var(--c)}
-#z2 .prompt p{font:500 21px/1.7 var(--mono);color:#e9f8fa;margin-top:12px}
-#z2 .p1{left:800px;top:120px;width:500px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
-#z2 .p1 img,#z2 .p2 img{width:100%}
-#z2 .p2{left:1340px;top:220px;width:480px;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6)}
-#z2 .cap{position:absolute;font-size:22px;font-weight:800;color:#cfcac0;display:flex;gap:10px;align-items:center}
-#z2 .cap b{font:800 16px/1 var(--en);letter-spacing:.14em;background:#2bd9a0;color:#062;padding:6px 9px;border-radius:6px}
+#z2 .psay{left:100px;top:700px;width:620px;min-height:250px;border-radius:22px;padding:24px 28px;background:#0f1114;box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset,0 0 40px rgba(41,224,245,.1)}
+#z2 .pt{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#z2 .pt b{font:800 18px/1 var(--en);background:var(--y);color:#111;padding:6px 9px;border-radius:6px}
+#z2 .pt span{font-size:26px;font-weight:900;color:#fff}
+#z2 .pt em{margin-left:auto;font-style:normal;font-size:18px;font-weight:800;color:var(--c)}
+#z2 .pt em.done{color:#a9a49a}
+#z2 .psay p{font-size:25px;line-height:1.7;color:#f0f6f7;font-weight:500}
+#z2 .psay p.q::before{content:"「";color:var(--y)}#z2 .psay p.q::after{content:"」";color:var(--y)}
+#z2 .psay p .cur{display:inline-block;width:10px;height:24px;background:var(--c);vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.ring{left:760px;top:60px;width:1100px;height:960px;perspective:1800px;perspective-origin:50% 42%;cursor:grab;user-select:none}
+.ring:active{cursor:grabbing}
+.ring .spin{position:absolute;left:50%;top:45%;width:0;height:0;transform-style:preserve-3d}
+.pc3{position:absolute;left:0;top:0;width:calc(var(--w) * 1.143);height:640px;margin:-320px 0 0 calc(var(--w) * -.5715);border-radius:16px;overflow:hidden;background:#111;
+  box-shadow:0 0 0 2px rgba(255,255,255,.14),0 30px 70px rgba(0,0,0,.55);-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.16));cursor:pointer;transition:box-shadow .4s}
+.pc3 img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.pc3.front{box-shadow:0 0 0 3px var(--y),0 0 60px rgba(246,194,28,.5),0 30px 80px rgba(0,0,0,.6)}
+.pc3::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 48%,transparent 60%);background-size:260% 100%;background-position:160% 0;pointer-events:none;mix-blend-mode:overlay}
+.pc3.front::after{animation:sheen 2.4s ease-in-out .3s}
+.ring .floorglow{position:absolute;left:50%;top:80%;width:900px;height:160px;margin-left:-450px;border-radius:50%;background:radial-gradient(ellipse,rgba(246,194,28,.32),rgba(41,224,245,.08) 55%,transparent 70%);filter:blur(6px)}
+.pdots{left:860px;top:922px;width:900px;display:flex;justify-content:center;gap:10px}
+.pdots button{font:700 17px/1 var(--zh);color:#bdb8ad;background:rgba(255,255,255,.06);border:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.15) inset;padding:9px 14px;border-radius:20px;cursor:pointer;transition:.3s}
+.pdots button.on{background:var(--y);color:#111;box-shadow:0 0 24px rgba(246,194,28,.5)}
+.phint{left:860px;top:972px;width:900px;text-align:center;font-size:17px;color:#8f8a80}
 #j1 .col{left:100px;top:330px;width:560px}
 .vin{position:absolute;left:690px;width:330px;height:186px;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.12)}
 .vin img{width:100%;height:100%;object-fit:cover}
@@ -756,7 +770,7 @@ img{display:block;user-select:none;-webkit-user-drag:none}
   <div class="portal" id="pt-z2" data-go="z2" style="left:855px;top:282px;width:450px;height:253.125px"></div>
   <div class="portal" id="pt-z3" data-go="z3" style="left:1350px;top:282px;width:450px;height:253.125px"></div>
   <div class="lbl" style="left:360px;top:552px"><b>01</b>手机修图 · 照着喜欢的风格修</div>
-  <div class="lbl" style="left:855px;top:552px"><b>02</b>海报 · 看图出同款</div>
+  <div class="lbl" style="left:855px;top:552px"><b>02</b>海报 · 一句话出店铺海报</div>
   <div class="lbl" style="left:1350px;top:552px"><b>03</b>游戏 · 一段话做棋牌</div>
   <div class="portal pj" id="pt-j1" data-go="j1" style="left:360px;top:652px;width:330px;height:185.625px"></div>
   <div class="portal pj" id="pt-j2" data-go="j2" style="left:730px;top:652px;width:330px;height:185.625px"></div>
@@ -796,20 +810,24 @@ img{display:block;user-select:none;-webkit-user-drag:none}
 
 <!-- ===================== Z2 POSTER ===================== -->
 <section class="frame dark case" id="z2" data-in="f5:pt-z2" data-lv="零基础 02 · 海报" data-hud="dark"
- data-note="第二个，还是零基础。看到一张喜欢的海报，不会写提示词没关系——把图丢给 AI，让它先读图，反推出一段描述，再照着画，最后放上我们的 logo。万圣节这张、今天这张活动海报，都是这么做出来的。">
-  <div class="abs hd"><div class="lvb z"><b>零基础</b><span>★☆</span><em>会发图就能做 · 02 / 03</em></div><div class="ctitle" style="margin-top:20px">看到喜欢的图，<br>一句话出<span class="y">同款</span></div></div>
-  <div class="abs col" style="top:400px"><div class="steps" data-seq>
-    <div class="stp"><i>01</i>丢给 AI 一张喜欢的图</div>
-    <div class="stp"><i>02</i>AI 读图，反推出提示词 <em>GPT</em></div>
-    <div class="stp"><i>03</i>照着出图</div>
-    <div class="stp"><i>04</i>放上 logo、排好版，出成品</div>
+ data-note="第二个，还是零基础：店里的节日海报。右边这一圈，全是我们店真实发出去的海报，全是 AI 做的。比如万圣节这张，我只说了一句：做一张无限电万圣节海报，要有南瓜、幽灵、蝙蝠，可爱一点、别太恐怖。双十一那张更简单：发挥你的创意，别用深色，要有高级感。画面、标题的字、我们的 logo，它全包了。以前做一张要找设计、等两三天，现在说一句话、喝口水的工夫。（可以点任意一张海报转到正面，拖动也能转）">
+  <div class="abs hd"><div class="lvb z"><b>零基础</b><span>★☆</span><em>会说话就能做 · 02 / 03</em></div><div class="ctitle" style="margin-top:20px">说一句话，<br>出一张<span class="y">店铺海报</span></div></div>
+  <div class="abs col" style="top:390px;width:620px"><div class="steps" data-seq>
+    <div class="stp"><i>01</i>说清楚：什么节日、想要什么感觉</div>
+    <div class="stp"><i>02</i>AI 自己构思画面、写好标题 <em>GPT</em></div>
+    <div class="stp"><i>03</i>自动放上无限电 logo</div>
+    <div class="stp"><i>04</i>不满意？再说一句就改</div>
   </div></div>
-  <div class="abs prompt"><small>✦ AI 反推出的提示词</small><p data-type>3D 国潮插画，月夜万圣节；琥珀色透明南瓜车里，两只戴耳机、拿手柄的白色小幽灵在打游戏；满月、蝙蝠、落叶；金色立体书法标题「万圣一起鬼混」；底部大理石铭牌放无限电 logo；暖橙 + 深蓝，电影级光影，竖版 9:16</p></div>
-  <div class="abs p1 shine scanin"><img src="assets/case_halloween.webp" alt=""></div>
-  <div class="abs p2 shine scanin" style="--d:.5s"><img src="assets/poster_top.webp" alt=""></div>
-  <div class="cap" style="left:1340px;top:860px"><b>同一招</b>今天这张活动海报</div>
-  <div class="callout dl" style="left:1060px;top:180px">金色标题也是 AI 写的字</div>
-  <div class="callout dl" style="left:1020px;top:960px">logo 自动放上铭牌</div>
+  <div class="abs psay" id="psay"><div class="pt"><b id="pnum">01</b><span id="pname"></span><em id="pkind"></em></div><p id="ptxt"></p></div>
+  <div class="abs ring" id="ring"><div class="floorglow"></div><div class="spin" id="spin">
+    <div class="pc3" style="--w:315px" data-n="万圣节" data-k="我只说了这一句 ↓" data-p="我现在需要你帮我制作一张关于无限电万圣节的海报，元素要有 🎃 👻 🦇，做的相对可爱一点，因为我们游戏店要用于做宣传，不用搞的太恐怖。"><img src="assets/case_halloween.webp" alt=""></div>
+    <div class="pc3" style="--w:373px" data-n="双十一 · 好友集结日" data-k="我只说了这一句 ↓" data-p="我们再来做一个双十一的海报，发挥你的创意，整体颜色不要做成深色系，要有高级感。"><img src="assets/pst_1111.webp" alt=""></div>
+    <div class="pc3" style="--w:315px" data-n="重阳节 · 步步皆安" data-k="成品展示" data-p="节日海报：远山、云海、金色台阶和一对老人的背影——无限电 logo 刻在第一级石阶上。"><img src="assets/pst_chongyang.webp" alt=""></div>
+    <div class="pc3" style="--w:298px" data-n="活动海报 · 周末车手计划" data-k="成品展示" data-p="赛车比赛活动长图：像素风门店、比赛流程、奖品、时间地点，一张图全讲清。"><img src="assets/pst_racing.webp" alt=""></div>
+    <div class="pc3" style="--w:435px" data-n="今天这张 · 分享会海报" data-k="成品展示" data-p="就是今天这场分享会的海报，连海报上这个机器人，都是 AI 设计的。"><img src="assets/poster_top.webp" alt=""></div>
+  </div></div>
+  <div class="abs pdots" id="pdots"></div>
+  <div class="abs phint">⟲ 拖动或点击海报 · 全部是 AI 做的真实店铺海报</div>
 </section>
 
 <!-- ===================== Z3 GAME ===================== -->
@@ -1175,6 +1193,7 @@ function arriveFx(id){
   if(id==='f8')updCount();
   syncVideos(id);
   if(id==='z1'){if(!STATIC)z1Reset();}else if(window.baStop)baStop();
+  if(id==='z2'&&window.ringEnter&&!STATIC)ringEnter();
   if(id==='z3')later(()=>gameLoad(),STATIC?0:1800);
   if(id==='f5'&&!STATIC)later(()=>gameLoad(),2500);
 }
@@ -1228,6 +1247,37 @@ document.querySelectorAll('.vsync').forEach(box=>{
   box.addEventListener('click',e=>e.stopPropagation());
 })();
 
+
+/* poster ring (case z2): looping cover-flow arc */
+(()=>{const ring=document.getElementById('ring');if(!ring)return;const spin=document.getElementById('spin');const cards=[...spin.querySelectorAll('.pc3')];const N=cards.length;
+  const dots=document.getElementById('pdots');cards.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.dataset.n.split(' · ')[0];b.onclick=e=>{e.stopPropagation();goTo(i,true)};dots.appendChild(b);});
+  let pos=0,target=0,cur=-1,typeT=[],idle=0,drag=null;
+  const wrap=d=>((d%N)+N*1.5)%N-N/2;
+  function render(){cards.forEach((c,i)=>{const d=wrap(i-pos),ad=Math.abs(d);
+      const x=Math.sign(d)*(ad<1?ad*300:300+(ad-1)*190),z=-Math.min(ad,2.4)*230,ry=-Math.sign(d)*Math.min(ad,1)*38-Math.sign(d)*Math.max(0,ad-1)*8;
+      c.style.transform=`translateX(${x}px) translateZ(${z}px) rotateY(${ry}deg)`;
+      c.style.zIndex=String(100-Math.round(ad*10));c.style.opacity=String(Math.max(0,Math.min(1,2.45-ad)));
+      c.style.filter=`brightness(${(1-.28*Math.min(ad,2)).toFixed(3)}) blur(${(Math.max(0,ad-1)*1.2).toFixed(2)}px)`;});}
+  function show(i){if(i===cur)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('front',k===i));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    const c=cards[i];document.getElementById('pnum').textContent=String(i+1).padStart(2,'0');document.getElementById('pname').textContent=c.dataset.n;
+    const kd=document.getElementById('pkind');kd.textContent=c.dataset.k;kd.classList.toggle('done',c.dataset.k==='成品展示');
+    const p=document.getElementById('ptxt');const q=c.dataset.k!=='成品展示';p.classList.toggle('q',q);typeT.forEach(clearTimeout);typeT=[];
+    if(STATIC||!q){p.textContent=c.dataset.p;return;}p.innerHTML='<span></span><i class="cur"></i>';const sp=p.firstChild;[...c.dataset.p].forEach((ch,k)=>typeT.push(setTimeout(()=>sp.textContent+=ch,k*42)));}
+  function goTo(i,user){target=pos+wrap(i-pos);if(user)idle=performance.now()+9000;}
+  let last=performance.now();
+  function tick(now){const dt=Math.min(64,now-last);last=now;
+    if(!drag)pos+=(target-pos)*Math.min(1,dt/240);
+    show(((Math.round(pos)%N)+N)%N);render();
+    if(ring.closest('.frame').classList.contains('here')&&!drag&&now>idle&&Math.abs(target-pos)<.01){target+=1;idle=now+4200;}
+    requestAnimationFrame(tick);}
+  ring.addEventListener('pointerdown',e=>{e.stopPropagation();drag={x:e.clientX,p:pos,moved:false};ring.setPointerCapture(e.pointerId);});
+  ring.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;pos=drag.p-dx/300;});
+  ring.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;idle=performance.now()+9000;
+    if(moved){target=Math.round(pos);}else{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.pc3');if(c)goTo(cards.indexOf(c),true);}});
+  ring.addEventListener('click',e=>e.stopPropagation());
+  window.ringEnter=()=>{pos=-1.2;target=0;idle=performance.now()+4600;cur=-1;};
+  render();show(0);if(!STATIC)requestAnimationFrame(tick);})();
+
 /* ---------- robots blink ---------- */
 document.querySelectorAll('[data-bot="front"]').forEach((b,i)=>{[[29.5,23.6],[57.6,23.6]].forEach(([l,t])=>{const d=document.createElement('i');d.className='lid';Object.assign(d.style,{left:l+'%',top:t+'%',width:'11%',height:'14.4%',animationDelay:(-i*1.3)+'s'});b.appendChild(d);});});
 
@@ -1276,7 +1326,7 @@ function loop(){cx.clearRect(0,0,1920,1080);parts.forEach(p=>{p.vy+=.55;p.vx*=.9
   parts=parts.filter(p=>p.y<1150&&p.life<300);raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,1920,1080),null);}
 
 /* tap to navigate on touch screens */
-addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches)return;if(e.target.closest('.portal,.mode,#modal,textarea,button,input,label,#dots,#notes,#gamebox,#ba,.vsync,video'))return;(e.clientX>innerWidth/2?next:prev)();});
+addEventListener('click',e=>{if(!matchMedia('(pointer:coarse)').matches)return;if(e.target.closest('.portal,.mode,#modal,textarea,button,input,label,#dots,#notes,#gamebox,#ba,.vsync,video,#ring'))return;(e.clientX>innerWidth/2?next:prev)();});
 /* ---------- keys ---------- */
 addEventListener('keydown',e=>{
   if(stage.classList.contains('playing')){if(e.key==='Escape')document.getElementById('gexit').click();return;}
