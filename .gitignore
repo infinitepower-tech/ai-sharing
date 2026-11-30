@@ -4,3 +4,10 @@ _work/
 *.docx
 无限电AI交流分享会-分享版.html
 .DS_Store
+# 只放私有仓库 ai-sharing-src，不发布到公开网页
+game-hall/
+部署说明.md
+同步到私有仓库.command
+tools/ghsync.py
+.ghsyncignore
+.claude/

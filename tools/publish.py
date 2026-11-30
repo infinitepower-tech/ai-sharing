@@ -17,7 +17,12 @@ def call(method, path, body=None, ok404=False):
         if ok404 and e.code in (404, 409): return None
         sys.exit(f'GitHub 返回错误 {e.code}: {e.read()[:300]}')
 
-files = subprocess.run(['git', 'ls-files', '-co', '--exclude-standard', '-z'], capture_output=True).stdout.decode().split('\0')
+if not os.path.isdir('.git'):  # 用 ghsync pull 取下来的文件夹没有 .git：建一个只用来读 .gitignore
+    subprocess.run(['git', 'init', '-q'])
+def _ls(*a):
+    return set(subprocess.run(['git', 'ls-files', '-z'] + list(a), capture_output=True).stdout.decode().split('\0'))
+# 已跟踪 + 未跟踪，再去掉 .gitignore 里的（即使这个文件夹克隆自私有仓库、私有文件被 git 跟踪，也不会发到公开网页）
+files = _ls('-co', '--exclude-standard') - _ls('-ci', '--exclude-standard')
 files = sorted(f for f in files if f and os.path.isfile(f))
 
 ref = call('GET', '/git/ref/heads/main', ok404=True)
