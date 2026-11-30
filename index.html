@@ -7,6 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#050608">
 <title>无限电 AI 交流分享会 · 把 AI 带入生活</title>
+<link rel="preload" as="image" href="assets/poster_top.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/robot_front.webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{
@@ -1204,9 +1206,13 @@ function loadAround(id){if(id==='ov'){loadIn(document);return;}const f=F[id];if(
     const v=i.closest('.frame');if(v)v.querySelectorAll('video[data-poster],.vwrap[data-bg]').length&&loadIn2(v);};
   const loadIn2=fr=>{fr.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;v.removeAttribute('data-poster');});
     fr.querySelectorAll('.vwrap[data-bg]').forEach(w=>{w.style.backgroundImage=`url("${w.dataset.bg}")`;w.removeAttribute('data-bg');});};
-  const start=()=>setTimeout(()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');step();},300);
+  let started=false;const start=()=>{if(started)return;started=true;setTimeout(()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');step();},300);};
   if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
-  setTimeout(()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');},9000);
+  /* don't wait for every font: lift the cover as soon as its main pictures are in (max ~6s) */
+  const cov=[...document.querySelectorAll('#f0 .poster img,#f0 img[src*="robot_front"]')];
+  const ok=()=>cov.every(i=>i.complete&&i.naturalWidth>0);
+  const iv=setInterval(()=>{if(ok()){clearInterval(iv);start();}},150);
+  setTimeout(()=>{clearInterval(iv);start();},6000);
 })();
 function go(i,opt={}){
   if(i<0||i>=STOPS.length)return;
