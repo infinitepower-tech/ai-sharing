@@ -640,9 +640,15 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #rot{position:fixed;left:50%;top:50%;z-index:999;transform:translate(-50%,-50%) rotate(var(--rr,0deg));display:none;align-items:center;gap:12px;padding:14px 22px;border-radius:40px;
   background:rgba(14,15,18,.9);color:#F6C21C;font:700 15px/1.4 'Noto Sans SC','PingFang SC',sans-serif;letter-spacing:.04em;box-shadow:0 0 0 1.5px rgba(246,194,28,.5);white-space:nowrap;pointer-events:none;transition:opacity .6s}
 #rot.show{display:flex}#rot.hide{opacity:0}
+#boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#f5efe2;color:#1a1a1a;font:700 18px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .6s,visibility .6s}
+#boot.off{opacity:0;visibility:hidden;pointer-events:none}
+#boot .pm{width:44px;height:44px;border-radius:50%;background:conic-gradient(#f6c21c 0 300deg,transparent 300deg);animation:bpm .5s ease-in-out infinite alternate}
+@keyframes bpm{from{transform:rotate(30deg)}to{transform:rotate(0)}}
+#boot small{font-weight:500;font-size:13px;opacity:.55}
 </style>
 </head>
 <body>
+<div id="boot"><div class="pm"></div><div>无限电 AI 交流分享会 · 正在打开…</div><small>第一次打开稍慢，请稍等几秒</small></div>
 <div id="rot">📱 横过手机看 · 左右滑动或点两侧翻页</div>
 <div id="viewport"><div id="stage">
 <canvas id="space" width="1920" height="1080"></canvas>
@@ -775,7 +781,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
       <div class="ln"><span class="run">◐</span> 导出 1080P 成片，发到你手机……</div>
     </div>
   </div>
-  <div class="bot bob" data-bot="front"><img src="assets/robot_front.webp" alt=""></div>
+  <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== F5 HUB ===================== -->
@@ -800,7 +806,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="lbl sm" style="left:1100px;top:852px"><b>06</b>门店营业系统</div>
   <div class="lbl sm" style="left:1470px;top:852px"><b>07</b>3D 逛店预约</div>
   <div class="abs alsoppt">✦ 彩蛋：你正在看的这份 PPT，也是 AI 做的</div>
-  <div class="bot bob" data-bot="front" style="left:1712px;top:96px;width:100px"><img src="assets/robot_front.webp" alt=""></div>
+  <div class="bot bob" data-bot="front" style="left:1712px;top:96px;width:100px"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== Z1 PHOTO EDIT (phone) ===================== -->
@@ -814,14 +820,14 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="stp" data-t="14.1"><i>04</i>它自己写好提示词</div>
     <div class="stp" data-t="21.2"><i>05</i>直接出图，保存到相册 ✓</div>
   </div><div class="tool">📱 用的是：手机上的 AI 工作台 + GPT</div></div>
-  <div class="abs phone2"><div class="island"></div><video id="v-photo" src="assets/photo_edit.mp4" poster="assets/photo_poster.webp" muted loop playsinline preload="none"></video></div>
-  <div class="abs refcard pop" style="--d:.4s"><img src="assets/pe_ref.webp" alt=""><span>❤ 刷到一张喜欢的图</span></div>
+  <div class="abs phone2"><div class="island"></div><video id="v-photo" src="assets/photo_edit.mp4" data-poster="assets/photo_poster.webp" muted loop playsinline preload="none"></video></div>
+  <div class="abs refcard pop" style="--d:.4s"><img data-src="assets/pe_ref.webp" alt=""><span>❤ 刷到一张喜欢的图</span></div>
   <div class="abs styarrow pop" style="--d:.9s">照这个风格，修我 ➜</div>
-  <div class="abs origcard pop" style="--d:.65s"><img src="assets/pe_before.webp" alt=""><span>📷 我自己的照片</span></div>
+  <div class="abs origcard pop" style="--d:.65s"><img data-src="assets/pe_before.webp" alt=""><span>📷 我自己的照片</span></div>
   <div class="abs pend pop" style="--d:1.2s"><div class="pl"><i></i><i></i><i></i>GPT 正在照着修…</div>
     <button class="revbtn" id="z1go">✦ 揭晓 GPT 修好的效果</button><div class="ph">视频播到出图那一刻，会自动揭晓</div></div>
-  <div class="abs ba" id="ba"><img src="assets/pe_before.webp" alt=""><div class="after"><img src="assets/pe_after.webp" alt=""></div>
-    <div class="full"><img src="assets/pe_after.webp" alt=""></div><div class="scanl"></div><div class="gen">✦ GPT 出图中…</div>
+  <div class="abs ba" id="ba"><img data-src="assets/pe_before.webp" alt=""><div class="after"><img data-src="assets/pe_after.webp" alt=""></div>
+    <div class="full"><img data-src="assets/pe_after.webp" alt=""></div><div class="scanl"></div><div class="gen">✦ GPT 出图中…</div>
     <div class="bar"><i>⟷</i></div><span class="l">原图</span><span class="r">AI 修好</span></div>
   <div class="abs bacap">拖动中间的线对比 ✦ 身后的赛车座椅变成像素游戏风，头上多了一顶像素帽</div>
   <div class="abs gpp"><small>✦ GPT 自己写的提示词（节选）</small><p>保留原照片的构图和人物：脸、长发、红色赛车服、动作都不变；只把身后的赛车模拟器换成复古 16-bit 像素风；在她头上自然加一顶红色像素棒球帽。</p></div>
@@ -839,11 +845,11 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   </div></div>
   <div class="abs psay" id="psay"><div class="pt"><b id="pnum">01</b><span id="pname"></span><em id="pkind"></em></div><p id="ptxt"></p></div>
   <div class="abs ring" id="ring"><div class="floorglow"></div><div class="spin" id="spin">
-    <div class="pc3" style="--w:315px" data-n="万圣节" data-k="我只说了这一句 ↓" data-p="我现在需要你帮我制作一张关于无限电万圣节的海报，元素要有 🎃 👻 🦇，做的相对可爱一点，因为我们游戏店要用于做宣传，不用搞的太恐怖。"><img src="assets/case_halloween.webp" alt=""></div>
-    <div class="pc3" style="--w:373px" data-n="双十一 · 好友集结日" data-k="我只说了这一句 ↓" data-p="我们再来做一个双十一的海报，发挥你的创意，整体颜色不要做成深色系，要有高级感。"><img src="assets/pst_1111.webp" alt=""></div>
-    <div class="pc3" style="--w:315px" data-n="重阳节 · 步步皆安" data-k="成品展示" data-p="节日海报：远山、云海、金色台阶和一对老人的背影——无限电 logo 刻在第一级石阶上。"><img src="assets/pst_chongyang.webp" alt=""></div>
-    <div class="pc3" style="--w:298px" data-n="活动海报 · 周末车手计划" data-k="成品展示" data-p="赛车比赛活动长图：像素风门店、比赛流程、奖品、时间地点，一张图全讲清。"><img src="assets/pst_racing.webp" alt=""></div>
-    <div class="pc3" style="--w:435px" data-n="今天这张 · 分享会海报" data-k="成品展示" data-p="就是今天这场分享会的海报，连海报上这个机器人，都是 AI 设计的。"><img src="assets/poster_top.webp" alt=""></div>
+    <div class="pc3" style="--w:315px" data-n="万圣节" data-k="我只说了这一句 ↓" data-p="我现在需要你帮我制作一张关于无限电万圣节的海报，元素要有 🎃 👻 🦇，做的相对可爱一点，因为我们游戏店要用于做宣传，不用搞的太恐怖。"><img data-src="assets/case_halloween.webp" alt=""></div>
+    <div class="pc3" style="--w:373px" data-n="双十一 · 好友集结日" data-k="我只说了这一句 ↓" data-p="我们再来做一个双十一的海报，发挥你的创意，整体颜色不要做成深色系，要有高级感。"><img data-src="assets/pst_1111.webp" alt=""></div>
+    <div class="pc3" style="--w:315px" data-n="重阳节 · 步步皆安" data-k="成品展示" data-p="节日海报：远山、云海、金色台阶和一对老人的背影——无限电 logo 刻在第一级石阶上。"><img data-src="assets/pst_chongyang.webp" alt=""></div>
+    <div class="pc3" style="--w:298px" data-n="活动海报 · 周末车手计划" data-k="成品展示" data-p="赛车比赛活动长图：像素风门店、比赛流程、奖品、时间地点，一张图全讲清。"><img data-src="assets/pst_racing.webp" alt=""></div>
+    <div class="pc3" style="--w:435px" data-n="今天这张 · 分享会海报" data-k="成品展示" data-p="就是今天这场分享会的海报，连海报上这个机器人，都是 AI 设计的。"><img data-src="assets/poster_top.webp" alt=""></div>
   </div></div>
   <div class="abs pdots" id="pdots"></div>
   <div class="abs phint">⟲ 拖动或点击海报 · 全部是 AI 做的真实店铺海报</div>
@@ -862,7 +868,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <span class="pop" style="--d:1.45s">✈️ 离线可玩，能装到手机</span>
     <span class="pop" style="--d:1.6s">⚡ 无限电品牌牌面 + 炸弹特效</span>
   </div>
-  <div class="abs gamebox" id="gamebox"><div class="gb-in"><img class="gposter" src="assets/game_lobby.webp" alt=""><iframe id="gframe" title="无限电欢乐棋牌" allow="autoplay; fullscreen"></iframe></div>
+  <div class="abs gamebox" id="gamebox"><div class="gb-in"><img class="gposter" data-src="assets/game_lobby.webp" alt=""><iframe id="gframe" title="无限电欢乐棋牌" allow="autoplay; fullscreen"></iframe></div>
     <button class="gbtn" id="gbig">⛶ 放大来玩</button><button class="gbtn gx" id="gexit">✕ 退出游戏</button></div>
   <div class="abs glive"><i></i>LIVE · 这不是截图，现在就能玩</div>
 </section>
@@ -879,12 +885,12 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="stp"><i>05</i>剪辑、配音、出片</div>
   </div></div>
   <svg class="wires" viewBox="0 0 1920 1080"><path d="M1020 343 C1060 343 1060 508 1100 508"/><path d="M1020 547 C1060 547 1060 508 1100 508"/><path d="M1020 751 C1060 751 1060 508 1100 508"/><path d="M1020 955 C1080 955 1050 520 1100 520"/></svg>
-  <div class="vin" style="top:250px"><img src="assets/vid_scene.webp" alt=""><span><b>AI</b> 场景图</span></div>
-  <div class="vin" style="top:454px"><img src="assets/vid_char.webp" alt=""><span><b>AI</b> 角色三视图</span></div>
-  <div class="vin" style="top:658px"><img src="assets/vid_first.webp" alt=""><span><b>AI</b> 首帧</span></div>
-  <div class="vin" style="top:862px"><img src="assets/vid_last.webp" alt=""><span><b>AI</b> 尾帧</span></div>
-  <div class="abs out"><video src="assets/case_video.mp4" poster="assets/case_video_poster.webp" muted loop playsinline preload="none"></video><span class="badge">▶ AI 生成的成片</span></div>
-  <div class="abs real"><img src="assets/case_video_full.webp" alt=""></div>
+  <div class="vin" style="top:250px"><img data-src="assets/vid_scene.webp" alt=""><span><b>AI</b> 场景图</span></div>
+  <div class="vin" style="top:454px"><img data-src="assets/vid_char.webp" alt=""><span><b>AI</b> 角色三视图</span></div>
+  <div class="vin" style="top:658px"><img data-src="assets/vid_first.webp" alt=""><span><b>AI</b> 首帧</span></div>
+  <div class="vin" style="top:862px"><img data-src="assets/vid_last.webp" alt=""><span><b>AI</b> 尾帧</span></div>
+  <div class="abs out"><video src="assets/case_video.mp4" data-poster="assets/case_video_poster.webp" muted loop playsinline preload="none"></video><span class="badge">▶ AI 生成的成片</span></div>
+  <div class="abs real"><img data-src="assets/case_video_full.webp" alt=""></div>
   <div class="abs realcap"><b>真实工作台截图</b><br>每一张图都是 AI 画的，<br>连成一条线就是一部片</div>
 </section>
 
@@ -899,8 +905,8 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="stp"><i>04</i>Bambu Studio 切片</div>
     <div class="stp"><i>05</i>打印机开打 → 拿到实物</div>
   </div></div>
-  <div class="abs tt" id="tt"><p>AI 设计 · 四视图</p><div class="ped"></div><img class="on" src="assets/robot_front.webp" alt=""><img src="assets/robot_sideR.webp" alt=""><img src="assets/robot_back.webp" alt=""><img src="assets/robot_sideL.webp" alt=""></div>
-  <div class="abs bb"><div class="win"><div class="tb"><i></i><i></i><i></i><span>Bambu Studio — Robot_Mini_P2S_AMS</span></div><img src="assets/case_bambu.webp" alt=""></div></div>
+  <div class="abs tt" id="tt"><p>AI 设计 · 四视图</p><div class="ped"></div><img class="on" data-src="assets/robot_front.webp" alt=""><img data-src="assets/robot_sideR.webp" alt=""><img data-src="assets/robot_back.webp" alt=""><img data-src="assets/robot_sideL.webp" alt=""></div>
+  <div class="abs bb"><div class="win"><div class="tb"><i></i><i></i><i></i><span>Bambu Studio — Robot_Mini_P2S_AMS</span></div><img data-src="assets/case_bambu.webp" alt=""></div></div>
   <div class="callout dl" style="left:1230px;top:560px">4 色耗材，自动分配</div>
   <div class="callout db" style="left:1450px;top:380px">头 / 身体，自动拆件</div>
   <div class="abs printer"><div class="r1">🖨️ Bambu Lab P2S · 打印中<span><i></i>PRINTING</span></div><div class="bar"><i></i></div>
@@ -912,7 +918,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
  data-note="这是我们店每天在用的营业系统：机位计时、到点提醒、预约没到自动标出来、暂停、加单、续时、结账，两家门店一起管。它不是买的软件，是用 Agent 一句一句说出来的，哪里不顺手，当天说一句当天就改好。">
   <div class="abs hd" style="top:110px"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 03 / 04</em></div><div class="ctitle" style="font-size:56px;margin-top:16px">一句话，做出我们店<span class="y">每天在用</span>的系统</div>
     <div class="say"><b>一句话</b>做一个门店营业台：机位计时、预约、加单、结账，多门店一起管</div></div>
-  <div class="abs shot"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 主营业台</span></div><img src="assets/case_erp.webp" alt=""></div></div>
+  <div class="abs shot"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 主营业台</span></div><img data-src="assets/case_erp.webp" alt=""></div></div>
   <div class="callout dt" style="left:341px;top:489px">多门店切换</div>
   <div class="callout dl" style="left:754px;top:682px">实时计时 · 到点提醒</div>
   <div class="callout db" style="left:396px;top:609px">预约未到，自动标出来</div>
@@ -931,7 +937,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="stp" data-t="25.8"><i>05</i>点一台机位：实拍照片</div>
     <div class="stp" data-t="31"><i>06</i>一键锁定，生成预约卡</div>
   </div></div>
-  <div class="abs bkwin"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 机位预约 — 1308 / GAME SPACE</span><em class="rec">● 真实操作录屏</em></div><video id="v-book" src="assets/booking3d.mp4" poster="assets/booking_poster.webp" muted loop playsinline preload="none"></video></div>
+  <div class="abs bkwin"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 机位预约 — 1308 / GAME SPACE</span><em class="rec">● 真实操作录屏</em></div><video id="v-book" src="assets/booking3d.mp4" data-poster="assets/booking_poster.webp" muted loop playsinline preload="none"></video></div>
     <div class="bkcap" id="bkcap"></div></div>
 </section>
 
@@ -964,7 +970,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="mode" data-mode="4"><div class="no">05</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div><h4>一句话做工具</h4><p>计费器、记账本、抽奖器，说完就能用</p><div class="who">👥 小店老板 · 所有人</div><div class="lv">难度 <i>★★☆</i></div><span class="go">START ▶</span></div>
     <div class="mode" data-mode="5"><div class="no">06</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg></div><h4>你的难题现场办</h4><p>说一件最烦的事，现场交给 AI 做完</p><div class="who">👥 每一个人</div><div class="lv">难度 <i>★★★</i></div><span class="go">START ▶</span></div>
   </div>
-  <div class="bot bob" data-bot="front"><img src="assets/robot_front.webp" alt=""></div>
+  <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== F8 LOTTERY (inside BOSS card 02) ===================== -->
@@ -992,7 +998,7 @@ Momo
     <div class="opts"><label><input type="checkbox" id="lnorep" checked>抽过的不再抽</label><button id="lreset">重置</button></div>
     <div class="hist" id="lhist"></div>
   </div>
-  <div class="bot bob" data-bot="front"><img src="assets/robot_front.webp" alt=""></div>
+  <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== F9 HOW TO START ===================== -->
@@ -1006,17 +1012,17 @@ Momo
     <div class="s dk"><b>03</b><div><h4>交一件真事给它</h4><p>海报、表格、小工具……<span>从你最烦的那件开始</span></p></div></div>
   </div>
   <div class="abs cta"><small>今晚的小作业</small>回家交给 AI 一件完整的事<span>—— 不是问一句，是让它做完一件</span></div>
-  <div class="bot bob" data-bot="front"><img src="assets/robot_front.webp" alt=""></div>
+  <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== F10 END ===================== -->
 <section class="frame dark" id="f10" data-pos="5100,5000,1,0" data-lv="SEE YOU" data-hud="none"
  data-note="收尾：把重复的事交给 AI，把时间留给更重要的事。我们每月一期，问问大家下期想聊什么。再按一次 →，镜头会拉远，看看今天走过的一整条路。">
   <div class="floor"></div><div class="beam"></div>
-  <img class="abs logo" src="assets/logo_light.webp" alt="">
+  <img class="abs logo" data-src="assets/logo_light.webp" alt="">
   <div class="abs msg"><h2>把重复的事交给 AI，</h2><h2>把时间留给<span class="y">更重要的事</span>。</h2></div>
   <div class="abs portalring"><i></i><i></i></div>
-  <div class="abs walker"><img src="assets/robot_back.webp" alt=""></div>
+  <div class="abs walker"><img data-src="assets/robot_back.webp" alt=""></div>
   <div class="abs next"><h5><b>NEXT</b>每月一期 · 下期你想玩什么？</h5>
     <div class="topics"><span>AI 做短视频</span><span>AI 帮店铺引流</span><span>AI 修图做图</span><span>AI 做小程序</span><span>AI 3D 打印</span><span>AI 规划旅行</span></div></div>
   <div class="abs thx"><b>谢谢大家</b><p>想继续玩？<br>欢迎回店里看真实系统和案例</p></div>
@@ -1178,6 +1184,30 @@ function setStep(n){
   const f=F[STOPS[si]];if(!f)return;step=n;
   for(let k=1;k<=f.steps;k++)f.el.classList.toggle('st'+k,k<=n);
 }
+
+/* ---------- lazy images: show the cover fast, fetch the rest in slide order ---------- */
+function loadIn(root){if(!root)return;
+  root.querySelectorAll('img[data-src]').forEach(i=>{i.src=i.dataset.src;i.removeAttribute('data-src');});
+  root.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;v.removeAttribute('data-poster');});
+  root.querySelectorAll('.vwrap[data-bg]').forEach(w=>{w.style.backgroundImage=`url("${w.dataset.bg}")`;w.removeAttribute('data-bg');});}
+function loadAround(id){if(id==='ov'){loadIn(document);return;}const f=F[id];if(!f)return;loadIn(f.el);
+  Object.keys(F).forEach(k=>{if(F[k].parent===id)loadIn(F[k].el);});
+  const n=STOPS[STOPS.indexOf(id)+1];if(n&&F[n])loadIn(F[n].el);}
+(()=>{const eager=STATIC||!/^https?:/.test(location.protocol);
+  const bootOff=()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');};
+  if(eager){loadIn(document);if(STATIC)bootOff();else addEventListener('load',bootOff,{once:true});setTimeout(bootOff,9000);return;}
+  const queue=()=>{const q=[];STOPS.forEach(id=>{if(F[id])F[id].el.querySelectorAll('img[data-src]').forEach(i=>q.push(i));});
+    document.querySelectorAll('img[data-src]').forEach(i=>{if(!q.includes(i))q.push(i);});return q;};
+  const step=()=>{const i=queue()[0];if(!i){loadIn(document);return;}
+    const done=()=>setTimeout(step,30);i.addEventListener('load',done,{once:true});i.addEventListener('error',done,{once:true});
+    i.src=i.dataset.src;i.removeAttribute('data-src');
+    const v=i.closest('.frame');if(v)v.querySelectorAll('video[data-poster],.vwrap[data-bg]').length&&loadIn2(v);};
+  const loadIn2=fr=>{fr.querySelectorAll('video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;v.removeAttribute('data-poster');});
+    fr.querySelectorAll('.vwrap[data-bg]').forEach(w=>{w.style.backgroundImage=`url("${w.dataset.bg}")`;w.removeAttribute('data-bg');});};
+  const start=()=>setTimeout(()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');step();},300);
+  if(document.readyState==='complete')start();else addEventListener('load',start,{once:true});
+  setTimeout(()=>{const s=document.getElementById('boot');if(s)s.classList.add('off');},9000);
+})();
 function go(i,opt={}){
   if(i<0||i>=STOPS.length)return;
   if(stage.classList.contains('playing'))document.getElementById('gexit').click();
@@ -1191,6 +1221,7 @@ function go(i,opt={}){
     stage.classList.toggle('at-ov',to==='ov');
   };
   const prevSi=si;si=i;
+  if(typeof loadAround==='function')loadAround(to);
   const f=F[to];
   setStep(opt.atEnd&&f?f.steps:0);
   hud(to);
@@ -1241,7 +1272,7 @@ function arriveFx(id){
 
 
 /* videos: show the poster until real frames are playing */
-document.querySelectorAll('.frame video').forEach(v=>{const w=document.createElement('div');w.className='vwrap';w.style.backgroundImage=`url("${v.getAttribute('poster')}")`;
+document.querySelectorAll('.frame video').forEach(v=>{const w=document.createElement('div');w.className='vwrap';const pu=v.getAttribute('poster')||v.dataset.poster;if(v.getAttribute('poster'))w.style.backgroundImage=`url("${pu}")`;else w.dataset.bg=pu;
   v.parentNode.insertBefore(w,v);w.appendChild(v);v.addEventListener('playing',()=>w.classList.add('ready'));});
 /* ---------- videos: play only while you're on that slide; steps follow the video ---------- */
 function syncVideos(id){
