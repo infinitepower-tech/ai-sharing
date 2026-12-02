@@ -266,7 +266,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .portal.pj{box-shadow:0 0 0 3px rgba(155,140,255,.9),0 0 40px 6px rgba(155,140,255,.45),0 24px 60px rgba(0,0,0,.5)}
 .portal.pj::after{border-color:rgba(155,140,255,.6)}
 #f5 .lbl.sm{font-size:22px}
-.alsoppt{left:360px;top:960px;font-size:24px;font-weight:800;color:var(--y)}
+.alsoppt{left:360px;top:975px;font-size:24px;font-weight:800;color:var(--y)}
 
 /* ===== Z1 phone photo edit ===== */
 .phone2{left:720px;top:96px;width:426px;height:880px;border-radius:58px;background:#0b0c0f;padding:14px;box-shadow:0 0 0 3px #2c2f36,0 0 0 12px #15171b,0 60px 140px rgba(0,0,0,.7),0 0 80px rgba(41,224,245,.12)}
@@ -384,23 +384,30 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f4 .cw .tb em{margin-left:auto;font-style:normal;font-size:18px;font-weight:700;padding:6px 14px;border-radius:20px;background:rgba(41,224,245,.15);color:#29E0F5}
 #f4 .cw .tb .m1{display:none;background:rgba(155,140,255,.18);color:#b9adff}
 #f4.st1 .cw .tb .m0{display:none}#f4.st1 .cw .tb .m1{display:block;margin-left:auto}
-#f4 .cw .u{margin:30px 30px 0 auto;width:fit-content;max-width:560px;padding:18px 24px;border-radius:22px 22px 6px 22px;background:var(--y);color:#111;font-size:25px;font-weight:700}
+#f4 .cw .u{margin:30px 30px 0 auto;width:fit-content;max-width:640px;padding:18px 24px;border-radius:22px 22px 6px 22px;background:var(--y);color:#111;font-size:25px;font-weight:700}
 #f4 .cw .rp{margin:24px 30px;padding:22px 26px;border-radius:22px 22px 22px 6px;background:#262930;color:#e4e1da;font-size:23px;line-height:1.7;white-space:pre-line;min-height:300px;transition:.5s}
 #f4.st1 .cw .rp{opacity:0;transform:translateY(20px)}
 #f4 .cw .lg{position:absolute;left:30px;right:30px;top:200px;padding:22px 26px;border-radius:20px;background:#0a0b0e;font-size:23px;line-height:1.95;color:#cfe9ee;opacity:0;transition:.5s .2s}
 #f4.st1 .cw .lg{opacity:1}
 #f4 .cw .lg div{opacity:0;transform:translateX(-10px);transition:.4s}
-#f4 .cw .lg s{text-decoration:none;color:#2bd9a0;font-weight:900;margin-right:8px}
-#f4 .cw .lg div:first-child{color:#b9adff;font-weight:700}#f4 .cw .lg div:first-child s{color:#b9adff}
-#f4 .cw .lg .dn{margin-top:8px;color:var(--y);font-weight:900}
+#f4 .cw .lg .pl{color:#b9adff;font-weight:700;margin-bottom:6px}
+#f4 .cw .lg .tk{display:flex;align-items:center;gap:14px;margin:6px 0;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+#f4 .cw .lg .tk s{position:relative;flex:none;width:30px;height:30px;text-decoration:none}
+#f4 .cw .lg .tk b{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
+#f4 .cw .lg .tk .o{box-shadow:0 0 0 2.5px #6d7385 inset}
+#f4 .cw .lg .tk .k{background:#2bd9a0;color:#0a0b0e;font-size:18px;font-weight:900;opacity:0;transform:scale(.4)}
+#f4.st1 .cw .lg .tk .o{animation:tkspin 1s linear infinite;box-shadow:0 0 0 2.5px rgba(155,140,255,.25) inset;border-top:2.5px solid #b9adff}
+#f4.st1 .cw .lg .tk .k{animation:tkok .35s var(--ease) both}
+@keyframes tkspin{to{transform:rotate(360deg)}}
+@keyframes tkok{to{opacity:1;transform:none}}
+#f4 .cw .lg .dn{margin-top:14px;color:var(--y);font-weight:900}
 #f4.st1 .cw .lg div{opacity:1;transform:none}
-#f4.st1 .cw .lg div:nth-child(1){transition-delay:0.50s}
-#f4.st1 .cw .lg div:nth-child(2){transition-delay:1.25s}
-#f4.st1 .cw .lg div:nth-child(3){transition-delay:2.00s}
-#f4.st1 .cw .lg div:nth-child(4){transition-delay:2.75s}
-#f4.st1 .cw .lg div:nth-child(5){transition-delay:3.50s}
-#f4.st1 .cw .lg div:nth-child(6){transition-delay:4.25s}
-#f4.st1 .cw .lg div:nth-child(7){transition-delay:5.00s}
+#f4.st1 .cw .lg .pl{transition-delay:.4s}
+#f4.st1 .cw .lg .tk:nth-child(2){transition-delay:.8s}#f4.st1 .cw .lg .tk:nth-child(2) .k{animation-delay:1.9s}
+#f4.st1 .cw .lg .tk:nth-child(3){transition-delay:1s}#f4.st1 .cw .lg .tk:nth-child(3) .k{animation-delay:2.9s}
+#f4.st1 .cw .lg .tk:nth-child(4){transition-delay:1.2s}#f4.st1 .cw .lg .tk:nth-child(4) .k{animation-delay:3.9s}
+#f4.st1 .cw .lg .dn{transition-delay:4.3s}
+.static #f4 .cw .lg .tk .k{animation:none;opacity:1;transform:none}.static #f4 .cw .lg .tk .o{animation:none}
 #f4 .rt0,#f4 .rt1{left:960px;top:290px;width:840px;transition:.6s var(--ease)}
 #f4 .big{font-size:52px;font-weight:900;line-height:1.3}
 #f4 .rt0 .big{margin-top:60px}
@@ -420,24 +427,28 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f4 .aw{position:absolute;width:360px;border-radius:16px;background:#f7f6f2;color:#222;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:scale(.6) translateY(30px)}
 #f4 .aw .at{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#e9e7e1;font-size:16px;font-weight:700;color:#555}
 #f4 .aw .at i{width:11px;height:11px;border-radius:50%;background:#ff5f57}#f4 .aw .at i:nth-child(2){background:#febc2e}#f4 .aw .at i:nth-child(3){background:#28c840;margin-right:8px}
-#f4.st1 .aw{animation:awpop .7s var(--ease) both;animation-delay:calc(.5s + var(--i) * .75s)}
+#f4.st1 .aw{animation:awpop .7s var(--ease) both;animation-delay:calc(.9s + var(--i) * 1s)}
 @keyframes awpop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
 #f4 .cal .cb{display:flex;gap:16px;padding:16px}
 #f4 .cal .dy{width:86px;text-align:center;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #e3e0d8 inset;padding:8px 0}
+#f4 .cal{width:390px}
 #f4 .cal .dy small{display:block;color:#e5484d;font-weight:700;font-size:16px}#f4 .cal .dy b{font-size:46px;line-height:1.1}
 #f4 .cal .ev{flex:1;border-left:5px solid #9B8CFF;background:#efeaff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#555}
-#f4 .cal .ev b{font-size:19px;color:#3a2e8c}
+#f4 .cal .ev b{font-size:18px;color:#3a2e8c;white-space:nowrap}
 #f4 .rem{width:300px}
 #f4 .rem .rb{padding:14px 18px;display:flex;flex-direction:column;gap:7px;font-size:16px}
 #f4 .rem .rb b{font-size:20px;color:#f08c00}
 #f4 .rem .rb span{display:flex;align-items:center;gap:10px}#f4 .rem .rb span::before{content:"";width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px #f08c00 inset}
-#f4 .note{width:330px;background:#fffbe6}#f4 .note .at{background:#f5e7a6}
-#f4 .note .nb{padding:14px 18px;font-size:17px;line-height:1.6;color:#333}#f4 .note .nb b{display:block;font-size:19px;margin-bottom:4px}
-#f4 .saf{width:300px;background:#202124}#f4 .saf .at{background:#2c2d31;color:#aaa}
+#f4 .note{width:380px;background:#fffbe6}#f4 .note .at{background:#f5e7a6}
+#f4 .note .nb{padding:12px 18px 14px;font-size:17px;line-height:1.75;color:#333;display:flex;flex-direction:column}#f4 .note .nb b{display:block;font-size:19px;margin-bottom:2px}
+#f4 .note .nb span::before{content:"☐ ";color:#c9a200}
+#f4 .saf{width:390px;background:#202124}#f4 .saf .at{background:#2c2d31;color:#aaa}
 #f4 .saf .url{flex:1;text-align:center;font-weight:500;font-size:14px;background:#3a3b40;border-radius:6px;padding:3px 0;color:#ddd}
-#f4 .saf .sb{position:relative;height:200px;padding:18px 20px;background:linear-gradient(150deg,#2a2410,#141414 55%,#0d3a44);color:#fff}
-#f4 .saf .sb img{height:34px}#f4 .saf .sb b{display:block;margin-top:14px;font-size:40px;line-height:1.1;font-weight:900;color:var(--y)}
-#f4 .saf .sb small{position:absolute;left:20px;bottom:14px;font:700 14px/1 var(--en);letter-spacing:.08em;color:#29E0F5}
+#f4 .saf .sb{position:relative;height:420px;padding:22px 24px;background:radial-gradient(ellipse at 80% 20%,rgba(229,72,77,.45),transparent 55%),linear-gradient(160deg,#2a2410,#141414 50%,#0d3a44);color:#fff;overflow:hidden}
+#f4 .saf .sb em{display:block;margin-top:40px;font:800 22px/1 var(--en);letter-spacing:.14em;color:#29E0F5;font-style:normal}
+#f4 .saf .sb .flag{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-conic-gradient(#f4f1e9 0 25%,#141414 0 50%) 0 0/34px 34px;opacity:.9}
+#f4 .saf .sb img{height:40px}#f4 .saf .sb b{display:block;margin-top:12px;font-size:86px;line-height:1.02;font-weight:900;color:var(--y);font-style:italic;letter-spacing:-.02em;text-shadow:6px 6px 0 rgba(229,72,77,.55)}
+#f4 .saf .sb small{position:absolute;left:24px;bottom:52px;font-size:18px;font-weight:700;color:#e8e4da}
 #f4 .mus{width:220px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#1d1d22;color:#fff}
 #f4 .mus .vinyl{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,var(--y) 0 18%,#111 19% 30%,#2a2a2a 31% 33%,#111 34% 60%,#2a2a2a 61% 63%,#111 64%);animation:spin 3s linear infinite}
 #f4 .mus b{display:block;font-size:18px}#f4 .mus small{font-size:13px;color:#ff6b9a}
@@ -452,6 +463,43 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f4 .bot{left:1790px;top:800px;width:110px}
 .static#f4 .aw,.static #f4 .aw{animation:none;opacity:1;transform:none}
 .static #f4 .lg div,.static #f4 .lg,.static #f4 .rt1,.static #f4 .rt0,.static #f4 .msw i,.static #f4 .rp{transition:none!important}
+
+/* ---------------- J5 voice clone ---------------- */
+#j5 .warn{margin-top:30px;font-size:20px;font-weight:700;color:#a9a49a}
+#j5 .vp{left:720px;width:1120px;border-radius:24px;padding:24px 30px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset;transition:box-shadow .5s,background .5s,transform .6s var(--ease)}
+#j5 .va{top:200px}
+#j5 .vb{top:520px;background:linear-gradient(160deg,rgba(155,140,255,.16),rgba(41,224,245,.05));box-shadow:0 0 0 2px rgba(155,140,255,.6) inset,0 0 60px rgba(155,140,255,.15)}
+#j5 .vp.playing,#j5.st1:not(.st2) .va{box-shadow:0 0 0 2.5px var(--y) inset,0 0 60px rgba(246,194,28,.25)}
+#j5 .vb.playing,#j5.st2 .vb{box-shadow:0 0 0 3px #b9adff inset,0 0 90px rgba(155,140,255,.4)}
+#j5 .vh{display:flex;align-items:center;gap:16px}
+#j5 .vh .no{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--en);background:var(--y);color:#111}
+#j5 .vb .vh .no{background:#9B8CFF}
+#j5 .vh b{font-size:32px;font-weight:900}
+#j5 .vh small{font-size:20px;color:#a9a49a;font-weight:600}
+#j5 .vh .ai{font-style:normal;font:800 15px/1 var(--en);letter-spacing:.12em;padding:7px 10px;border-radius:6px;background:#9B8CFF;color:#120c33}
+#j5 .pb{margin-left:auto;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--y);box-shadow:0 0 24px rgba(246,194,28,.45);transition:transform .2s}
+#j5 .vb .pb{background:#b9adff;box-shadow:0 0 28px rgba(155,140,255,.6)}
+#j5 .pb:hover{transform:scale(1.08)}
+#j5 .pb i{width:0;height:0;margin-left:6px;border-left:20px solid #111;border-top:13px solid transparent;border-bottom:13px solid transparent}
+#j5 .playing .pb i{margin:0;width:20px;height:24px;border:0;background:linear-gradient(90deg,#111 0 35%,transparent 35% 65%,#111 65%)}
+#j5 .wv{display:flex;align-items:center;gap:4px;height:70px;margin-top:18px}
+#j5 .vb .wv{height:96px;gap:3px}
+#j5 .wv i{flex:1;min-width:3px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .15s}
+#j5 .va .wv i.on{background:var(--y)}
+#j5 .vb .wv i.on{background:linear-gradient(#e2dcff,#9B8CFF)}
+#j5 .playing .wv i.cur{animation:wvb .35s ease-in-out infinite alternate}
+@keyframes wvb{to{transform:scaleY(1.25)}}
+#j5 .tx{margin-top:14px;font-size:22px;color:#cfcac0;line-height:1.5}
+#j5 .caps{margin-top:16px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+#j5 .caps p{font-size:26px;font-weight:700;line-height:1.45;color:rgba(255,255,255,.3);transition:color .3s}
+#j5 .caps p span{background:linear-gradient(90deg,#fff 0 var(--p,0%),rgba(255,255,255,.3) var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+#j5 .caps p.done span{--p:100%}
+#j5 .caps p.on span{background:linear-gradient(90deg,var(--y) 0 var(--p,0%),#fff var(--p,0%));-webkit-background-clip:text;background-clip:text}
+#j5 .vmid{left:720px;top:458px;width:1120px;display:flex;align-items:center;gap:18px;font-size:22px;font-weight:800;color:#b9adff}
+#j5 .vmid b{color:var(--y)}
+#j5 .vmid i{flex:1;height:2px;background:repeating-linear-gradient(90deg,#9B8CFF 0 8px,transparent 8px 15px);opacity:.7}
+#j5 .vnote{left:720px;top:1002px;width:1120px;text-align:center;font-size:22px;color:#a9a49a;font-weight:600}
+#j5 .vnote b{color:var(--y)}
 
 /* ---------------- F5 hub ---------------- */
 #f5 .hd{left:120px;top:96px}
@@ -737,7 +785,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F1 HOOK (inside the poster hologram) ===================== -->
 <section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="1" data-lv="PART 1 · 打破误会" data-hud="dark"
- data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、打开软件、把成品交给你。比如只说一句「周六晚上 8 点店里搞个开黑，帮我安排一下」，日历、采购清单、朋友圈文案、海报它全弄好——等会儿我现场跑一遍。">
+ data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、打开软件、把成品交给你。比如只说一句「把这 20 段旅行视频剪成 1 分钟 vlog」，它自己挑镜头、剪辑、调色、加字幕、导出。这就是今天的主题：AI 不只是聊天，是能帮你干活。">
   <div class="abs tl"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">你以为的 AI</div></div>
   <div class="abs tl2"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">现在的 AI</div></div>
   <div class="abs phone">
@@ -758,8 +806,8 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></i><b>它开软件干</b></div><s></s>
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>交付成品</b></div>
     </div>
-    <div class="eg"><div class="q">比如只说一句：<span>「周六晚上 8 点店里搞个开黑，帮我安排一下」</span></div>
-      <div class="outs"><span>✓ 日历建好</span><span>✓ 采购清单</span><span>✓ 朋友圈文案</span><span>✓ 活动海报</span></div><em class="live">▶ 等会儿现场跑给你看</em></div>
+    <div class="eg"><div class="q">比如只说一句：<span>「把这 20 段旅行视频剪成 1 分钟 vlog」</span></div>
+      <div class="outs"><span>✓ 挑好镜头</span><span>✓ 剪辑</span><span>✓ 调色</span><span>✓ 加字幕</span><span>✓ 导出成片</span></div></div>
   </div>
 </section>
 
@@ -823,43 +871,40 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F4 CHAT MODE VS AGENT MODE ===================== -->
 <section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-steps="1" data-lv="PART 2 · 聊天模式 vs Agent 模式" data-hud="dark"
- data-note="区别不在用哪个软件，在开哪个模式。同一个 Cherry Studio，同一句话：「周六晚上 8 点店里搞个开黑，帮我安排一下」。聊天模式：它告诉你怎么做——打开日历、建活动、列清单……剩下的还得你一步步点。按 → 拨到 Agent 模式：同一句话，日历、提醒事项、备忘录、海报一个个自己弹出来，自己填好。从「它告诉你」变成「它替你干」。说完直接切到 Cherry Studio 现场跑一遍（提示词在「现场演示」文件夹里）。">
+ data-note="区别不在用哪个软件，在开哪个模式。同一个 Cherry Studio，同一句话：「周日下午 2 点店里搞赛车模拟器活动，帮我安排下行程」。聊天模式：它告诉你怎么做——打开日历、建活动、列清单、做海报……剩下的还得你一步步点。按 → 拨到 Agent 模式：同一句话，它先把活拆成 3 步，然后一步一步自己做——日历建好、备忘录列好要准备的东西、朋友圈预热封面做好打开。从「它告诉你」变成「它替你干」。说完切到 Cherry Studio 现场跑一遍（提示词在「现场演示」文件夹里）。">
   <div class="abs hd"><div class="eyebrow"><b>PART 2</b>驾驶舱里的那个开关</div><div class="h1" style="margin-top:22px">同一个驾驶舱，<span class="y">两种开法</span></div></div>
   <div class="abs msw"><span class="o0">💬 聊天模式</span><span class="o1">🤖 Agent 模式</span><i></i></div>
   <div class="abs cw">
     <div class="tb"><i></i><i></i><i></i><b>Cherry Studio</b><em class="m0">聊天</em><em class="m1">Agent</em></div>
-    <div class="u">周六晚 8 点店里搞个开黑，帮我安排一下</div>
+    <div class="u">周日下午 2 点搞赛车模拟器活动，帮我安排下</div>
     <div class="rp" data-type data-speed="30">好的！你可以这样安排：
-① 打开「日历」，新建周六 20:00 的活动，设个提醒
-② 在「提醒事项」里列采购清单：饮料、零食……
-③ 写一条朋友圈文案，比如：周六来无限电开黑……
-④ 用修图软件做张活动海报</div>
+① 打开「日历」，建周日 14:00 的活动，设个提醒
+② 在「备忘录」列采购清单：饮料、零食、奖品……
+③ 提前调好模拟器：方向盘、踏板、座椅
+④ 找个设计软件做张预热海报，发朋友圈</div>
     <div class="lg">
-      <div><s>›</s> 拨到 Agent 模式，开始干活</div>
-      <div><s>✓</s> 日历：周六 20:00「周末开黑」，提前 1 小时提醒</div>
-      <div><s>✓</s> 提醒事项：采购清单 6 项</div>
-      <div><s>✓</s> 备忘录：朋友圈文案写好了</div>
-      <div><s>✓</s> Safari：活动海报做好并打开</div>
+      <div class="pl">› 好的，我拆成 3 步来做：</div>
+      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>确认周日日期，日历建好活动</div>
+      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>想好要提前准备的，写进备忘录</div>
+      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>用无限电 logo 做朋友圈预热封面</div>
       <div class="dn">全部完成，你看一眼就行 ✔</div>
     </div>
   </div>
   <div class="abs rt0">
     <div class="big">它<span class="y">告诉你</span>怎么做，<br>剩下的你自己点。</div>
-    <div class="todo"><span>👆 打开日历</span><span>👆 新建活动</span><span>👆 设提醒</span><span>👆 列清单</span><span>👆 写文案</span><span>👆 做海报</span></div>
+    <div class="todo"><span>👆 打开日历</span><span>👆 建活动</span><span>👆 设提醒</span><span>👆 列清单</span><span>👆 调设备</span><span>👆 做海报</span><span>👆 发朋友圈</span></div>
     <div class="nx">同一句话，拨一下开关 <b>→</b></div>
   </div>
   <div class="abs rt1">
-    <div class="big"><span>它<span class="y">直接做完</span>，你只管验收。</span><em class="live">● LIVE 现场演示</em></div>
+    <div class="big"><span>它<span class="y">拆好任务</span>，一步步做完。</span><em class="live">● LIVE 现场演示</em></div>
     <div class="desk">
-      <div class="mb"><b></b><span>访达</span><span>文件</span><span>编辑</span><em>周六 20:00</em></div>
-      <div class="aw cal" style="--i:1;left:20px;top:46px"><div class="at"><i></i><i></i><i></i>日历</div>
-        <div class="cb"><div class="dy"><small>周六</small><b>🎮</b></div><div class="ev"><b>20:00 周末开黑</b><span>📍 无限电 GAME CLUB</span><span>⏰ 提前 1 小时提醒</span></div></div></div>
-      <div class="aw rem" style="--i:2;left:420px;top:30px"><div class="at"><i></i><i></i><i></i>提醒事项</div>
-        <div class="rb"><b>开黑采购</b><span>饮料 2 箱</span><span>零食大礼包</span><span>手柄电池</span><span>充电线 ×4</span><span>抽奖小奖品</span></div></div>
-      <div class="aw note" style="--i:3;left:40px;top:250px"><div class="at"><i></i><i></i><i></i>备忘录</div>
-        <div class="nb"><b>朋友圈文案</b>周六晚 8 点，无限电开黑局 🎮<br>大屏 + 电竞外设，带上兄弟来上分！</div></div>
-      <div class="aw saf" style="--i:4;left:390px;top:262px"><div class="at"><i></i><i></i><i></i><span class="url">活动海报.html</span></div>
-        <div class="sb"><img data-src="assets/logo_light.webp" alt=""><b>周六<br>开黑夜</b><small>SAT 20:00 · 无限电</small></div></div>
+      <div class="mb"><b></b><span>访达</span><span>文件</span><span>编辑</span><em>周日 14:00</em></div>
+      <div class="aw cal" style="--i:1;left:20px;top:50px"><div class="at"><i></i><i></i><i></i>日历</div>
+        <div class="cb"><div class="dy"><small>周日</small><b>🏎️</b></div><div class="ev"><b>14:00 赛车模拟器体验赛</b><span>📍 无限电 GAME CLUB</span><span>⏰ 提前 1 小时提醒</span></div></div></div>
+      <div class="aw note" style="--i:2;left:20px;top:250px"><div class="at"><i></i><i></i><i></i>备忘录</div>
+        <div class="nb"><b>赛车活动 · 准备清单</b><span>调试方向盘、踏板、座椅</span><span>计时排行榜</span><span>冠军奖品 + 参与小礼品</span><span>饮料、零食</span><span>拍照打卡位</span></div></div>
+      <div class="aw saf" style="--i:3;left:430px;top:60px"><div class="at"><i></i><i></i><i></i><span class="url">朋友圈预热封面.html</span></div>
+        <div class="sb"><img data-src="assets/logo_light.webp" alt=""><em>SUN 14:00</em><b>极速<br>挑战赛</b><small>赛车模拟器 · 无限电 GAME CLUB</small><i class="flag"></i></div></div>
     </div>
   </div>
   <div class="abs who"><span><b>两种模式都有</b>Cherry Studio · Claude App · ChatGPT</span><span><b>只聊天</b>Kelivo · 豆包</span><span><b>专门干活</b>Claude Code · Codex</span></div>
@@ -868,8 +913,8 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F5 HUB ===================== -->
 <section class="frame dark" id="f5" data-pos="2350,2450,1.25,0" data-lv="PART 3 · 真实案例" data-hud="dark"
- data-note="接下来是 7 个真实案例，全部出自我们店。分成两档：上面一排是零基础——会打字、会发图就能做；下面一排是有基础——装个软件、多走几步，能做出更大的东西。我们从最简单的开始，一个一个钻进去看。（也可以直接点某个小屏幕跳过去）">
-  <div class="abs hd"><div class="eyebrow"><b>PART 3</b>7 个真实案例 · 全部出自无限电</div><div class="h1" style="margin-top:22px">由浅入深，<span class="mark">你也能做</span></div></div>
+ data-note="接下来是 8 个真实案例，全部出自我们店。分成两档：上面一排是零基础——会打字、会发图就能做；下面一排是有基础——装个软件、多走几步，能做出更大的东西。我们从最简单的开始，一个一个钻进去看。（也可以直接点某个小屏幕跳过去）">
+  <div class="abs hd"><div class="eyebrow"><b>PART 3</b>8 个真实案例 · 全部出自无限电</div><div class="h1" style="margin-top:22px">由浅入深，<span class="mark">你也能做</span></div></div>
   <div class="lane z"><b>LV1</b><h4>零基础</h4><p>会打字、会发图<br>手机就能做</p></div>
   <div class="lane j"><b>LV2</b><h4>有基础</h4><p>装个软件<br>做更大的东西</p></div>
   <svg class="abs stair" viewBox="0 0 120 120"><path d="M20 10 C 20 70, 100 50, 100 110" fill="none" stroke="#F6C21C" stroke-width="5" stroke-dasharray="10 9"/><path d="M88 96 L100 112 L112 96" fill="none" stroke="#F6C21C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -879,14 +924,16 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="lbl" style="left:360px;top:552px"><b>01</b>手机修图 · 照着喜欢的风格修</div>
   <div class="lbl" style="left:855px;top:552px"><b>02</b>海报 · 一句话出店铺海报</div>
   <div class="lbl" style="left:1350px;top:552px"><b>03</b>游戏 · 一段话做棋牌</div>
-  <div class="portal pj" id="pt-j1" data-go="j1" style="left:360px;top:652px;width:330px;height:185.625px"></div>
-  <div class="portal pj" id="pt-j2" data-go="j2" style="left:730px;top:652px;width:330px;height:185.625px"></div>
-  <div class="portal pj" id="pt-j3" data-go="j3" style="left:1100px;top:652px;width:330px;height:185.625px"></div>
-  <div class="portal pj" id="pt-j4" data-go="j4" style="left:1470px;top:652px;width:330px;height:185.625px"></div>
-  <div class="lbl sm" style="left:360px;top:852px"><b>04</b>国风动画短片</div>
-  <div class="lbl sm" style="left:730px;top:852px"><b>05</b>3D 建模 · 打印手办</div>
-  <div class="lbl sm" style="left:1100px;top:852px"><b>06</b>门店营业系统</div>
-  <div class="lbl sm" style="left:1470px;top:852px"><b>07</b>3D 逛店预约</div>
+  <div class="portal pj" id="pt-j1" data-go="j1" style="left:360px;top:668px;width:272px;height:153px"></div>
+  <div class="portal pj" id="pt-j5" data-go="j5" style="left:652px;top:668px;width:272px;height:153px"></div>
+  <div class="portal pj" id="pt-j2" data-go="j2" style="left:944px;top:668px;width:272px;height:153px"></div>
+  <div class="portal pj" id="pt-j3" data-go="j3" style="left:1236px;top:668px;width:272px;height:153px"></div>
+  <div class="portal pj" id="pt-j4" data-go="j4" style="left:1528px;top:668px;width:272px;height:153px"></div>
+  <div class="lbl sm" style="left:360px;top:837px"><b>04</b>国风动画短片</div>
+  <div class="lbl sm" style="left:652px;top:837px"><b>05</b>声音克隆配音</div>
+  <div class="lbl sm" style="left:944px;top:837px"><b>06</b>3D 打印手办</div>
+  <div class="lbl sm" style="left:1236px;top:837px"><b>07</b>门店营业系统</div>
+  <div class="lbl sm" style="left:1528px;top:837px"><b>08</b>3D 逛店预约</div>
   <div class="abs alsoppt">✦ 彩蛋：你正在看的这份 PPT，也是 AI 做的</div>
   <div class="bot bob" data-bot="front" style="left:1712px;top:96px;width:100px"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
@@ -958,7 +1005,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 <!-- ===================== J1 VIDEO ===================== -->
 <section class="frame dark case" id="j1" data-in="f5:pt-j1" data-lv="有基础 01 · 视频" data-hud="dark"
  data-note="进阶一点。一个人做一支国风动画短片：场景图、角色三视图、开头和结尾的画面，全是 AI 画的；把开头和结尾交给视频模型，它自己补出中间的动作。右边就是做出来的成片。以前这要一个团队，现在一个人一个下午。">
-  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>多用几个工具 · 01 / 04</em></div><div class="ctitle" style="margin-top:20px">一个人，<br>做一支<span class="y">国风动画</span></div></div>
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>多用几个工具 · 01 / 05</em></div><div class="ctitle" style="margin-top:20px">一个人，<br>做一支<span class="y">国风动画</span></div></div>
   <div class="abs col" style="top:400px;width:560px"><div class="say" style="margin:0 0 30px;font-size:24px"><b>一句话</b>做一段孙悟空踏云而来的 10 秒动画</div><div class="steps" data-seq>
     <div class="stp"><i>01</i>AI 写剧本、拆分镜</div>
     <div class="stp"><i>02</i>AI 画场景、角色三视图</div>
@@ -976,10 +1023,36 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="abs realcap"><b>真实工作台截图</b><br>每一张图都是 AI 画的，<br>连成一条线就是一部片</div>
 </section>
 
+<!-- ===================== J5 VOICE CLONE ===================== -->
+<section class="frame dark case" id="j5" data-in="f5:pt-j5" data-steps="2" data-lv="有基础 02 · 声音克隆" data-hud="dark"
+ data-note="这个是我上周刚做的。我拿手机随手录了 12 秒，交给 Agent，让它用 VoiceStudio 克隆我的声音，再贴一段完全没说过的稿子让它念。按 → 先听原声。（放完）再按 → 听 AI 念的。问大家：像不像？原声里我只说了“大家好，我是马克”，后面关于 GTA 6 的每一个字，都是 AI 用我的声音说的。拿来做视频配音、店里广播、给朋友录祝福，都行。提醒一句：只克隆自己的，或者对方同意的声音。">
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 02 / 05</em></div><div class="ctitle" style="margin-top:20px">给一段录音，<br>AI 用<span class="y">我的声音</span>说话</div></div>
+  <div class="abs col" style="top:430px;width:560px"><div class="say" style="margin:0 0 30px;font-size:24px"><b>一句话</b>用这段录音的声音，把稿子念出来</div><div class="steps" data-seq>
+    <div class="stp"><i>01</i>手机随手录 10 秒说话</div>
+    <div class="stp"><i>02</i>交给 Agent：克隆这个声音<em>VoiceStudio</em></div>
+    <div class="stp"><i>03</i>贴上想让它念的稿子</div>
+    <div class="stp"><i>04</i>生成几条，挑最像的</div>
+    <div class="stp"><i>05</i>配上画面，就是一条视频</div>
+  </div><div class="warn">⚠ 只克隆自己、或已经同意的声音</div></div>
+  <div class="abs vp va" data-a="vc-a">
+    <div class="vh"><span class="no">1</span><b>我的原声</b><small>手机随手录 · 12 秒</small><button class="pb" type="button" aria-label="播放原声"><i></i></button></div>
+    <div class="wv" data-peaks="0.06,0.06,0.06,0.06,0.06,0.22,0.06,0.06,0.06,1.0,0.87,0.54,0.78,0.5,0.33,0.5,0.47,0.47,0.24,0.36,0.85,0.06,0.06,0.06,0.06,0.06,0.91,0.82,0.31,0.67,0.55,0.47,0.54,0.55,0.53,0.54,0.32,0.29,0.17,0.54,0.37,0.29,0.06,0.73,0.91,0.85,0.34,0.39,0.35,0.07,0.06,0.06,0.6,0.92,0.93,0.78,0.37,0.06,0.06,0.55,0.47,0.32,0.52,0.55,0.06,0.06,0.06,0.06,0.06,0.06"></div>
+    <div class="tx">“大家好，我是马克……今天我们想给大家分享一下最近策划的一个 AI 内部讨论。”</div>
+    <audio id="vc-a" src="assets/vc_src.m4a" preload="none"></audio>
+  </div>
+  <div class="abs vmid"><i></i><span>🧬 AI 记住了这个声音 · 下面<b>每个字</b>，原声里都没说过</span><i></i></div>
+  <div class="abs vp vb" data-a="vc-b">
+    <div class="vh"><span class="no">2</span><b>AI 用我的声音念的</b><small>新稿子 · 节选 17 秒</small><em class="ai">AI 克隆</em><button class="pb" type="button" aria-label="播放克隆配音"><i></i></button></div>
+    <div class="wv" data-peaks="0.88,0.91,0.8,0.68,0.9,0.73,0.76,0.73,0.73,0.54,0.81,0.44,0.74,0.65,0.49,0.95,1.0,0.84,0.76,0.98,0.81,0.52,0.88,0.63,0.66,0.74,0.58,0.53,0.65,0.82,0.86,0.53,0.06,0.1,0.89,0.54,0.72,0.12,0.72,0.55,0.92,0.71,0.97,0.55,0.84,0.99,0.78,0.67,0.83,0.34,0.47,0.4,0.7,0.7,0.83,0.57,1.0,0.89,0.83,0.34,0.9,0.78,0.63,0.68,0.74,0.72,0.9,0.86,0.59,0.85,0.63,0.56,0.62,0.95,0.99,0.55,0.5,0.88,0.74,0.08,0.62,0.67,0.86,0.71,0.29,0.06,0.96,0.99,0.97,0.58,0.7,0.98,0.82,0.91,0.48,0.41,0.58,0.65,0.85,0.95,0.88,0.87,0.55,0.9,0.91,0.56,0.82,0.06,0.06,0.06"></div>
+    <div class="caps"><p data-s="0.0" data-e="4.94"><span>大家好，今天我们来聊一款让全世界玩家期待已久的游戏——《GTA 6》。</span></p><p data-s="5.28" data-e="12.42"><span>这一次，故事将回到阳光、海滩与霓虹灯交织的罪恶都市，玩家会跟随露西亚等角色，</span></p><p data-s="12.66" data-e="16.95"><span>进入一个更加庞大、真实，也更加疯狂的开放世界。</span></p></div>
+    <audio id="vc-b" src="assets/vc_clone.m4a" preload="none"></audio>
+  </div>
+</section>
+
 <!-- ===================== J2 3D PRINT ===================== -->
-<section class="frame dark case" id="j2" data-in="f5:pt-j2" data-lv="有基础 02 · 3D 打印" data-hud="dark"
+<section class="frame dark case" id="j2" data-in="f5:pt-j2" data-lv="有基础 03 · 3D 打印" data-hud="dark"
  data-note="这个是我们店的机器人。先让 AI 设计出它的四个角度，然后交给 Agent：它自己去操作 3D 建模软件，把模型建出来、拆成头和身体、分好四种颜色，再打开打印机的切片软件，直接送去打印。从一句话到摆在桌上的实物，我们一行建模都没学。">
-  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 02 / 04</em></div><div class="ctitle" style="margin-top:20px">一句话，变成<br>桌上的<span class="y">手办</span></div></div>
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 03 / 05</em></div><div class="ctitle" style="margin-top:20px">一句话，变成<br>桌上的<span class="y">手办</span></div></div>
   <div class="abs col" style="top:400px"><div class="steps" data-seq>
     <div class="stp"><i>01</i>AI 设计形象（四视图）</div>
     <div class="stp"><i>02</i>Agent 自动 3D 建模 <em>Blender</em></div>
@@ -996,9 +1069,9 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 </section>
 
 <!-- ===================== J3 ERP ===================== -->
-<section class="frame dark case" id="j3" data-in="f5:pt-j3" data-lv="有基础 03 · 门店系统" data-hud="dark"
+<section class="frame dark case" id="j3" data-in="f5:pt-j3" data-lv="有基础 04 · 门店系统" data-hud="dark"
  data-note="这是我们店每天在用的营业系统：机位计时、到点提醒、预约没到自动标出来、暂停、加单、续时、结账，两家门店一起管。它不是买的软件，是用 Agent 一句一句说出来的，哪里不顺手，当天说一句当天就改好。">
-  <div class="abs hd" style="top:110px"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 03 / 04</em></div><div class="ctitle" style="font-size:56px;margin-top:16px">一句话，做出我们店<span class="y">每天在用</span>的系统</div>
+  <div class="abs hd" style="top:110px"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 04 / 05</em></div><div class="ctitle" style="font-size:56px;margin-top:16px">一句话，做出我们店<span class="y">每天在用</span>的系统</div>
     <div class="say"><b>一句话</b>做一个门店营业台：机位计时、预约、加单、结账，多门店一起管</div></div>
   <div class="abs shot"><div class="win"><div class="tb"><i></i><i></i><i></i><span>无限电 · 主营业台</span></div><img data-src="assets/case_erp.webp" alt=""></div></div>
   <div class="callout dt" style="left:341px;top:489px">多门店切换</div>
@@ -1008,9 +1081,9 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 </section>
 
 <!-- ===================== J4 BOOKING (recorded) ===================== -->
-<section class="frame dark case" id="j4" data-in="f5:pt-j4" data-lv="有基础 04 · 预约小程序" data-hud="dark"
+<section class="frame dark case" id="j4" data-in="f5:pt-j4" data-lv="有基础 05 · 预约小程序" data-hud="dark"
  data-note="最后一个，顾客用的预约页面，大家看视频：拖一拖，360 度看全店；一键俯视，所有机位一目了然；点「走进去」，就像真的站在店里；点开一个区域，只看想坐的地方；再点一台机位，弹出实拍照片，一键锁定。这么沉浸的 3D 逛店，以前得专门找团队做，现在也是描述出来的。">
-  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 04 / 04</em></div><div class="ctitle" style="font-size:64px;margin-top:20px">顾客先<span class="y">3D 逛店</span>，<br>再选座</div></div>
+  <div class="abs hd"><div class="lvb j"><b>有基础</b><span>★★</span><em>交给 Agent · 05 / 05</em></div><div class="ctitle" style="font-size:64px;margin-top:20px">顾客先<span class="y">3D 逛店</span>，<br>再选座</div></div>
   <div class="abs col" style="top:390px;width:430px"><div class="steps vsync" data-video="v-book">
     <div class="stp" data-t="0"><i>01</i>拖一拖，360° 看全店</div>
     <div class="stp" data-t="8"><i>02</i>一键俯视，机位一目了然</div>
@@ -1259,11 +1332,12 @@ function fly(A,B,opt,done){
 }
 
 /* ---------- stops & steps ---------- */
-const STOPS=['f0','f1','f2','f3','f4','f5','z1','z2','z3','j1','j2','j3','j4','f6','f7','f8','f9','f10','ov'];
+const STOPS=['f0','f1','f2','f3','f4','f5','z1','z2','z3','j1','j5','j2','j3','j4','f6','f7','f8','f9','f10','ov'];
 let si=-1,step=0,camNow=null;
 const camFor=id=>id==='ov'?camOverview():camOf(F[id]);
 function setStep(n){
-  const f=F[STOPS[si]];if(!f)return;step=n;
+  const f=F[STOPS[si]];if(!f)return;const pv=step;step=n;
+  if(STOPS[si]==='j5'&&window.vcStep)setTimeout(()=>vcStep(n,pv),0);
   for(let k=1;k<=f.steps;k++)f.el.classList.toggle('st'+k,k<=n);
 }
 
@@ -1296,6 +1370,7 @@ function loadAround(id){if(id==='ov'){loadIn(document);return;}const f=F[id];if(
 })();
 function go(i,opt={}){
   if(i<0||i>=STOPS.length)return;
+  if(window.vcStop)vcStop();
   if(stage.classList.contains('playing'))document.getElementById('gexit').click();
   const from=STOPS[si],to=STOPS[i];
   if(si>=0&&F[from])F[from].el.classList.remove('here');
@@ -1446,6 +1521,29 @@ document.querySelectorAll('.vsync').forEach(box=>{
 /* ---------- robots blink ---------- */
 document.querySelectorAll('[data-bot="front"]').forEach((b,i)=>{[[29.5,23.6],[57.6,23.6]].forEach(([l,t])=>{const d=document.createElement('i');d.className='lid';Object.assign(d.style,{left:l+'%',top:t+'%',width:'11%',height:'14.4%',animationDelay:(-i*1.3)+'s'});b.appendChild(d);});});
 
+
+/* ---------- J5 voice clone players: → plays original, → again plays the clone ---------- */
+(()=>{const fr=document.getElementById('j5');if(!fr)return;
+  const players=[...fr.querySelectorAll('.vp')];let raf=0;
+  players.forEach(v=>{const w=v.querySelector('.wv');w.innerHTML=w.dataset.peaks.split(',').map(x=>`<i style="height:${Math.round(+x*100)}%"></i>`).join('');});
+  const au=v=>document.getElementById(v.dataset.a);
+  function paint(v,t,d){const bars=v.querySelectorAll('.wv i'),n=bars.length,k=d?Math.floor(t/d*n):0;
+    bars.forEach((b,i)=>{b.classList.toggle('on',i<k);b.classList.toggle('cur',i===k);});
+    v.querySelectorAll('.caps p').forEach(p=>{const s=+p.dataset.s,e=+p.dataset.e;
+      p.classList.toggle('done',t>e+.05);const on=t>=s&&t<=e+.05;p.classList.toggle('on',on);
+      p.style.setProperty('--p',on?Math.min(100,(t-s)/(e-s)*100).toFixed(1)+'%':'0%');});}
+  function loop(){players.forEach(v=>{const a=au(v);if(!a.paused)paint(v,a.currentTime,a.duration||0);});raf=requestAnimationFrame(loop);}
+  function stop(){players.forEach(v=>{const a=au(v);a.pause();v.classList.remove('playing');});cancelAnimationFrame(raf);}
+  function play(v){stop();const a=au(v);a.currentTime=0;paint(v,0,1);v.classList.add('playing');
+    a.play().then(()=>{raf=requestAnimationFrame(loop);}).catch(()=>v.classList.remove('playing'));}
+  players.forEach(v=>{const a=au(v);
+    a.addEventListener('ended',()=>{v.classList.remove('playing');paint(v,a.duration,a.duration);});
+    v.querySelector('.pb').addEventListener('click',e=>{e.stopPropagation();v.classList.contains('playing')?stop():play(v);});});
+  window.vcStop=stop;
+  window.vcStep=(n,pv)=>{if(STATIC)return;if(!fr.classList.contains('here'))return;
+    if(n===1&&pv===0)play(players[0]);else if(n===2&&pv===1)play(players[1]);else if(n===0)stop();};
+  if(STATIC)paint(players[1],9.5,17.5);
+})();
 /* ---------- clicks: portals jump, BOSS cards open modes ---------- */
 document.querySelectorAll('.portal[data-go]').forEach(p=>p.addEventListener('click',e=>{e.stopPropagation();go(STOPS.indexOf(p.dataset.go));}));
 document.getElementById('pt-f1').addEventListener('click',e=>{e.stopPropagation();go(1);});
