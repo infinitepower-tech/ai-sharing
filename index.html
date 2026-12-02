@@ -342,6 +342,10 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .gamebox .gposter{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gamebox iframe{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;transform:scale(.65);transform-origin:0 0;background:transparent;opacity:0;transition:opacity .6s}
 .gamebox.live iframe{opacity:1}
+.gload{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:20px;background:rgba(8,14,30,.72);color:#fff;font-size:30px}
+.gload i{width:56px;height:56px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:var(--y);animation:spin 1s linear infinite}
+.gload small{font-size:20px;color:#bfc6d6;font-weight:600}
+.gamebox.wait:not(.live) .gload{display:flex}
 .gbtn{position:absolute;right:18px;bottom:-74px;font:900 24px/1 var(--zh);padding:16px 26px;border:0;border-radius:40px;background:var(--y);color:#111;cursor:pointer;box-shadow:0 8px 0 #a37d00,0 16px 30px rgba(0,0,0,.4)}
 .gbtn:active{transform:translateY(5px);box-shadow:0 3px 0 #a37d00}
 .gbtn.gx{display:none;right:auto;left:50%;bottom:auto;top:-70px;transform:translateX(-50%);background:#fff}
@@ -998,7 +1002,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <span class="pop" style="--d:1.6s">⚡ 无限电品牌牌面 + 炸弹特效</span>
   </div>
   <div class="abs gamebox" id="gamebox"><div class="gb-in"><img class="gposter" data-src="assets/game_lobby.webp" alt=""><iframe id="gframe" title="无限电欢乐棋牌" allow="autoplay; fullscreen"></iframe></div>
-    <button class="gbtn" id="gbig">⛶ 放大来玩</button><button class="gbtn gx" id="gexit">✕ 退出游戏</button></div>
+    <div class="gload" id="gload"><i></i><b>游戏加载中…</b><small>第一次打开要等一会儿</small></div><button class="gbtn" id="gbig">⛶ 放大来玩</button><button class="gbtn gx" id="gexit">✕ 退出游戏</button></div>
   <div class="abs glive"><i></i>LIVE · 这不是截图，现在就能玩</div>
 </section>
 
@@ -1470,13 +1474,23 @@ document.querySelectorAll('.vsync').forEach(box=>{
 })();
 /* live game inside the slide */
 (()=>{const box=document.getElementById('gamebox'),fr=document.getElementById('gframe');if(!box)return;
-  let loaded=false;
+  let loaded=false;const waiters=[];
+  /* download the game script once, retrying if the network drops */
+  function fetchGame(cb){if(cb)waiters.push(cb);if(window.GAME_HTML){waiters.splice(0).forEach(f=>f());return;}if(window.__gl)return;window.__gl=1;
+    const sc=document.createElement('script');sc.src='assets/game.js';sc.async=true;
+    sc.onload=()=>waiters.splice(0).forEach(f=>f());
+    sc.onerror=()=>{window.__gl=0;sc.remove();setTimeout(()=>fetchGame(),3000);};
+    document.body.appendChild(sc);}
+  window.fetchGame=fetchGame;
+  /* online: start downloading quietly a few seconds after the deck opens */
+  if(!STATIC&&/^https?:/.test(location.protocol))addEventListener('load',()=>setTimeout(()=>fetchGame(),4000),{once:true});
   window.gameLoad=()=>{if(loaded||STATIC)return;
-    if(!window.GAME_HTML){if(!window.__gl){window.__gl=1;const sc=document.createElement('script');sc.src='assets/game.js';sc.onload=()=>gameLoad();document.body.appendChild(sc);}return;}
+    box.classList.add('wait');
+    if(!window.GAME_HTML){fetchGame(()=>gameLoad());return;}
     loaded=true;fr.srcdoc=window.GAME_HTML;fr.onload=()=>{setTimeout(()=>box.classList.add('live'),400);
     try{fr.contentWindow.addEventListener('keydown',e=>{const k=e.key;if(k==='Escape'&&stage.classList.contains('playing')){document.getElementById('gexit').click();return;}
       if(!stage.classList.contains('playing')&&['PageDown','PageUp','ArrowRight','ArrowLeft'].includes(k)){e.preventDefault();window.focus();(k==='PageDown'||k==='ArrowRight'?next:prev)();}});}catch(err){}};};
-  window.gameUnload=()=>{if(!loaded)return;loaded=false;box.classList.remove('live','big');stage.classList.remove('playing');fr.onload=null;fr.removeAttribute('srcdoc');fr.src='about:blank';};
+  window.gameUnload=()=>{if(!loaded)return;loaded=false;box.classList.remove('live','big');stage.classList.remove('playing');fr.onload=null;box.classList.remove('wait');fr.removeAttribute('srcdoc');fr.src='about:blank';};
   document.getElementById('gbig').addEventListener('click',e=>{e.stopPropagation();gameLoad();box.classList.add('big');stage.classList.add('playing');});
   document.getElementById('gexit').addEventListener('click',e=>{e.stopPropagation();box.classList.remove('big');stage.classList.remove('playing');});
   box.addEventListener('click',e=>e.stopPropagation());
