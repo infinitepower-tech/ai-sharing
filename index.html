@@ -157,8 +157,9 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f1 .eg{margin-top:56px;padding:28px 32px;border-radius:22px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
 #f1 .eg .q{font-size:28px;font-weight:700}
 #f1 .eg .q span{color:var(--y)}
-#f1 .eg .outs{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap}
-#f1 .eg .outs span{font-size:24px;font-weight:700;padding:10px 18px;border-radius:12px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 1.5px rgba(43,217,160,.5) inset}
+#f1 .eg .outs{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+#f1 .eg .live{display:inline-block;margin-top:18px;font-style:normal;font-size:22px;font-weight:700;color:#ff6b6b}
+#f1 .eg .outs span{font-size:22px;font-weight:700;padding:10px 18px;border-radius:12px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 1.5px rgba(43,217,160,.5) inset}
 #f1.st1 .phone{transform:translate(-60px,40px) scale(.78)}
 #f1.st1 .phone .lab{opacity:1}
 #f1.st1 .q0{opacity:0;transform:translateX(-40px)}
@@ -180,6 +181,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .lay .k small{display:block;font:700 16px/1 var(--en);letter-spacing:.2em;color:var(--lc)}
 .lay h4{font-size:34px;white-space:nowrap;font-weight:900;margin-top:4px}
 .lay h4 span{color:var(--lc)}
+.lay.l4 h4{font-size:29px}
 .lay p{font-size:23px;line-height:1.55;color:#cfd6e4;margin-top:16px}
 .lay .ex{position:absolute;left:30px;bottom:24px;font-size:18px;font-weight:700;color:#8fa0bf}
 #f2.st1 .l1,#f2.st2 .l2,#f2.st3 .l3,#f2.st4 .l4{opacity:1;transform:none;box-shadow:0 0 0 2.5px var(--lc) inset,0 0 50px color-mix(in srgb,var(--lc) 30%,transparent)}
@@ -367,30 +369,89 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .bkcap{position:absolute;left:50%;bottom:-74px;transform:translateX(-50%);white-space:nowrap;font-size:28px;font-weight:900;color:#111;background:var(--y);padding:12px 26px;border-radius:40px;box-shadow:0 14px 40px rgba(0,0,0,.45);transition:opacity .3s}
 .bkcap:empty{opacity:0}
 /* ---------------- F4 workbench vs agent ---------------- */
-#f4 .hd{left:120px;top:120px}
-.mode2{position:absolute;top:300px;height:690px;border-radius:30px;padding:36px 40px}
-.mode2.wb{left:120px;width:640px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
-.mode2.ag{left:800px;width:1000px;background:linear-gradient(160deg,rgba(155,140,255,.18),rgba(41,224,245,.06));box-shadow:0 0 0 2.5px rgba(155,140,255,.7) inset,0 0 80px rgba(155,140,255,.2)}
-.mode2 .k{display:flex;align-items:center;gap:16px}
-.mode2 .k i{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;font-size:38px;font-style:normal;background:var(--lc)}
-.mode2 .k small{font:700 17px/1 var(--en);letter-spacing:.2em;color:var(--lc);display:block}
-.mode2 h4{font-size:42px;font-weight:900;margin-top:4px}
-.mode2 .d{font-size:26px;line-height:1.6;margin-top:22px;color:#d7d3ca}
-.mode2 .d b{color:var(--lc)}
-.mode2 .reps{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.mode2 .reps span{font:700 19px/1 var(--en);padding:9px 14px;border-radius:8px;background:rgba(255,255,255,.08);color:#eee}
-.mode2 .fit{margin-top:22px;font-size:22px;color:#a9a49a}
-.mini{margin-top:34px;display:flex;flex-direction:column;gap:14px}
-.mini div{max-width:440px;padding:14px 20px;border-radius:18px;font-size:22px}
-.mini .u{align-self:flex-end;background:var(--y);color:#111;font-weight:700}
-.mini .a{background:#2a2d34;color:#ddd}
-.term{margin-top:24px;border-radius:18px;background:#0a0b0e;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset;padding:22px 26px;font:500 21px/1.8 var(--zh);color:#cfe9ee;height:370px}
-.term .t1{color:var(--y);font-weight:700}
-.ln{opacity:.18;transition:.4s}
-.ln.on{opacity:1}
-.ln .ok{color:#2bd9a0}.ln .run{color:var(--c)}
-.static .ln{opacity:1}
-#f4 .bot{left:1650px;top:780px;width:120px}
+#f4 .hd{left:120px;top:110px}
+#f4 .msw{left:1300px;top:150px;width:500px;height:76px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1.5px rgba(255,255,255,.16) inset;display:flex}
+#f4 .msw span{flex:1;display:grid;place-items:center;font-size:26px;font-weight:900;position:relative;z-index:1;transition:color .5s}
+#f4 .msw i{position:absolute;left:6px;top:6px;width:244px;height:64px;border-radius:34px;background:#29E0F5;box-shadow:0 0 30px rgba(41,224,245,.5);transition:.6s var(--ease)}
+#f4 .msw .o0{color:#111}#f4 .msw .o1{color:#bbb}
+#f4.st1 .msw i{left:250px;background:#9B8CFF;box-shadow:0 0 40px rgba(155,140,255,.7)}
+#f4.st1 .msw .o0{color:#bbb}#f4.st1 .msw .o1{color:#111}
+#f4 .cw{left:120px;top:290px;width:760px;height:650px;border-radius:28px;background:#16181d;box-shadow:0 0 0 2px rgba(41,224,245,.55) inset,0 40px 100px rgba(0,0,0,.5);overflow:hidden;transition:box-shadow .6s}
+#f4.st1 .cw{box-shadow:0 0 0 2.5px rgba(155,140,255,.8) inset,0 0 80px rgba(155,140,255,.25),0 40px 100px rgba(0,0,0,.5)}
+#f4 .cw .tb{display:flex;align-items:center;gap:9px;padding:20px 26px;background:#1e2026;border-bottom:1px solid #2b2e36;font-size:22px;color:#ddd}
+#f4 .cw .tb i{width:14px;height:14px;border-radius:50%;background:#ff5f57}#f4 .cw .tb i:nth-child(2){background:#febc2e}#f4 .cw .tb i:nth-child(3){background:#28c840}
+#f4 .cw .tb b{margin-left:14px;font:700 22px/1 var(--en)}
+#f4 .cw .tb em{margin-left:auto;font-style:normal;font-size:18px;font-weight:700;padding:6px 14px;border-radius:20px;background:rgba(41,224,245,.15);color:#29E0F5}
+#f4 .cw .tb .m1{display:none;background:rgba(155,140,255,.18);color:#b9adff}
+#f4.st1 .cw .tb .m0{display:none}#f4.st1 .cw .tb .m1{display:block;margin-left:auto}
+#f4 .cw .u{margin:30px 30px 0 auto;width:fit-content;max-width:560px;padding:18px 24px;border-radius:22px 22px 6px 22px;background:var(--y);color:#111;font-size:25px;font-weight:700}
+#f4 .cw .rp{margin:24px 30px;padding:22px 26px;border-radius:22px 22px 22px 6px;background:#262930;color:#e4e1da;font-size:23px;line-height:1.7;white-space:pre-line;min-height:300px;transition:.5s}
+#f4.st1 .cw .rp{opacity:0;transform:translateY(20px)}
+#f4 .cw .lg{position:absolute;left:30px;right:30px;top:200px;padding:22px 26px;border-radius:20px;background:#0a0b0e;font-size:23px;line-height:1.95;color:#cfe9ee;opacity:0;transition:.5s .2s}
+#f4.st1 .cw .lg{opacity:1}
+#f4 .cw .lg div{opacity:0;transform:translateX(-10px);transition:.4s}
+#f4 .cw .lg s{text-decoration:none;color:#2bd9a0;font-weight:900;margin-right:8px}
+#f4 .cw .lg div:first-child{color:#b9adff;font-weight:700}#f4 .cw .lg div:first-child s{color:#b9adff}
+#f4 .cw .lg .dn{margin-top:8px;color:var(--y);font-weight:900}
+#f4.st1 .cw .lg div{opacity:1;transform:none}
+#f4.st1 .cw .lg div:nth-child(1){transition-delay:0.50s}
+#f4.st1 .cw .lg div:nth-child(2){transition-delay:1.25s}
+#f4.st1 .cw .lg div:nth-child(3){transition-delay:2.00s}
+#f4.st1 .cw .lg div:nth-child(4){transition-delay:2.75s}
+#f4.st1 .cw .lg div:nth-child(5){transition-delay:3.50s}
+#f4.st1 .cw .lg div:nth-child(6){transition-delay:4.25s}
+#f4.st1 .cw .lg div:nth-child(7){transition-delay:5.00s}
+#f4 .rt0,#f4 .rt1{left:960px;top:290px;width:840px;transition:.6s var(--ease)}
+#f4 .big{font-size:52px;font-weight:900;line-height:1.3}
+#f4 .rt0 .big{margin-top:60px}
+#f4 .todo{display:flex;flex-wrap:wrap;gap:16px;margin-top:50px}
+#f4 .nx{margin-top:70px;font-size:28px;font-weight:700;color:#b9adff}#f4 .nx b{display:inline-block;animation:nxb 1.2s ease-in-out infinite}
+@keyframes nxb{50%{transform:translateX(10px)}}
+#f4 .todo span{font-size:26px;font-weight:700;padding:14px 22px;border-radius:16px;background:rgba(255,255,255,.06);color:#bdb8ad;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
+#f4.st1 .rt0{opacity:0;transform:translateX(-40px);pointer-events:none}
+#f4 .rt1{opacity:0;transform:translateX(50px)}
+#f4.st1 .rt1{opacity:1;transform:none}
+#f4 .rt1 .big{font-size:44px;display:flex;align-items:center;gap:22px}
+#f4 .live{font-style:normal;font-size:20px;font-weight:900;color:#fff;background:#e5484d;padding:8px 14px;border-radius:10px;letter-spacing:.06em;animation:livep 1.4s ease-in-out infinite}
+@keyframes livep{50%{box-shadow:0 0 0 8px rgba(229,72,77,.25)}}
+#f4 .desk{position:relative;margin-top:26px;height:560px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,#3b3270,transparent 60%),radial-gradient(ellipse at 100% 100%,#0f4a55,transparent 60%),#15172a;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
+#f4 .desk .mb{display:flex;align-items:center;gap:22px;height:34px;padding:0 18px;background:rgba(0,0,0,.35);font-size:16px;color:#ddd}
+#f4 .desk .mb b{width:14px;height:16px;border-radius:4px;background:#ddd}#f4 .desk .mb em{margin-left:auto;font-style:normal}
+#f4 .aw{position:absolute;width:360px;border-radius:16px;background:#f7f6f2;color:#222;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:scale(.6) translateY(30px)}
+#f4 .aw .at{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#e9e7e1;font-size:16px;font-weight:700;color:#555}
+#f4 .aw .at i{width:11px;height:11px;border-radius:50%;background:#ff5f57}#f4 .aw .at i:nth-child(2){background:#febc2e}#f4 .aw .at i:nth-child(3){background:#28c840;margin-right:8px}
+#f4.st1 .aw{animation:awpop .7s var(--ease) both;animation-delay:calc(.5s + var(--i) * .75s)}
+@keyframes awpop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
+#f4 .cal .cb{display:flex;gap:16px;padding:16px}
+#f4 .cal .dy{width:86px;text-align:center;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #e3e0d8 inset;padding:8px 0}
+#f4 .cal .dy small{display:block;color:#e5484d;font-weight:700;font-size:16px}#f4 .cal .dy b{font-size:46px;line-height:1.1}
+#f4 .cal .ev{flex:1;border-left:5px solid #9B8CFF;background:#efeaff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#555}
+#f4 .cal .ev b{font-size:19px;color:#3a2e8c}
+#f4 .rem{width:300px}
+#f4 .rem .rb{padding:14px 18px;display:flex;flex-direction:column;gap:7px;font-size:16px}
+#f4 .rem .rb b{font-size:20px;color:#f08c00}
+#f4 .rem .rb span{display:flex;align-items:center;gap:10px}#f4 .rem .rb span::before{content:"";width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px #f08c00 inset}
+#f4 .note{width:330px;background:#fffbe6}#f4 .note .at{background:#f5e7a6}
+#f4 .note .nb{padding:14px 18px;font-size:17px;line-height:1.6;color:#333}#f4 .note .nb b{display:block;font-size:19px;margin-bottom:4px}
+#f4 .saf{width:300px;background:#202124}#f4 .saf .at{background:#2c2d31;color:#aaa}
+#f4 .saf .url{flex:1;text-align:center;font-weight:500;font-size:14px;background:#3a3b40;border-radius:6px;padding:3px 0;color:#ddd}
+#f4 .saf .sb{position:relative;height:200px;padding:18px 20px;background:linear-gradient(150deg,#2a2410,#141414 55%,#0d3a44);color:#fff}
+#f4 .saf .sb img{height:34px}#f4 .saf .sb b{display:block;margin-top:14px;font-size:40px;line-height:1.1;font-weight:900;color:var(--y)}
+#f4 .saf .sb small{position:absolute;left:20px;bottom:14px;font:700 14px/1 var(--en);letter-spacing:.08em;color:#29E0F5}
+#f4 .mus{width:220px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#1d1d22;color:#fff}
+#f4 .mus .vinyl{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,var(--y) 0 18%,#111 19% 30%,#2a2a2a 31% 33%,#111 34% 60%,#2a2a2a 61% 63%,#111 64%);animation:spin 3s linear infinite}
+#f4 .mus b{display:block;font-size:18px}#f4 .mus small{font-size:13px;color:#ff6b9a}
+#f4 .mus .eq{display:flex;gap:4px;align-items:flex-end;height:20px;margin-top:6px}
+#f4 .mus .eq i{width:5px;background:#ff6b9a;border-radius:2px;animation:eqb .8s ease-in-out infinite alternate}
+#f4 .mus .eq i:nth-child(2){animation-delay:.2s}#f4 .mus .eq i:nth-child(3){animation-delay:.4s}#f4 .mus .eq i:nth-child(4){animation-delay:.1s}#f4 .mus .eq i:nth-child(5){animation-delay:.3s}
+@keyframes eqb{from{height:4px}to{height:20px}}
+@keyframes spin{to{transform:rotate(360deg)}}
+#f4 .who{left:120px;top:968px;display:flex;gap:40px;font-size:21px;color:#a9a49a}
+#f4 .who b{font-size:17px;font-weight:900;color:#111;background:#a9a49a;padding:4px 10px;border-radius:6px;margin-right:10px}
+#f4 .who span:nth-child(1) b{background:var(--y)}#f4 .who span:nth-child(3) b{background:#9B8CFF}
+#f4 .bot{left:1790px;top:800px;width:110px}
+.static#f4 .aw,.static #f4 .aw{animation:none;opacity:1;transform:none}
+.static #f4 .lg div,.static #f4 .lg,.static #f4 .rt1,.static #f4 .rt0,.static #f4 .msw i,.static #f4 .rp{transition:none!important}
 
 /* ---------------- F5 hub ---------------- */
 #f5 .hd{left:120px;top:96px}
@@ -676,7 +737,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F1 HOOK (inside the poster hologram) ===================== -->
 <section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="1" data-lv="PART 1 · 打破误会" data-hud="dark"
- data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、调用软件、把成品交给你。这就是今天的主题：AI 不只是聊天，是能帮你干活。">
+ data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、打开软件、把成品交给你。比如只说一句「这周六晚 8 点店里开黑，帮我安排好」，日历、采购清单、朋友圈文案、海报、音乐它全弄好——等会儿我现场跑一遍。">
   <div class="abs tl"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">你以为的 AI</div></div>
   <div class="abs tl2"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">现在的 AI</div></div>
   <div class="abs phone">
@@ -697,14 +758,14 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></i><b>它开软件干</b></div><s></s>
       <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>交付成品</b></div>
     </div>
-    <div class="eg"><div class="q">比如只说一句：<span>「给周末开黑活动做一套宣传」</span></div>
-      <div class="outs"><span>✓ 海报</span><span>✓ 朋友圈文案</span><span>✓ 报名小页面</span><span>✓ 发到你手机</span></div></div>
+    <div class="eg"><div class="q">比如只说一句：<span>「这周六晚 8 点店里开黑，帮我安排好」</span></div>
+      <div class="outs"><span>✓ 日历建好</span><span>✓ 采购清单</span><span>✓ 朋友圈文案</span><span>✓ 活动海报</span><span>✓ 热场音乐</span></div><em class="live">▶ 等会儿现场跑给你看</em></div>
   </div>
 </section>
 
 <!-- ===================== F2 CAR ===================== -->
 <section class="frame navy" id="f2" data-pos="2500,250,1,3" data-steps="4" data-lv="PART 2 · AI 是什么" data-hud="dark"
- data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，GPT、Claude 这些，决定 AI 多聪明；③驾驶舱：工作台，比如 Cherry Studio、Kelivo，方向盘在你手里，一问一答；④自动驾驶：Agent，比如 Codex、Claude Code，说出目的地，它自己规划、动手、交付。今天重点讲的就是自动驾驶。">
+ data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，GPT、Claude 这些，决定 AI 多聪明；③驾驶舱：工作台，比如 Cherry Studio、Kelivo，你坐进去选发动机、聊天的地方；④自动驾驶：Agent 模式——注意，它不是另一个软件，是驾驶舱里的一个开关。Cherry Studio 里就有，拨过去，它自己开软件、把事做完。Claude Code、Codex 是专门的自动驾驶。">
   <div class="abs hd"><div class="eyebrow"><b>PART 2</b>一分钟搞懂 AI</div><div class="h1" style="margin-top:22px">用「<span class="y">开电动车</span>」来理解</div></div>
   <div class="abs car"><svg viewBox="0 0 800 390">
     <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e9"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient>
@@ -727,9 +788,9 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   </svg></div>
   <div class="lay l1" style="--lc:#F6C21C;left:120px;top:330px"><div class="k"><i>⚡</i><div><small>TOKEN</small><h4><span>电</span> = Token</h4></div></div><p>AI 的能源，按用量计费。<br>没电，再好的车也跑不动。</p><div class="ex">相当于：充电桩</div></div>
   <div class="lay l2" style="--lc:#FF7A45;left:120px;top:660px"><div class="k"><i>🧠</i><div><small>LARGE MODEL</small><h4><span>发动机</span> = 大模型</h4></div></div><p>决定 AI 有多聪明。<br>GPT、Claude、DeepSeek……就是不同品牌。</p><div class="ex">决定：跑多快、多稳</div></div>
-  <div class="lay l3" style="--lc:#29E0F5;left:1380px;top:330px"><div class="k"><i>🖥️</i><div><small>WORKBENCH</small><h4><span>驾驶舱</span> = 工作台</h4></div></div><p>方向盘在你手里：<br>你问一句，它答一句。</p><div class="ex">Cherry Studio · Kelivo</div></div>
-  <div class="lay l4" style="--lc:#9B8CFF;left:1380px;top:660px"><div class="k"><i>🤖</i><div><small>AGENT</small><h4><span>自动驾驶</span> = Agent</h4></div></div><p>说出目的地就行：<br>它自己规划、动手、交付结果。</p><div class="ex">Codex · Claude Code</div></div>
-  <div class="abs sum">你坐进<b>驾驶舱</b>自己开，或者交给<b>自动驾驶</b>；车跑多快看<b>发动机</b>；所有车都得<b>充电</b>。</div>
+  <div class="lay l3" style="--lc:#29E0F5;left:1380px;top:330px"><div class="k"><i>🖥️</i><div><small>WORKBENCH</small><h4><span>驾驶舱</span> = 工作台</h4></div></div><p>你坐进去的地方：<br>选发动机、聊天、放资料。</p><div class="ex">Cherry Studio · Kelivo</div></div>
+  <div class="lay l4" style="--lc:#9B8CFF;left:1380px;top:660px"><div class="k"><i>🤖</i><div><small>AGENT MODE</small><h4><span>自动驾驶</span> = Agent 模式</h4></div></div><p>驾驶舱里的一个开关：<br>拨过去，它自己开软件干活。</p><div class="ex">Cherry Studio · Claude · Codex</div></div>
+  <div class="abs sum">坐进<b>驾驶舱</b>，可以自己开，也可以拨到<b>自动驾驶</b>；车跑多快看<b>发动机</b>；所有车都得<b>充电</b>。</div>
 </section>
 
 <!-- ===================== F3 MODELS ===================== -->
@@ -760,29 +821,51 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="abs foot" style="left:120px;top:986px">* 特点为日常使用感受，不是评测排名</div>
 </section>
 
-<!-- ===================== F4 WORKBENCH VS AGENT ===================== -->
-<section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-lv="PART 2 · 驾驶舱 vs 自动驾驶" data-hud="dark"
- data-note="同一台发动机，两种开法。左边工作台（Cherry Studio、Kelivo）：你说翻成英文它翻，你说再口语一点它再改，每一步你都得盯着。右边 Agent（Codex、Claude Code）：只说目的地——把 20 段旅行视频剪成 1 分钟 vlog——它自己挑镜头、开剪辑软件、调色、加字幕、配音乐、导出。你去喝杯奶茶，回来验收就行。从「它回答你」变成「它替你干」。">
-  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>驾驶舱 vs 自动驾驶</div><div class="h1" style="margin-top:22px">同一台发动机，<span class="y">两种开法</span></div></div>
-  <div class="mode2 wb" style="--lc:#29E0F5"><div class="k"><i>🖥️</i><div><small>WORKBENCH · 工作台</small><h4>你自己开</h4></div></div>
-    <div class="d">方向盘在你手里：<b>你问一句，它答一句</b>，每一步你说了算。</div>
-    <div class="reps"><span>Cherry Studio</span><span>Kelivo</span></div>
-    <div class="fit">适合：问答 · 写作 · 翻译 · 整理资料</div>
-    <div class="mini"><div class="u">这段话帮我翻成英文</div><div class="a">好的，翻译如下……</div><div class="u">再改得口语一点</div></div>
-  </div>
-  <div class="mode2 ag" style="--lc:#9B8CFF"><div class="k"><i>🤖</i><div><small>AGENT · 智能体</small><h4>说目的地，它自己开</h4></div></div>
-    <div class="d">它会<b>拆任务、开软件、读写文件、操作电脑</b>，跑完把结果交给你验收。</div>
-    <div class="reps"><span>Codex</span><span>Claude Code</span></div>
-    <div class="term" id="term">
-      <div class="ln t1">› 你：把这 20 段旅行视频剪成 1 分钟 vlog，调成电影感，配字幕和音乐</div>
-      <div class="ln"><span class="ok">✓</span> 看完 20 段素材，挑出 14 个好看的镜头</div>
-      <div class="ln"><span class="ok">✓</span> 打开剪辑软件（达芬奇 / ChatCut），按节奏粗剪</div>
-      <div class="ln"><span class="ok">✓</span> 统一调色：暖调电影感，肤色自然</div>
-      <div class="ln"><span class="ok">✓</span> 识别语音，自动加上字幕</div>
-      <div class="ln"><span class="ok">✓</span> 配背景音乐，人声和音乐音量自动平衡</div>
-      <div class="ln"><span class="run">◐</span> 导出 1080P 成片，发到你手机……</div>
+<!-- ===================== F4 CHAT MODE VS AGENT MODE ===================== -->
+<section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-steps="1" data-lv="PART 2 · 聊天模式 vs Agent 模式" data-hud="dark"
+ data-note="区别不在用哪个软件，在开哪个模式。同一个 Cherry Studio，同一句话：「这周六晚 8 点店里开黑，帮我安排好」。聊天模式：它告诉你怎么做——打开日历、建活动、列清单……剩下的还得你一步步点。按 → 拨到 Agent 模式：同一句话，日历、提醒事项、备忘录、海报、音乐一个个自己弹出来，自己填好。从「它告诉你」变成「它替你干」。说完直接切到 Cherry Studio 现场跑一遍（提示词在「现场演示」文件夹里）。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>驾驶舱里的那个开关</div><div class="h1" style="margin-top:22px">同一个驾驶舱，<span class="y">两种开法</span></div></div>
+  <div class="abs msw"><span class="o0">💬 聊天模式</span><span class="o1">🤖 Agent 模式</span><i></i></div>
+  <div class="abs cw">
+    <div class="tb"><i></i><i></i><i></i><b>Cherry Studio</b><em class="m0">聊天</em><em class="m1">Agent</em></div>
+    <div class="u">这周六晚 8 点店里有开黑活动，帮我安排好</div>
+    <div class="rp" data-type data-speed="30">好的！你可以这样安排：
+① 打开「日历」，新建周六 20:00 的活动，设个提醒
+② 在「提醒事项」里列采购清单：饮料、零食……
+③ 写一条朋友圈文案，比如：周六来无限电开黑……
+④ 用修图软件做张活动海报
+⑤ 活动开始前，找首歌热热场</div>
+    <div class="lg">
+      <div><s>›</s> 拨到 Agent 模式，开始干活</div>
+      <div><s>✓</s> 日历：周六 20:00「周末开黑」，提前 1 小时提醒</div>
+      <div><s>✓</s> 提醒事项：采购清单 6 项</div>
+      <div><s>✓</s> 备忘录：朋友圈文案写好了</div>
+      <div><s>✓</s> Safari：活动海报做好并打开</div>
+      <div><s>✓</s> 音乐：开黑 BGM 放起来</div>
+      <div class="dn">全部完成，你看一眼就行 ✔</div>
     </div>
   </div>
+  <div class="abs rt0">
+    <div class="big">它<span class="y">告诉你</span>怎么做，<br>剩下的你自己点。</div>
+    <div class="todo"><span>👆 打开日历</span><span>👆 新建活动</span><span>👆 设提醒</span><span>👆 列清单</span><span>👆 写文案</span><span>👆 做海报</span><span>👆 找音乐</span></div>
+    <div class="nx">同一句话，拨一下开关 <b>→</b></div>
+  </div>
+  <div class="abs rt1">
+    <div class="big"><span>它<span class="y">直接做完</span>，你只管验收。</span><em class="live">● LIVE 现场演示</em></div>
+    <div class="desk">
+      <div class="mb"><b></b><span>访达</span><span>文件</span><span>编辑</span><em>周六 20:00</em></div>
+      <div class="aw cal" style="--i:1;left:20px;top:46px"><div class="at"><i></i><i></i><i></i>日历</div>
+        <div class="cb"><div class="dy"><small>周六</small><b>🎮</b></div><div class="ev"><b>20:00 周末开黑</b><span>📍 无限电 GAME CLUB</span><span>⏰ 提前 1 小时提醒</span></div></div></div>
+      <div class="aw rem" style="--i:2;left:420px;top:30px"><div class="at"><i></i><i></i><i></i>提醒事项</div>
+        <div class="rb"><b>开黑采购</b><span>饮料 2 箱</span><span>零食大礼包</span><span>手柄电池</span><span>充电线 ×4</span><span>抽奖小奖品</span></div></div>
+      <div class="aw note" style="--i:3;left:40px;top:250px"><div class="at"><i></i><i></i><i></i>备忘录</div>
+        <div class="nb"><b>朋友圈文案</b>周六晚 8 点，无限电开黑局 🎮<br>大屏 + 电竞外设，带上兄弟来上分！</div></div>
+      <div class="aw saf" style="--i:4;left:390px;top:262px"><div class="at"><i></i><i></i><i></i><span class="url">活动海报.html</span></div>
+        <div class="sb"><img data-src="assets/logo_light.webp" alt=""><b>周六<br>开黑夜</b><small>SAT 20:00 · 无限电</small></div></div>
+      <div class="aw mus" style="--i:5;left:600px;top:400px"><div class="vinyl"></div><div><b>开黑 BGM</b><small>正在播放</small><div class="eq"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    </div>
+  </div>
+  <div class="abs who"><span><b>两种模式都有</b>Cherry Studio · Claude App · ChatGPT</span><span><b>只聊天</b>Kelivo · 豆包</span><span><b>专门干活</b>Claude Code · Codex</span></div>
   <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
