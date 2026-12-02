@@ -244,14 +244,14 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f3 .mini span{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-radius:12px;background:rgba(255,255,255,.05);font:700 21px/1 var(--en);color:#ddd}
 #f3 .mini u{text-decoration:none;font-size:14px;font-weight:700;color:#8f897d}
 /* cockpits: app icons */
-#f3 .g-cab{left:690px;background:#fff;color:#1d1b16;box-shadow:0 0 0 2px rgba(41,224,245,.5) inset,0 30px 70px rgba(30,25,10,.1)}
+#f3 .g-cab{left:690px;background:linear-gradient(165deg,#0f3a44,#111a1f);color:#f4f1e9;box-shadow:0 0 0 2px rgba(41,224,245,.6) inset,0 30px 70px rgba(30,25,10,.25)}
 #f3 .aps{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:6px 4px}
-#f3 .ap{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 8px 22px;border-radius:22px;background:#f6f3ec}
+#f3 .ap{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 8px 22px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
 #f3 .ap i{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;font:900 46px/1 var(--zh);font-style:normal;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.18)}
 #f3 .ap b{font:800 25px/1 var(--en)}
-#f3 .ap small{font-size:16px;font-weight:800;color:#0b7f8f;margin-top:-4px}
+#f3 .ap small{font-size:16px;font-weight:800;color:#7cf3ff;margin-top:-4px}
 #f3 .ap em{position:absolute;right:10px;top:10px}
-#f3 .ap.td{background:#fff6d6;box-shadow:0 0 0 2.5px var(--y) inset}
+#f3 .ap.td{background:rgba(246,194,28,.12);box-shadow:0 0 0 2.5px var(--y) inset}
 /* autopilots: running task list */
 #f3 .g-auto{left:1260px;background:linear-gradient(165deg,#241c4d,#121326);color:#f4f1e9;box-shadow:0 0 0 2px rgba(155,140,255,.6) inset,0 30px 70px rgba(30,25,10,.25)}
 #f3 .ags{display:flex;flex-direction:column;gap:18px}
@@ -263,9 +263,13 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f3 .ag em{position:absolute;right:14px;top:12px}
 #f3 .ag .run{position:absolute;right:16px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#7ef0c4}
 #f3 .ag .run s{width:9px;height:9px;border-radius:50%;background:#2bd9a0;animation:livep 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * .3s)}
-#f3 .cab,#f3 .g-auto{opacity:.15;transform:translateY(18px)}
-#f3.st1 .g-cab,#f3.st2 .g-auto{opacity:1;transform:none}
-.static #f3 .cab,.static #f3 .g-auto{opacity:1;transform:none}
+#f3 .gc::after{content:"按 → 揭晓";position:absolute;inset:0;border-radius:30px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#b5ad9c;border:3px dashed #cfc6b2;background:rgba(255,255,255,.35);opacity:0;pointer-events:none;transition:opacity .4s}
+#f3 .gc>*{transition:opacity .5s .2s,transform .6s var(--ease) .2s}
+#f3:not(.st1) .g-cab,#f3:not(.st2) .g-auto{background:transparent;box-shadow:none}
+#f3:not(.st1) .g-cab::after,#f3:not(.st2) .g-auto::after{opacity:1}
+#f3:not(.st1) .g-cab>*,#f3:not(.st2) .g-auto>*{opacity:0;transform:translateY(16px)}
+#f3.st1 .g-cab,#f3.st2 .g-auto{animation:gcin .7s var(--ease)}
+@keyframes gcin{from{transform:scale(.94)}60%{transform:scale(1.02)}to{transform:none}}
 #f3 .fuel{left:120px;top:972px;width:1700px;font-size:23px;font-weight:700;color:#5a5446}
 #f3 .fuel b{color:#1d1b16;margin-right:10px}
 
