@@ -136,34 +136,38 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 /* ---------------- F1 ---------------- */
 #f1 .hd{left:120px;top:110px}
-#f1 .phone{left:200px;top:290px;width:620px;height:700px;border-radius:44px;background:#1a1c21;box-shadow:0 0 0 10px #2a2d33,0 50px 120px rgba(0,0,0,.6);padding:40px 34px;transition:transform 1s var(--ease)}
-#f1 .phone .ph{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:#ddd;padding-bottom:22px;border-bottom:1px solid #2e3138}
+#f1 .phone{left:200px;top:290px;width:640px;height:720px;border-radius:44px;background:#1a1c21;box-shadow:0 0 0 10px #2a2d33,0 50px 120px rgba(0,0,0,.6);padding:36px 32px;overflow:hidden}
+#f1 .phone .ph{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:#ddd;padding-bottom:20px;border-bottom:1px solid #2e3138}
 #f1 .phone .ph i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4d8bff,#29e0f5)}
-#f1 .bub{max-width:460px;margin-top:34px;padding:22px 26px;border-radius:24px;font-size:28px;line-height:1.55}
-#f1 .bub.me{margin-left:auto;background:var(--y);color:#111;border-bottom-right-radius:6px;font-weight:700}
-#f1 .bub.ai{background:#2a2d34;color:#eee;border-bottom-left-radius:6px;min-height:150px}
-#f1 .phone .lab{position:absolute;left:0;right:0;top:-70px;text-align:center;font-size:30px;font-weight:900;color:#a9a49a;opacity:0;transition:.6s}
-#f1 .q0{left:960px;top:360px;width:860px;transition:.7s var(--ease)}
+#f1 .bub{max-width:480px;margin-top:28px;padding:20px 24px;border-radius:24px;font-size:27px;line-height:1.55}
+#f1 .bub.me{margin-left:auto;width:fit-content;background:var(--y);color:#111;border-bottom-right-radius:6px;font-weight:700}
+#f1 .bub.ai{background:#2a2d34;color:#eee;border-bottom-left-radius:6px;min-height:130px}
+#f1 .bub.att{display:flex;gap:20px;max-width:none;margin-top:18px;padding:18px;background:#2a2d34;border-bottom-left-radius:6px;opacity:0;transform:translateY(30px);transition:.7s var(--ease) .3s}
+#f1 .att .pz{position:relative;flex:none;width:150px;height:212px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#f1 .att .pz img{width:100%;height:100%;object-fit:cover}
+#f1 .att .pz em{position:absolute;left:6px;bottom:6px;font:700 13px/1 var(--en);font-style:normal;color:#fff;background:rgba(0,0,0,.6);padding:4px 6px;border-radius:5px}
+#f1 .att .gl{display:flex;flex-direction:column;gap:8px;font-size:22px;color:#ddd}
+#f1 .att .gl b{font-size:22px;color:var(--y);margin-bottom:2px}
+#f1 .att .gl span{color:#6ff0c5;font-weight:700}
+#f1 .att .g9{display:grid;grid-template-columns:repeat(3,28px);gap:4px;margin-top:6px}
+#f1 .att .g9 i{height:28px;border-radius:4px;background:linear-gradient(135deg,#5a4a1a,#203a62)}
+#f1 .att .g9 i:nth-child(3n){background:linear-gradient(135deg,#e5484d,#2a2410)}#f1 .att .g9 i:nth-child(4n){background:linear-gradient(135deg,#29E0F5,#1a1c21)}
+#f1.st1 .bub.att{opacity:1;transform:none}
+#f1 .q0{left:1000px;top:330px;width:820px;transition:.7s var(--ease)}
 #f1 .q0 .big{font-size:96px;font-weight:900;line-height:1.2}
-#f1 .q0 p{font-size:44px;font-weight:700;margin-top:40px;color:#bdb8ad;line-height:1.5}
-#f1 .q1{left:940px;top:230px;width:900px;opacity:0;transform:translateX(60px);transition:.8s var(--ease) .15s}
-#f1 .q1 .big{font-size:64px;font-weight:900;line-height:1.25}
-#f1 .pipe{display:flex;align-items:center;gap:0;margin-top:46px}
-#f1 .pipe div{flex:none;text-align:center;width:170px}
-#f1 .pipe div i{display:grid;place-items:center;width:96px;height:96px;margin:0 auto;border-radius:26px;background:var(--y);color:#111}
-#f1 .pipe div i svg{width:50px;height:50px}
-#f1 .pipe div b{display:block;font-size:24px;margin-top:14px}
-#f1 .pipe s{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--y) 0 10px,transparent 10px 18px);margin-top:-40px;text-decoration:none}
-#f1 .eg{margin-top:56px;padding:28px 32px;border-radius:22px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.14) inset}
-#f1 .eg .q{font-size:28px;font-weight:700}
-#f1 .eg .q span{color:var(--y)}
-#f1 .eg .outs{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
-#f1 .eg .live{display:inline-block;margin-top:18px;font-style:normal;font-size:22px;font-weight:700;color:#ff6b6b}
-#f1 .eg .outs span{font-size:22px;font-weight:700;padding:10px 18px;border-radius:12px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 1.5px rgba(43,217,160,.5) inset}
-#f1.st1 .phone{transform:translate(-60px,40px) scale(.78)}
-#f1.st1 .phone .lab{opacity:1}
+#f1 .q0 p{font-size:44px;font-weight:700;margin-top:36px;color:#bdb8ad;line-height:1.5}
+#f1 .q0 .left{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+#f1 .q0 .left span{font-size:24px;font-weight:700;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.06);color:#bdb8ad;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
+#f1 .q1{left:1000px;top:300px;width:820px;opacity:0;transform:translateX(60px);transition:.8s var(--ease) .15s}
+#f1 .q1 .big{font-size:80px;font-weight:900;line-height:1.25}
+#f1 .q1 .outs{display:flex;gap:16px;margin-top:46px;flex-wrap:wrap}
+#f1 .q1 .outs span{font-size:30px;font-weight:800;padding:14px 24px;border-radius:16px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 2px rgba(43,217,160,.5) inset}
+#f1 .q1 .snd{margin-top:30px;font-size:40px;font-weight:800;color:#e8e4da}
+#f1 .q1 .nx{margin-top:70px;font-size:28px;font-weight:700;color:#8fa0bf}
+#f1 .q1 .nx b{display:inline-block;color:var(--y);animation:nxb 1.2s ease-in-out infinite}
 #f1.st1 .q0{opacity:0;transform:translateX(-40px)}
 #f1.st1 .q1{opacity:1;transform:none}
+.static #f1 .bub.att{transition:none}
 #f1 .tl{left:120px;top:110px;transition:.6s}
 #f1 .tl2{left:120px;top:110px;opacity:0;transition:.6s}
 #f1.st1 .tl{opacity:0}#f1.st1 .tl2{opacity:1}
@@ -216,6 +220,33 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f3 .notes div span{font-size:36px}
 
 
+
+/* ===== F3 guide ===== */
+#f3 .hd{left:120px;top:110px}
+#f3 .gh{left:476px;top:276px;width:1320px;display:flex;gap:30px}
+#f3 .gw{left:120px;top:322px;width:1700px;display:flex;flex-direction:column;gap:14px}
+#f3 .gh span{flex:1;font-size:26px;font-weight:900;letter-spacing:.06em;color:#3a352a}
+#f3 .gr{position:relative;display:flex;gap:30px;align-items:center;padding:16px 26px;border-radius:26px;background:#fff;box-shadow:0 0 0 2px color-mix(in srgb,var(--lc) 45%,transparent) inset,0 16px 40px rgba(30,25,10,.07);flex-wrap:wrap;transition:opacity .6s,transform .6s var(--ease)}
+#f3 .gr .lb{flex:none;width:300px;display:flex;align-items:center;gap:16px}
+#f3 .gr .lb i{flex:none;width:66px;height:66px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--lc);box-shadow:0 8px 24px color-mix(in srgb,var(--lc) 45%,transparent)}
+#f3 .gr .lb b{display:block;font-size:40px;font-weight:900;line-height:1.1}
+#f3 .gr .lb small{display:block;margin-top:6px;font-size:19px;font-weight:700;color:var(--mut)}
+#f3 .gr .cl{flex:1;display:flex;flex-wrap:wrap;gap:10px;align-content:center;min-height:66px}
+#f3 .gr .cl.f{padding-right:6px;border-right:2px dashed #e6e1d4}
+#f3 .cp{position:relative;display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:40px;background:#f6f3ec;box-shadow:0 0 0 1.5px rgba(20,20,20,.07) inset;font-size:18px;color:#6d6656}
+#f3 .cp i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 17px/1 var(--zh);font-style:normal}
+#f3 .cp b{font-size:23px;font-weight:900;color:#1d1b16}
+#f3 .cp.bg{padding:10px 20px 10px 10px}#f3 .cp.bg i{width:48px;height:48px;font-size:20px}#f3 .cp.bg b{font-size:28px}
+#f3 .cp.td{background:#fff6d6;box-shadow:0 0 0 2.5px var(--y) inset}
+#f3 .cp em{font-style:normal;font-size:15px;font-weight:900;color:#111;background:var(--y);padding:4px 8px;border-radius:8px;margin-left:2px}
+#f3 .gr .br{flex-basis:100%;display:flex;align-items:center;gap:14px;margin:-4px 0 2px 330px;padding:8px 14px;border-radius:18px;background:rgba(41,224,245,.08);box-shadow:0 0 0 1.5px rgba(41,224,245,.45) inset}
+#f3 .gr .br>b{font-size:22px;font-weight:900;color:#0b7f8f}
+#f3 .gr .br small{font-size:19px;font-weight:700;color:#3c6e75}
+#f3 .r2,#f3 .r3{opacity:.18;transform:translateY(16px)}
+#f3.st1 .r2,#f3.st2 .r3{opacity:1;transform:none}
+.static #f3 .r2,.static #f3 .r3{opacity:1;transform:none}
+#f3 .fuel{margin-top:8px;padding-left:6px;font-size:23px;font-weight:700;color:#5a5446}
+#f3 .fuel b{color:#1d1b16;margin-right:10px}
 
 /* ===== shared pop-in ===== */
 .here .pop{animation:popin .8s var(--ease) both;animation-delay:var(--d,0s)}
@@ -789,35 +820,32 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F1 HOOK (inside the poster hologram) ===================== -->
 <section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="1" data-lv="PART 1 · 打破误会" data-hud="dark"
- data-note="先问：平时你们怎么用 AI？大部分人是这样——问一句，答一句。答完了，活还是自己干。按一下 → 切到现在的 AI：说一个目标，它自己拆计划、打开软件、把成品交给你。比如只说一句「把这 20 段旅行视频剪成 1 分钟 vlog」，它自己挑镜头、剪辑、调色、加字幕、导出。这就是今天的主题：AI 不只是聊天，是能帮你干活。">
+ data-note="先问：平时你们怎么用 AI？大部分人是这样——让它写个朋友圈，它回你一段字。答完了，海报、配图、发出去，还得自己弄。按一下 → 同样一句话，现在的 AI：文案、海报、九宫格配图一起给你，你只要点发送。它是怎么做到的？我们先用开电动车打个比方。">
   <div class="abs tl"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">你以为的 AI</div></div>
   <div class="abs tl2"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">现在的 AI</div></div>
   <div class="abs phone">
-    <div class="lab">对话型 AI：你问，它答</div>
     <div class="ph"><i></i>AI 助手</div>
     <div class="bub me">帮我写一条周末活动的朋友圈</div>
     <div class="bub ai" id="f1ai">周末来无限电，和朋友开黑上分 🎮 大屏 + 电竞外设，等你来战！</div>
+    <div class="bub att"><div class="pz"><img data-src="assets/pst_racing.webp" alt=""><em>海报.png</em></div>
+      <div class="gl"><b>还给你配好了</b><span>✓ 活动海报</span><span>✓ 九宫格配图 ×9</span><span>✓ 文案 3 个版本</span><div class="g9"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
   </div>
   <div class="abs q0">
     <div class="big">问一句，<br>答一句。</div>
     <p>答完了——<br><span class="y">活，还得你自己干。</span></p>
+    <div class="left"><span>👆 自己找图做海报</span><span>👆 自己修九宫格</span><span>👆 自己发出去</span></div>
   </div>
   <div class="abs q1">
-    <div class="big">说一个目标，<br>它把<span class="y">整件事</span>做完。</div>
-    <div class="pipe">
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></i><b>你说目标</b></div><s></s>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></i><b>它拆计划</b></div><s></s>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></i><b>它开软件干</b></div><s></s>
-      <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></i><b>交付成品</b></div>
-    </div>
-    <div class="eg"><div class="q">比如只说一句：<span>「把这 20 段旅行视频剪成 1 分钟 vlog」</span></div>
-      <div class="outs"><span>✓ 挑好镜头</span><span>✓ 剪辑</span><span>✓ 调色</span><span>✓ 加字幕</span><span>✓ 导出成片</span></div></div>
+    <div class="big">同样一句话，<br>它把<span class="y">整件事</span>做完。</div>
+    <div class="outs"><span>✓ 文案写好</span><span>✓ 海报做好</span><span>✓ 配图排好</span></div>
+    <p class="snd">你只要点「发送」。</p>
+    <div class="nx">它是怎么做到的？先打个比方 <b>→</b></div>
   </div>
 </section>
 
 <!-- ===================== F2 CAR ===================== -->
 <section class="frame navy" id="f2" data-pos="2500,250,1,3" data-steps="4" data-lv="PART 2 · AI 是什么" data-hud="dark"
- data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，GPT、Claude 这些，决定 AI 多聪明；③驾驶舱：工作台，比如 Cherry Studio、Kelivo，你坐进去选发动机、聊天的地方；④自动驾驶：Agent 模式——注意，它不是另一个软件，是驾驶舱里的一个开关。Cherry Studio 里就有，拨过去，它自己开软件、把事做完。Claude Code、Codex 是专门的自动驾驶。">
+ data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，决定 AI 多聪明；③驾驶舱：工作台，你坐进去选发动机、聊天的地方；④自动驾驶：Agent 模式——它不是另一个软件，是驾驶舱里的一个开关，拨过去，它自己开软件、把事做完。下一页看看每一层国内外都有哪些。">
   <div class="abs hd"><div class="eyebrow"><b>PART 2</b>一分钟搞懂 AI</div><div class="h1" style="margin-top:22px">用「<span class="y">开电动车</span>」来理解</div></div>
   <div class="abs car"><svg viewBox="0 0 800 390">
     <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e9"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient>
@@ -845,32 +873,21 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="abs sum">坐进<b>驾驶舱</b>，可以自己开，也可以拨到<b>自动驾驶</b>；车跑多快看<b>发动机</b>；所有车都得<b>充电</b>。</div>
 </section>
 
-<!-- ===================== F3 MODELS ===================== -->
-<section class="frame light" id="f3" data-pos="5000,-100,1,-2.5" data-lv="PART 2 · 发动机" data-hud="light"
- data-note="发动机有很多牌子：GPT、Claude、Gemini，国内的 DeepSeek、通义千问、Kimi、豆包，各有所长。今天演示用的是这两台：GPT 全能、反应快，修图、出图特别强；Claude 逻辑严、写代码最强，一个大任务能连着干几个小时不跑偏。豆包 App、ChatGPT 网页，是把发动机和驾驶舱打包好的「整车」。日常小事各家差不多，复杂、长时间的活，差距才拉开。">
-  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>发动机 · 大模型</div><div class="h1" style="margin-top:22px">发动机有很多，<span class="mark">今天演示用这两台</span></div></div>
-  <div class="eng2 pop" style="--hc:#10a37f;left:120px;--d:.15s">
-    <div class="glow"></div>
-    <div class="top"><div class="av">GPT</div><div><b>GPT</b><small>OpenAI</small></div><span class="tag">全能型选手</span></div>
-    <ul><li>综合能力强，反应快</li><li>看图、生图、修图特别能打</li><li>问答、写作，日常什么都能聊</li></ul>
-    <div class="fit"><em>适合交给它</em><span>修图</span><span>出海报</span><span>看图出同款</span></div>
+<!-- ===================== F3 GUIDE: DOMESTIC vs FOREIGN ===================== -->
+<section class="frame light" id="f3" data-pos="5000,-100,1,-2.5" data-steps="2" data-lv="PART 2 · 选车指南" data-hud="light"
+ data-note="刚才说的发动机、驾驶舱、自动驾驶，国内国外都有得选，一层一层看。①发动机：国外 GPT、Claude、Gemini，能力最强；国内 DeepSeek、通义千问、Kimi、豆包，中文好、便宜。今天演示用 GPT 和 Claude。按 → ②驾驶舱：各家都有自己的官方 App；还有一种“万能驾驶舱”，Cherry Studio、Kelivo，国内国外的发动机都能接，今天就用它。按 → ③自动驾驶：国外 Claude Code、Codex，国内扣子、Trae、WorkBuddy；Cherry Studio 里也有 Agent 模式。最后说一下电费：国外的要海外账号、按美元算，国内的注册就能用，大多免费或便宜。下一页我们就在 Cherry Studio 里，看看同一个驾驶舱怎么两种开法。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>选车指南</div><div class="h1" style="margin-top:22px">每一层，<span class="mark">国内外都有得选</span></div></div>
+  <div class="abs gh"><span class="f">🌍 国外</span><span class="c">🏮 国内</span></div>
+  <div class="abs gw">
+  <div class="gr r1" style="--lc:#FF7A45"><div class="lb"><i>🧠</i><div><b>发动机</b><small>大模型 · 决定多聪明</small></div></div>
+    <div class="cl f"><span class="cp td bg"><i style="background:#10a37f">G</i><b>GPT</b><small>全能 · 出图修图</small> <em>今天用</em></span><span class="cp td bg"><i style="background:#d97757">C</i><b>Claude</b><small>写代码 · 干长活</small> <em>今天用</em></span><span class="cp"><i style="background:#4285f4">G</i><b>Gemini</b><small>看图看视频</small></span></div><div class="cl c"><span class="cp"><i style="background:#4d6bfe">D</i><b>DeepSeek</b><small>推理强</small></span><span class="cp"><i style="background:#615ced">通</i><b>通义千问</b><small>中文好</small></span><span class="cp"><i style="background:#1f1f1f">K</i><b>Kimi</b><small>读长文档</small></span><span class="cp"><i style="background:#3a7bff">豆</i><b>豆包</b><small>生活问答</small></span></div></div>
+  <div class="gr r2" style="--lc:#29E0F5"><div class="lb"><i>🖥️</i><div><b>驾驶舱</b><small>工作台 · 坐进去聊天</small></div></div>
+    <div class="cl f"><span class="cp"><i style="background:#10a37f">G</i><b>ChatGPT</b><small>官方 App</small></span><span class="cp"><i style="background:#d97757">C</i><b>Claude</b><small>官方 App</small></span><span class="cp"><i style="background:#4285f4">G</i><b>Gemini</b><small>官方 App</small></span></div><div class="cl c"><span class="cp"><i style="background:#3a7bff">豆</i><b>豆包</b><small>App</small></span><span class="cp"><i style="background:#1f1f1f">K</i><b>Kimi</b><small>App</small></span><span class="cp"><i style="background:#2aa85a">元</i><b>元宝</b><small>App</small></span><span class="cp"><i style="background:#4d6bfe">D</i><b>DeepSeek</b><small>App</small></span></div>
+    <div class="br"><b>🔌 万能驾驶舱</b><span class="cp td"><i style="background:#ff5c7a">🍒</i><b>Cherry Studio</b> <em>今天用</em></span><span class="cp td"><i style="background:#7b61ff">K</i><b>Kelivo</b> <em>今天用</em></span><small>国内外的发动机都能接，一个软件全用上</small></div></div>
+  <div class="gr r3" style="--lc:#9B8CFF"><div class="lb"><i>🤖</i><div><b>自动驾驶</b><small>Agent · 交代目标就干</small></div></div>
+    <div class="cl f"><span class="cp td"><i style="background:#d97757">C</i><b>Claude Code</b><small>专门干活</small> <em>今天用</em></span><span class="cp td"><i style="background:#10a37f">X</i><b>Codex</b><small>专门干活</small> <em>今天用</em></span><span class="cp"><i style="background:#1f1f1f">▲</i><b>Cursor</b><small>写程序</small></span></div><div class="cl c"><span class="cp"><i style="background:#4d53e8">扣</i><b>扣子 Coze</b><small>搭智能体</small></span><span class="cp"><i style="background:#1f1f1f">T</i><b>Trae</b><small>写程序</small></span><span class="cp"><i style="background:#2a7bff">W</i><b>WorkBuddy</b><small>办公干活</small></span></div></div>
+  <div class="fuel">⚡ <b>电费（Token）</b>国外的能力最强，但要海外账号、按美元算；国内的注册就能用，大多免费或便宜。</div>
   </div>
-  <div class="eng2 pop" style="--hc:#d97757;left:980px;--d:.3s">
-    <div class="glow"></div>
-    <div class="top"><div class="av" style="font-size:24px">Claude</div><div><b>Claude</b><small>Anthropic</small></div><span class="tag">智力担当</span></div>
-    <ul><li>逻辑严密，写代码最强</li><li>大任务能连着干几个小时</li><li>让 Agent 干活，非常靠谱</li></ul>
-    <div class="fit"><em>适合交给它</em><span>做游戏</span><span>做系统</span><span>做 PPT</span></div>
-  </div>
-  <div class="abs others">
-    <span class="ol">其他也很常见：</span>
-    <span class="oc pop" style="--d:.5s"><i style="background:#4285f4">G</i><b>Gemini</b>看图看视频</span>
-    <span class="oc pop" style="--d:.58s"><i style="background:#4d6bfe">D</i><b>DeepSeek</b>推理强</span>
-    <span class="oc pop" style="--d:.66s"><i style="background:#615ced">通</i><b>通义千问</b>中文好</span>
-    <span class="oc pop" style="--d:.74s"><i style="background:#2b2b2b">K</i><b>Kimi</b>读长文档</span>
-    <span class="oc pop" style="--d:.82s"><i style="background:#3a7bff">豆</i><b>豆包</b>生活问答</span>
-  </div>
-  <div class="abs notes2"><span>🚗 豆包 App、ChatGPT 网页 = 发动机 + 驾驶舱打包好的「整车」</span><span>🏁 小事各家差不多，复杂、长时间的活才拉开差距</span></div>
-  <div class="abs foot" style="left:120px;top:986px">* 特点为日常使用感受，不是评测排名</div>
 </section>
 
 <!-- ===================== F4 CHAT MODE VS AGENT MODE ===================== -->
@@ -911,7 +928,6 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
         <div class="sb"><img data-src="assets/logo_light.webp" alt=""><em>SUN 14:00</em><b>极速<br>挑战赛</b><small>赛车模拟器 · 无限电 GAME CLUB</small><i class="flag"></i></div></div>
     </div>
   </div>
-  <div class="abs who"><span><b>两种模式都有</b>Cherry Studio · Claude App · ChatGPT</span><span><b>只聊天</b>Kelivo · 豆包</span><span><b>专门干活</b>Claude Code · Codex</span></div>
   <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
