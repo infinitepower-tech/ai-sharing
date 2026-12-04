@@ -268,9 +268,10 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f3 .ags{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 #f3 .ag{position:relative;display:flex;align-items:center;gap:14px;padding:36px 16px 44px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
 #f3 .ag i{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:900 24px/1 var(--en);font-style:normal;color:#fff}
+#f3 .ag .ai{flex:none;width:64px;height:64px;border-radius:15px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 #f3 .ag b{display:block;font:800 27px/1.1 var(--en)}
 #f3 .ag small{display:block;margin-top:5px;font-size:15px;color:#aaa6c8;font-weight:600}
-#f3 .ag .run{position:absolute;left:88px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#7ef0c4}
+#f3 .ag .run{position:absolute;left:94px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#7ef0c4}
 #f3 .ag .run s{width:8px;height:8px;border-radius:50%;background:#2bd9a0;animation:livep 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * .3s)}
 #f3 .gc::after{content:"按 → 揭晓";position:absolute;inset:0;border-radius:30px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#b5ad9c;border:3px dashed #cfc6b2;background:rgba(255,255,255,.35);opacity:0;pointer-events:none;transition:opacity .4s}
 #f3 .gc>*{transition:opacity .5s .2s,transform .6s var(--ease) .2s}
@@ -454,6 +455,30 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 
 .vwrap{position:relative;width:100%;height:100%;background:#000 center/cover no-repeat;overflow:hidden}
+/* video controls: pause / seek / enlarge */
+.vctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(10,11,14,.72);backdrop-filter:blur(8px);opacity:.8;transition:opacity .3s}
+.vwrap:hover .vctl,.vwrap.paused .vctl,.vctl:focus-within{opacity:1}
+.phone2 .vctl{left:22px;right:22px;bottom:22px}
+.vctl button{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--y);color:#111;font:900 20px/1 var(--en)}
+.vctl .vbg{background:rgba(255,255,255,.14);color:#fff;font-size:22px}
+.vctl .vp i{width:0;height:0;margin-left:4px;border-left:15px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent}
+.vwrap:not(.paused) .vctl .vp i{margin:0;width:15px;height:18px;border:0;background:linear-gradient(90deg,#111 0 35%,transparent 35% 65%,#111 65%)}
+.vctl .vbar{flex:1;height:34px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.vctl .vbar s{position:relative;display:block;width:100%;height:7px;border-radius:4px;background:rgba(255,255,255,.25);text-decoration:none}
+.vctl .vbar s i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:4px;background:var(--y)}
+.vctl .vbar s i::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--y)}
+.vctl .vt{flex:none;font:700 15px/1 var(--en);color:#ddd;min-width:84px;text-align:right}
+.vpz{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:0;background:rgba(10,11,14,.6);backdrop-filter:blur(6px);box-shadow:0 0 0 4px rgba(246,194,28,.9);cursor:pointer;display:none;place-items:center}
+.vpz i{width:0;height:0;margin-left:10px;border-left:40px solid var(--y);border-top:26px solid transparent;border-bottom:26px solid transparent}
+.vpz b{position:absolute;top:132px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 18px/1 var(--zh);color:#fff;background:rgba(10,11,14,.7);padding:7px 12px;border-radius:10px}
+.vwrap.paused.ready .vpz,.vwrap.paused.seen .vpz{display:grid}
+.static .vctl,.static .vpz{display:none!important}
+#vbig{position:absolute;inset:0;z-index:71;display:none;place-items:center;background:rgba(5,6,8,.86);backdrop-filter:blur(10px)}
+#vbig.show{display:grid}
+#vbig .vb-in{position:relative;width:1640px;height:930px;display:grid;place-items:center}
+#vbig .vwrap{width:auto;height:auto;max-width:1640px;max-height:930px;border-radius:20px;background:#000}
+#vbig video{display:block;max-width:1640px;max-height:930px;opacity:1}
+#vbig .vx{position:absolute;right:-10px;top:-40px;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:#111;font-size:28px;cursor:pointer;z-index:4}
 .vwrap video{opacity:0;transition:opacity .4s}.vwrap.ready video{opacity:1}
 .phone2 .vwrap{border-radius:46px}.bkwin .vwrap{height:auto;aspect-ratio:16/9}
 /* ===== J4 booking video ===== */
@@ -557,6 +582,11 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .pc3.front::after{animation:sheen 2.4s ease-in-out .3s}
 .ring .floorglow{position:absolute;left:50%;top:80%;width:900px;height:160px;margin-left:-450px;border-radius:50%;background:radial-gradient(ellipse,rgba(246,194,28,.32),rgba(41,224,245,.08) 55%,transparent 70%);filter:blur(6px)}
 .pdots{left:860px;top:922px;width:900px;display:flex;justify-content:center;gap:10px}
+.rpause{left:1640px;top:860px;font:800 18px/1 var(--zh);padding:11px 16px;border-radius:20px;border:0;cursor:pointer;background:rgba(255,255,255,.1);color:#eee;box-shadow:0 0 0 1.5px rgba(255,255,255,.25) inset}
+.held .rpause{background:var(--y);color:#111}
+.rheld{left:1130px;top:120px;font:800 20px/1 var(--zh);padding:10px 16px;border-radius:12px;background:var(--y);color:#111;opacity:0;transition:.3s}
+.held .rheld{opacity:1}
+.static .rpause{display:none}
 .pdots button{font:700 17px/1 var(--zh);color:#bdb8ad;background:rgba(255,255,255,.06);border:0;box-shadow:0 0 0 1.5px rgba(255,255,255,.15) inset;padding:9px 14px;border-radius:20px;cursor:pointer;transition:.3s}
 .pdots button.on{background:var(--y);color:#111;box-shadow:0 0 24px rgba(246,194,28,.5)}
 .phint{left:860px;top:972px;width:900px;text-align:center;font-size:17px;color:#8f8a80}
@@ -925,7 +955,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
   <div class="abs gc g-bat" style="--lc:#FF7A45"><div class="gt"><i>🔋</i><div><b>电池</b><small>大模型 · 决定多聪明</small></div></div>
     <div class="pls"><div class="pl td"><b>GPT-5.6</b><small>Sol · Astra · OpenAI</small><span class="wh">海外</span><em>今天用</em></div><div class="pl td"><b>Claude Opus 5.5</b><small>Anthropic</small><span class="wh">海外</span><em>今天用</em></div></div><div class="mini"><span>Gemini<u>海外</u></span><span>DeepSeek<u>国内</u></span><span>通义千问<u>国内</u></span><span>Kimi<u>国内</u></span><span>豆包<u>国内</u></span><span>GLM<u>国内</u></span></div></div>
   <div class="abs gc g-auto" style="--lc:#9B8CFF"><div class="gt"><i>🤖</i><div><b>自动驾驶</b><small>Agent · 这些 App 都能聊，也能自己干</small></div></div>
-    <div class="ags"><div class="ag" style="--k:0"><i style="background:#10a37f">X</i><div><b>Codex</b><small>OpenAI</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:1"><i style="background:#d97757">C</i><div><b>Claude</b><small>Claude Code · Anthropic</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:2"><i style="background:#2a7bff">W</i><div><b>WorkBuddy</b><small>办公干活</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:3"><i style="background:#e8435f">🍒</i><div><b>Cherry Studio</b><small>接各家电池</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:4"><i style="background:#1f1f1f">M</i><div><b>Muse</b><small></small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:5"><i style="background:#7b61ff">K</i><div><b>Kelivo</b><small>手机上用</small></div><span class="run"><s></s>能聊 · 能干活</span></div></div></div>
+    <div class="ags"><div class="ag" style="--k:0"><img class="ai" data-src="assets/ic_codex.webp" alt=""><div><b>Codex</b><small>OpenAI</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:1"><img class="ai" data-src="assets/ic_claude.webp" alt=""><div><b>Claude</b><small>Claude Code · Anthropic</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:2"><img class="ai" data-src="assets/ic_workbuddy.webp" alt=""><div><b>WorkBuddy</b><small>办公干活</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:3"><img class="ai" data-src="assets/ic_cherry.webp" alt=""><div><b>Cherry Studio</b><small>接各家电池</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:4"><img class="ai" data-src="assets/ic_muse.webp" alt=""><div><b>Muse</b><small>个人助理</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:5"><img class="ai" data-src="assets/ic_kelivo.webp" alt=""><div><b>Kelivo</b><small>手机上用</small></div><span class="run"><s></s>能聊 · 能干活</span></div></div></div>
   <div class="abs fuel">⚡ <b>电费（Token）</b>海外的能力最强，但要海外账号、按美元算；国内的注册就能用，大多免费或便宜。</div>
 </section>
 
@@ -1024,6 +1054,7 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
     <div class="pc3" style="--w:435px" data-n="今天这张 · 分享会海报" data-k="成品展示" data-p="就是今天这场分享会的海报，连海报上这个机器人，都是 AI 设计的。"><img data-src="assets/poster_top.webp" alt=""></div>
   </div></div>
   <div class="abs pdots" id="pdots"></div>
+  <button class="abs rpause" id="rpause" type="button">❚❚ 暂停轮播</button><div class="abs rheld">❚❚ 已暂停 · 按空格继续</div>
   <div class="abs phint">⟲ 拖动或点击海报 · 全部是 AI 做的真实店铺海报</div>
 </section>
 
@@ -1236,6 +1267,7 @@ Momo
   </div>
   <div class="ck-r"><div class="ck-n"><b id="ckcount">0</b><span>人已签到</span></div><div class="ck-wall" id="ckwall"></div></div>
 </div>
+<div id="vbig"><div class="vb-in"><button class="vx" id="vbx" type="button" aria-label="关闭">✕</button></div></div>
 <canvas id="confetti" width="1920" height="1080"></canvas>
 </div></div>
 
@@ -1411,6 +1443,7 @@ function loadAround(id){if(id==='ov'){loadIn(document);return;}const f=F[id];if(
 function go(i,opt={}){
   if(i<0||i>=STOPS.length)return;
   if(window.vcStop)vcStop();
+  if(window.closeBig)closeBig();
   if(stage.classList.contains('playing'))document.getElementById('gexit').click();
   const from=STOPS[si],to=STOPS[i];
   if(si>=0&&F[from])F[from].el.classList.remove('here');
@@ -1475,6 +1508,51 @@ function arriveFx(id){
 /* videos: show the poster until real frames are playing */
 document.querySelectorAll('.frame video').forEach(v=>{const w=document.createElement('div');w.className='vwrap';const pu=v.getAttribute('poster')||v.dataset.poster;if(v.getAttribute('poster'))w.style.backgroundImage=`url("${pu}")`;else w.dataset.bg=pu;
   v.parentNode.insertBefore(w,v);w.appendChild(v);v.addEventListener('playing',()=>w.classList.add('ready'));});
+
+/* ---------- video controls: pause (space), seek, enlarge ---------- */
+const fmtT=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');};
+function addCtl(w,v,big){
+  const c=document.createElement('div');c.className='vctl';
+  c.innerHTML='<button class="vp" type="button" title="暂停 / 播放（空格）"><i></i></button><div class="vbar"><s><i></i></s></div><span class="vt">0:00</span>'+(big?'':'<button class="vbg" type="button" title="放大看">⛶</button>');
+  const z=document.createElement('button');z.className='vpz';z.type='button';z.innerHTML='<i></i><b>已暂停 · 按空格继续</b>';
+  w.appendChild(z);w.appendChild(c);
+  const bar=c.querySelector('.vbar'),fill=bar.querySelector('i'),tt=c.querySelector('.vt');
+  const upd=()=>{const d=v.duration||0;fill.style.setProperty('--p',(d?v.currentTime/d*100:0)+'%');tt.textContent=fmtT(v.currentTime)+' / '+fmtT(d);};
+  const st=()=>{w.classList.toggle('paused',v.paused);if(!v.paused)w.classList.add('seen');};
+  ['timeupdate','loadedmetadata','seeked'].forEach(k=>v.addEventListener(k,upd));['play','pause','playing'].forEach(k=>v.addEventListener(k,st));
+  const tog=()=>{v.paused?v.play().catch(()=>{}):v.pause();};
+  c.querySelector('.vp').addEventListener('click',e=>{e.stopPropagation();tog();});
+  z.addEventListener('click',e=>{e.stopPropagation();v.play().catch(()=>{});});
+  const seek=e=>{const r=bar.getBoundingClientRect();const f=window.__rot?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;
+    if(v.duration){v.currentTime=Math.min(Math.max(f,0),1)*v.duration;upd();}};
+  bar.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();bar.setPointerCapture(e.pointerId);seek(e);
+    const mv=ev=>seek(ev),up=()=>{bar.removeEventListener('pointermove',mv);bar.removeEventListener('pointerup',up);};
+    bar.addEventListener('pointermove',mv);bar.addEventListener('pointerup',up);});
+  c.addEventListener('click',e=>e.stopPropagation());c.addEventListener('pointerdown',e=>e.stopPropagation());
+  const bg=c.querySelector('.vbg');if(bg)bg.addEventListener('click',e=>{e.stopPropagation();openBig(v);});
+  st();upd();return tog;
+}
+const vbig=document.getElementById('vbig');let bigSrc=null,bigV=null;
+function openBig(src){if(!src.getAttribute('src'))return;bigSrc=src;const was=!src.paused;src.pause();
+  const inner=vbig.querySelector('.vb-in');inner.querySelectorAll('.vwrap').forEach(x=>x.remove());
+  const w=document.createElement('div');w.className='vwrap ready';bigV=document.createElement('video');bigV.src=src.currentSrc||src.src;bigV.muted=true;bigV.playsInline=true;bigV.loop=src.loop;
+  w.appendChild(bigV);inner.appendChild(w);addCtl(w,bigV,true);
+  bigV.addEventListener('loadedmetadata',()=>{bigV.currentTime=src.currentTime;if(was)bigV.play().catch(()=>{});},{once:true});
+  vbig.classList.add('show');}
+function closeBig(){if(!vbig.classList.contains('show'))return;vbig.classList.remove('show');
+  if(bigSrc&&bigV){const playing=!bigV.paused;bigSrc.currentTime=bigV.currentTime;bigV.pause();if(playing)bigSrc.play().catch(()=>{});}
+  bigSrc=null;bigV=null;}
+window.vbigOpen=()=>vbig.classList.contains('show');window.closeBig=closeBig;
+document.getElementById('vbx').addEventListener('click',e=>{e.stopPropagation();closeBig();});
+vbig.addEventListener('click',e=>{if(e.target===vbig)closeBig();e.stopPropagation();});
+const vtog=new Map();
+document.querySelectorAll('.frame .vwrap').forEach(w=>{const v=w.querySelector('video');vtog.set(v,addCtl(w,v,false));});
+/* space: pause the slide's video / poster carousel */
+window.spaceAction=()=>{if(vbigOpen()){bigV&&(bigV.paused?bigV.play().catch(()=>{}):bigV.pause());return true;}
+  const id=STOPS[si];if(!F[id])return false;
+  if(id==='z2'&&window.ringPause){ringPause();return true;}
+  const v=F[id].el.querySelector('video');if(v&&vtog.has(v)){vtog.get(v)();return true;}
+  return false;};
 /* ---------- videos: play only while you're on that slide; steps follow the video ---------- */
 function syncVideos(id){
   document.querySelectorAll('.frame video').forEach(v=>{const fr=v.closest('.frame');
@@ -1536,7 +1614,7 @@ document.querySelectorAll('.vsync').forEach(box=>{
 /* poster ring (case z2): looping cover-flow arc */
 (()=>{const ring=document.getElementById('ring');if(!ring)return;const spin=document.getElementById('spin');const cards=[...spin.querySelectorAll('.pc3')];const N=cards.length;
   const dots=document.getElementById('pdots');cards.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.dataset.n.split(' · ')[0];b.onclick=e=>{e.stopPropagation();goTo(i,true)};dots.appendChild(b);});
-  let pos=0,target=0,cur=-1,typeT=[],idle=0,drag=null;
+  let pos=0,target=0,cur=-1,typeT=[],idle=0,drag=null,held=false;
   const wrap=d=>((d%N)+N*1.5)%N-N/2;
   function render(){cards.forEach((c,i)=>{const d=wrap(i-pos),ad=Math.abs(d);
       const x=Math.sign(d)*(ad<1?ad*300:300+(ad-1)*190),z=-Math.min(ad,2.4)*230,ry=-Math.sign(d)*Math.min(ad,1)*38-Math.sign(d)*Math.max(0,ad-1)*8;
@@ -1557,7 +1635,7 @@ document.querySelectorAll('.vsync').forEach(box=>{
     if(!drag)pos+=(target-pos)*Math.min(1,dt/240);
     if(!drag&&Math.abs(target-pos)<.0005)pos=target;
     show(((Math.round(pos)%N)+N)%N);if(pos!==drawn){render();drawn=pos;}
-    if(fr.classList.contains('here')&&!drag&&now>idle&&Math.abs(target-pos)<.01){target+=1;idle=now+4200;}
+    if(fr.classList.contains('here')&&!drag&&!held&&now>idle&&Math.abs(target-pos)<.01){target+=1;idle=now+4200;}
     requestAnimationFrame(tick);}
   window.ringWake=wake;
   ring.addEventListener('pointerdown',e=>{e.stopPropagation();drag={x:stagePt(e.clientX,e.clientY).x,p:pos,moved:false};ring.setPointerCapture(e.pointerId);});
@@ -1565,7 +1643,10 @@ document.querySelectorAll('.vsync').forEach(box=>{
   ring.addEventListener('pointerup',e=>{if(!drag)return;const moved=drag.moved;drag=null;idle=performance.now()+9000;
     if(moved){target=Math.round(pos);}else{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.pc3');if(c)goTo(cards.indexOf(c),true);}});
   ring.addEventListener('click',e=>e.stopPropagation());
-  window.ringEnter=()=>{pos=-1.2;target=0;idle=performance.now()+4600;cur=-1;wake();};
+  const pb=document.getElementById('rpause');
+  window.ringPause=f=>{held=f===undefined?!held:f;fr.classList.toggle('held',held);pb.innerHTML=held?'▶ 继续轮播':'❚❚ 暂停轮播';idle=performance.now()+1500;};
+  pb.addEventListener('click',e=>{e.stopPropagation();ringPause();});
+  window.ringEnter=()=>{ringPause(false);pos=-1.2;target=0;idle=performance.now()+4600;cur=-1;wake();};
   render();show(0);if(!STATIC)requestAnimationFrame(tick);})();
 
 /* ---------- robots blink ---------- */
@@ -1676,6 +1757,8 @@ function loop(){cx.clearRect(0,0,1920,1080);parts.forEach(p=>{p.vy+=.55;p.vx*=.9
 /* ---------- keys ---------- */
 addEventListener('keydown',e=>{
   if(window.checkinOpen&&checkinOpen()){if(e.key==='Escape')closeCheckin();return;}
+  if(window.vbigOpen&&vbigOpen()&&e.key==='Escape'){closeBig();return;}
+  if(e.key===' '&&!(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')&&!stage.classList.contains('playing')&&window.spaceAction&&spaceAction()){e.preventDefault();return;}
   if(stage.classList.contains('playing')){if(e.key==='Escape')document.getElementById('gexit').click();return;}
   if(e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT'){if(e.key==='Escape')e.target.blur();return;}
   const k=e.key;
@@ -1689,7 +1772,7 @@ addEventListener('keydown',e=>{
   else if(k==='Escape'){closeModal();document.getElementById('notes').classList.remove('show');}
 });
 /* ---------- touch: swipe / tap to navigate (one action per gesture, debounced) ---------- */
-(()=>{let t0=null,lastNav=0;const INTER='.portal,.mode,#modal,textarea,button,input,label,#notes,#gamebox,#ba,.vsync,#ring,a,#checkin';
+(()=>{let t0=null,lastNav=0;const INTER='.portal,.mode,#modal,textarea,button,input,label,#notes,#gamebox,#ba,.vsync,#ring,a,#checkin,.vctl,.vpz,#vbig';
   const nav=f=>{const now=performance.now();if(now-lastNav<650)return;lastNav=now;f();};
   addEventListener('touchstart',e=>{if(e.touches.length!==1){t0=null;return;}const t=e.touches[0];t0={x:t.clientX,y:t.clientY,t:performance.now(),inter:!!e.target.closest(INTER)};},{passive:true});
   addEventListener('touchmove',e=>{if(e.target.closest('textarea'))return;if(e.cancelable)e.preventDefault();},{passive:false});
