@@ -136,67 +136,89 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 /* ---------------- F1 ---------------- */
 #f1 .hd{left:120px;top:110px}
-#f1 .phone{left:200px;top:290px;width:640px;height:720px;border-radius:44px;background:#1a1c21;box-shadow:0 0 0 10px #2a2d33,0 50px 120px rgba(0,0,0,.6);padding:36px 32px;overflow:hidden}
+#f1 .phone{left:200px;top:290px;width:640px;height:700px;border-radius:44px;background:#1a1c21;box-shadow:0 0 0 10px #2a2d33,0 50px 120px rgba(0,0,0,.6);padding:36px 32px;transition:.6s var(--ease)}
 #f1 .phone .ph{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;color:#ddd;padding-bottom:20px;border-bottom:1px solid #2e3138}
 #f1 .phone .ph i{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4d8bff,#29e0f5)}
 #f1 .bub{max-width:480px;margin-top:28px;padding:20px 24px;border-radius:24px;font-size:27px;line-height:1.55}
 #f1 .bub.me{margin-left:auto;width:fit-content;background:var(--y);color:#111;border-bottom-right-radius:6px;font-weight:700}
-#f1 .bub.ai{background:#2a2d34;color:#eee;border-bottom-left-radius:6px;min-height:150px;font-size:24px;white-space:pre-line}
-#f1 .bub.att{display:flex;gap:18px;max-width:none;margin-top:18px;padding:16px;background:#2a2d34;border-bottom-left-radius:6px;opacity:0;transform:translateY(30px);transition:.7s var(--ease) .3s}
-#f1 .att .dp{flex:none;width:118px;height:162px;border-radius:8px;background:#fff;padding:14px 12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-#f1 .att .dp b{height:12px;width:70%;border-radius:3px;background:#1d3b8f}
-#f1 .att .dp i{height:6px;border-radius:3px;background:#c9c5bb}
-#f1 .att .dp i.s{width:65%}
-#f1 .att .dp i.d{height:auto;background:none;font:700 12px/1 var(--zh);font-style:normal;display:flex;gap:4px}
-#f1 .att .dp del{color:#e5484d}#f1 .att .dp ins{color:#1d8f4a;text-decoration:underline}
-#f1 .att .fl{flex:1;display:flex;flex-direction:column;gap:10px}
-#f1 .att .fc{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:12px;background:#1d1f24}
-#f1 .att .fc .w{flex:none;width:36px;height:42px;border-radius:6px;display:grid;place-items:center;font:900 18px/1 var(--en);color:#fff;background:#2b5cd6}
-#f1 .att .fc .w.r{background:#d6452b}#f1 .att .fc .w.g{background:#1d8f4a}
-#f1 .att .fc b{display:block;font:700 19px/1.2 var(--en);color:#f2f0ea}
-#f1 .att .fc small{display:block;font-size:15px;color:#9aa1ad;margin-top:3px}
-#f1.st1 .bub.att{opacity:1;transform:none}
+#f1 .bub.ai{background:#2a2d34;color:#eee;border-bottom-left-radius:6px;min-height:230px;font-size:25px;white-space:pre-line}
+#f1.st1 .phone{opacity:0;transform:translateX(-60px) scale(.94);pointer-events:none}
+#f1 .agw{left:120px;top:270px;width:800px;height:740px;opacity:0;transform:translateX(60px);transition:.7s var(--ease) .1s}
+#f1.st1 .agw{opacity:1;transform:none}
+#f1:not(.st1) .agw .r1,#f1.st2 .agw .r1,#f1:not(.st2) .agw .r2{display:none}
 #f1 .q0{left:1000px;top:330px;width:820px;transition:.7s var(--ease)}
 #f1 .q0 .big{font-size:96px;font-weight:900;line-height:1.2}
 #f1 .q0 p{font-size:44px;font-weight:700;margin-top:36px;color:#bdb8ad;line-height:1.5}
 #f1 .q0 .left{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 #f1 .q0 .left span{font-size:24px;font-weight:700;padding:12px 20px;border-radius:14px;background:rgba(255,255,255,.06);color:#bdb8ad;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
-#f1 .q1{left:1000px;top:300px;width:820px;opacity:0;transform:translateX(60px);transition:.8s var(--ease) .15s}
-#f1 .q1 .big{font-size:80px;font-weight:900;line-height:1.25}
-#f1 .q1 .outs{display:flex;gap:16px;margin-top:46px;flex-wrap:wrap}
-#f1 .q1 .outs span{font-size:28px;font-weight:800;padding:14px 24px;border-radius:16px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 2px rgba(43,217,160,.5) inset}
-#f1 .q1 .snd{margin-top:30px;font-size:40px;font-weight:800;color:#e8e4da}
-#f1 .q1 .nx{margin-top:70px;font-size:28px;font-weight:700;color:#8fa0bf}
-#f1 .q1 .nx b{display:inline-block;color:var(--y);animation:nxb 1.2s ease-in-out infinite}
 #f1.st1 .q0{opacity:0;transform:translateX(-40px)}
-#f1.st1 .q1{opacity:1;transform:none}
-.static #f1 .bub.att{transition:none}
+#f1 .q1,#f1 .q2{left:990px;top:270px;width:840px;opacity:0;transform:translateX(50px);transition:.7s var(--ease) .15s}
+#f1 .q1 .big,#f1 .q2 .big{font-size:60px;font-weight:900;line-height:1.28}
+#f1.st1:not(.st2) .q1,#f1.st2 .q2{opacity:1;transform:none}
+#f1 .pv{left:990px;top:470px;width:830px;height:470px;opacity:0;transition:.7s var(--ease) .3s}
+#f1.st1 .pv{opacity:1}
+#f1 .pc{position:absolute;left:0;top:0;width:830px;height:467px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--y),0 30px 80px rgba(0,0,0,.55);transition:.8s var(--ease)}
+#f1 .pc img{width:100%;height:100%;object-fit:cover}
+#f1 .pc .cap{position:absolute;left:14px;bottom:14px;font-size:20px;font-weight:800;color:#111;background:var(--y);padding:8px 14px;border-radius:10px}
+#f1 .pv .stamp{position:absolute;left:-10px;top:236px;z-index:3;font-size:24px;font-weight:900;color:#e5484d;border:4px solid #e5484d;border-radius:12px;padding:6px 14px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:.4s var(--ease) .6s;background:rgba(255,255,255,.85)}
+#f1 .v2{opacity:0;transform:translate(60px,40px) scale(.9)}
+#f1 .v1{transform-origin:0 0;z-index:2}
+#f1.st2 .v1{transform:translate(-24px,290px) scale(.32) rotate(-4deg);box-shadow:0 0 0 8px #888,0 20px 60px rgba(0,0,0,.5);filter:saturate(.5)}
+#f1.st2 .pv .stamp{opacity:1;transform:rotate(-8deg)}
+#f1.st2 .v1 .cap{opacity:0}
+#f1.st2 .v1 .cap{background:#bbb}
+#f1.st2 .v2{opacity:1;transform:translate(0,22px);box-shadow:0 0 0 3px #2bd9a0,0 30px 80px rgba(0,0,0,.55)}
+#f1.st2 .v2 .cap{background:#2bd9a0;left:auto;right:14px}
+#f1 .lv{left:990px;top:968px;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:800;color:#e8e4da;opacity:0;transition:.5s .8s}
+#f1.st2 .lv{opacity:1}
+.static #f1 .agw .r1{display:none}
 #f1 .tl{left:120px;top:110px;transition:.6s}
 #f1 .tl2{left:120px;top:110px;opacity:0;transition:.6s}
 #f1.st1 .tl{opacity:0}#f1.st1 .tl2{opacity:1}
 
 /* ---------------- F2 car ---------------- */
 #f2 .hd{left:120px;top:130px}
-#f2 .car{left:570px;top:380px;width:790px;height:385px}
+#f2 .car{left:1060px;top:96px;width:760px;height:345px}
 #f2 .car svg{width:100%;height:100%;overflow:visible}
-#f2 .part{transition:.6s}
 #f2 .glowp{opacity:0;transition:.6s}
-#f2.st1 .g1,#f2.st2 .g2,#f2.st3 .g3,#f2.st4 .g4{opacity:1}
-.lay{position:absolute;width:420px;height:300px;border-radius:24px;padding:28px 30px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset;opacity:.28;transform:scale(.96);transition:.7s var(--ease)}
-.lay .k{display:flex;align-items:center;gap:14px}
-.lay .k i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--lc);color:#111;box-shadow:0 0 30px color-mix(in srgb,var(--lc) 50%,transparent)}
-.lay .k small{display:block;font:700 16px/1 var(--en);letter-spacing:.2em;color:var(--lc)}
-.lay h4{font-size:34px;white-space:nowrap;font-weight:900;margin-top:4px}
-.lay h4 span{color:var(--lc)}
-.lay.l4 h4{font-size:29px}
-.lay p{font-size:23px;line-height:1.55;color:#cfd6e4;margin-top:16px}
-.lay .ex{position:absolute;left:30px;bottom:24px;font-size:18px;font-weight:700;color:#8fa0bf}
-#f2.st1 .l1,#f2.st2 .l2,#f2.st3 .l3,#f2.st4 .l4{opacity:1;transform:none;box-shadow:0 0 0 2.5px var(--lc) inset,0 0 50px color-mix(in srgb,var(--lc) 30%,transparent)}
-#f2.st2 .l1,#f2.st3 .l1,#f2.st3 .l2,#f2.st4 .l1,#f2.st4 .l2,#f2.st4 .l3{opacity:.85;transform:none}
-.static#f2 .lay,.static .lay{opacity:1;transform:none}
-#f2 .sum{left:120px;top:980px;width:1680px;text-align:center;font-size:27px;font-weight:700;color:#cfd6e4;opacity:0;transition:.8s}
-#f2.st4 .sum{opacity:1}
-#f2 .sum b{color:var(--y)}
+#f2.st1 .g1,#f2.st2 .g2,#f2.st3 .g3{opacity:1}
+#f2 .lay{position:absolute;top:470px;width:540px;height:500px;border-radius:26px;padding:28px 30px;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset;opacity:.25;transform:scale(.97);transition:.7s var(--ease)}
+#f2 .l1{left:120px}#f2 .l2{left:690px}#f2 .l3{left:1260px}
+#f2 .lay .k{display:flex;align-items:center;gap:14px}
+#f2 .lay .k i{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--lc);color:#111;box-shadow:0 0 30px color-mix(in srgb,var(--lc) 50%,transparent)}
+#f2 .lay .k small{display:block;font:700 16px/1 var(--en);letter-spacing:.2em;color:var(--lc)}
+#f2 .lay h4{font-size:36px;white-space:nowrap;font-weight:900;margin-top:4px}
+#f2 .lay h4 span{color:var(--lc)}
+#f2 .lay p{font-size:25px;line-height:1.6;color:#cfd6e4;margin-top:18px}
+#f2 .lay p b{color:var(--lc)}
+#f2 .lay .ex{position:absolute;left:30px;right:30px;bottom:24px;font-size:18px;font-weight:700;color:#8fa0bf;line-height:1.5}
+#f2.st1 .l1,#f2.st2 .l2,#f2.st3 .l3{opacity:1;transform:none;box-shadow:0 0 0 2.5px var(--lc) inset,0 0 50px color-mix(in srgb,var(--lc) 30%,transparent)}
+#f2.st2 .l1,#f2.st3 .l1,#f2.st3 .l2{opacity:.85;transform:none}
+.static #f2 .lay{opacity:1;transform:none}
+#f2 .rg{margin-top:24px;display:flex;flex-direction:column;gap:18px}
+#f2 .rg .r{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center}
+#f2 .rg span{grid-row:span 2;font-size:20px;font-weight:800;color:#cfd6e4}
+#f2 .rg s{height:16px;border-radius:9px;background:rgba(255,255,255,.12);text-decoration:none;overflow:hidden}
+#f2 .rg s i{display:block;height:100%;width:0;border-radius:9px;background:#8a93a6;transition:width 1.2s var(--ease) .4s}
+#f2 .rg .t s i{background:linear-gradient(90deg,#FF7A45,#F6C21C)}
+#f2.st2 .rg s i,.static #f2 .rg s i{width:var(--w)}
+#f2 .rg b{margin-top:6px;font-size:17px;font-weight:700;color:#8fa0bf}
+#f2 .rg .t b{color:#ffb38a}
+#f2 .say2{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(155,140,255,.12);font-size:19px;font-weight:700;line-height:1.55;color:#e4defc}
+#f2 .rt{margin-top:10px;display:grid;grid-template-columns:1fr auto;row-gap:8px;align-items:center}
+#f2 .rt em{font-style:normal;font-size:19px;font-weight:900}
+#f2 .rt.fsd em{color:#7ef0c4}#f2 .rt.semi em{color:#f0c674}
+#f2 .rt b{font-size:17px;font-weight:800;text-align:right}
+#f2 .rt.fsd b{color:#7ef0c4}#f2 .rt.semi b{color:#f0a674}
+#f2 .rt .sp{grid-column:1/-1;display:flex;align-items:center}
+#f2 .rt .sp i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-style:normal;background:rgba(255,255,255,.06);box-shadow:0 0 0 2px rgba(255,255,255,.15) inset;transition:.4s}
+#f2 .rt .sp u{flex:1;height:3px;margin:0 6px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 6px,transparent 6px 11px)}
+#f2 .rt .sp .x{opacity:.35}#f2 .rt .sp i.x{filter:grayscale(1)}
+#f2.st3 .rt.fsd .sp i:not(.x){animation:stp .5s var(--ease) both;animation-delay:calc(var(--n) * .45s + .6s)}
+#f2.st3 .rt.semi .sp i:not(.x){animation:stp2 .5s var(--ease) both;animation-delay:calc(var(--n) * .45s + .6s)}
+@keyframes stp{to{background:rgba(43,217,160,.22);box-shadow:0 0 0 2.5px #2bd9a0 inset}}
+@keyframes stp2{to{background:rgba(240,198,116,.18);box-shadow:0 0 0 2.5px #f0c674 inset}}
+
 
 /* ---------------- F3 models ---------------- */
 #f3 .hd{left:120px;top:120px}
@@ -226,52 +248,64 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 /* ===== F3 guide ===== */
 #f3 .hd{left:120px;top:110px}
-#f3 .gc{top:300px;width:540px;height:630px;border-radius:30px;padding:28px 28px;transition:opacity .6s,transform .6s var(--ease)}
+#f3 .gc{top:290px;width:830px;height:600px;border-radius:30px;padding:30px 32px}
 #f3 .gt{display:flex;align-items:center;gap:16px;margin-bottom:24px}
-#f3 .gt i{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:32px;font-style:normal;background:var(--lc);box-shadow:0 8px 24px color-mix(in srgb,var(--lc) 45%,transparent)}
-#f3 .gt b{display:block;font-size:40px;font-weight:900;line-height:1.1}
-#f3 .gt small{display:block;margin-top:5px;font-size:19px;font-weight:700;opacity:.65}
+#f3 .gt i{flex:none;width:66px;height:66px;border-radius:18px;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--lc);box-shadow:0 8px 24px color-mix(in srgb,var(--lc) 45%,transparent)}
+#f3 .gt b{display:block;font-size:42px;font-weight:900;line-height:1.1}
+#f3 .gt small{display:block;margin-top:5px;font-size:20px;font-weight:700;opacity:.7}
 #f3 em{font-style:normal;font-size:15px;font-weight:900;color:#111;background:var(--y);padding:4px 8px;border-radius:8px}
-/* engines: dark spec plates */
-#f3 .g-eng{left:120px;background:#17191e;color:#f4f1e9;box-shadow:0 30px 70px rgba(30,25,10,.25)}
-#f3 .pl{position:relative;padding:28px 24px 26px;margin-bottom:18px;border-radius:18px;background:linear-gradient(135deg,#262a31,#1d2026);box-shadow:inset 5px 0 0 var(--lc),0 0 0 1px rgba(255,255,255,.07) inset}
-#f3 .pl b{display:block;font:800 46px/1.1 var(--en);letter-spacing:-.01em}
-#f3 .pl small{display:block;margin-top:10px;font:700 20px/1 var(--en);color:#b8b2a6}
-#f3 .pl .wh{position:absolute;right:18px;bottom:18px;font-size:15px;font-weight:700;color:#8f897d}
-#f3 .pl em{position:absolute;right:16px;top:16px}
-#f3 .pl.td{box-shadow:inset 5px 0 0 var(--y),0 0 0 2px rgba(246,194,28,.55) inset}
-#f3 .mini{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-#f3 .mini span{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-radius:12px;background:rgba(255,255,255,.05);font:700 21px/1 var(--en);color:#ddd}
+#f3 .g-bat{left:120px;background:#17191e;color:#f4f1e9;box-shadow:0 30px 70px rgba(30,25,10,.25)}
+#f3 .pls{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#f3 .pl{position:relative;padding:40px 24px 36px;border-radius:20px;background:linear-gradient(135deg,#262a31,#1d2026);box-shadow:inset 5px 0 0 var(--y),0 0 0 2px rgba(246,194,28,.55) inset}
+#f3 .pl b{display:block;font:800 34px/1.1 var(--en);padding-right:64px}
+#f3 .pl small{display:block;margin-top:12px;font:700 19px/1 var(--en);color:#b8b2a6}
+#f3 .pl .wh{position:absolute;right:18px;bottom:16px;font-size:15px;font-weight:700;color:#8f897d}
+#f3 .pl em{position:absolute;right:16px;top:14px}
+#f3 .mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px}
+#f3 .mini span{display:flex;justify-content:space-between;align-items:center;padding:32px 18px;border-radius:14px;background:rgba(255,255,255,.05);font:700 23px/1 var(--en);color:#ddd}
 #f3 .mini u{text-decoration:none;font-size:14px;font-weight:700;color:#8f897d}
-/* cockpits: app icons */
-#f3 .g-cab{left:690px;background:linear-gradient(165deg,#0f3a44,#111a1f);color:#f4f1e9;box-shadow:0 0 0 2px rgba(41,224,245,.6) inset,0 30px 70px rgba(30,25,10,.25)}
-#f3 .aps{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px;padding:6px 4px}
-#f3 .ap{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 8px 22px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
-#f3 .ap i{width:112px;height:112px;border-radius:28px;display:grid;place-items:center;font:900 46px/1 var(--zh);font-style:normal;color:#fff;box-shadow:0 12px 26px rgba(0,0,0,.18)}
-#f3 .ap b{font:800 25px/1 var(--en)}
-#f3 .ap small{font-size:16px;font-weight:800;color:#7cf3ff;margin-top:-4px}
-#f3 .ap em{position:absolute;right:10px;top:10px}
-#f3 .ap.td{background:rgba(246,194,28,.12);box-shadow:0 0 0 2.5px var(--y) inset}
-/* autopilots: running task list */
-#f3 .g-auto{left:1260px;background:linear-gradient(165deg,#241c4d,#121326);color:#f4f1e9;box-shadow:0 0 0 2px rgba(155,140,255,.6) inset,0 30px 70px rgba(30,25,10,.25)}
-#f3 .ags{display:flex;flex-direction:column;gap:18px}
-#f3 .ag{position:relative;display:flex;align-items:center;gap:16px;padding:23px 18px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
-#f3 .ag.td{box-shadow:0 0 0 2px rgba(246,194,28,.6) inset}
-#f3 .ag i{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font:900 24px/1 var(--en);font-style:normal;color:#fff}
+#f3 .g-auto{left:970px;background:linear-gradient(165deg,#241c4d,#121326);color:#f4f1e9;box-shadow:0 0 0 2px rgba(155,140,255,.6) inset,0 30px 70px rgba(30,25,10,.25)}
+#f3 .ags{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#f3 .ag{position:relative;display:flex;align-items:center;gap:14px;padding:36px 16px 44px;border-radius:18px;background:rgba(255,255,255,.06);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
+#f3 .ag i{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;font:900 24px/1 var(--en);font-style:normal;color:#fff}
 #f3 .ag b{display:block;font:800 27px/1.1 var(--en)}
-#f3 .ag small{display:block;margin-top:5px;font-size:16px;color:#aaa6c8;font-weight:600}
-#f3 .ag em{position:absolute;right:14px;top:12px}
-#f3 .ag .run{position:absolute;right:16px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:#7ef0c4}
-#f3 .ag .run s{width:9px;height:9px;border-radius:50%;background:#2bd9a0;animation:livep 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * .3s)}
+#f3 .ag small{display:block;margin-top:5px;font-size:15px;color:#aaa6c8;font-weight:600}
+#f3 .ag .run{position:absolute;left:88px;bottom:12px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:700;color:#7ef0c4}
+#f3 .ag .run s{width:8px;height:8px;border-radius:50%;background:#2bd9a0;animation:livep 1.2s ease-in-out infinite;animation-delay:calc(var(--k) * .3s)}
 #f3 .gc::after{content:"按 → 揭晓";position:absolute;inset:0;border-radius:30px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#b5ad9c;border:3px dashed #cfc6b2;background:rgba(255,255,255,.35);opacity:0;pointer-events:none;transition:opacity .4s}
 #f3 .gc>*{transition:opacity .5s .2s,transform .6s var(--ease) .2s}
-#f3:not(.st1) .g-cab,#f3:not(.st2) .g-auto{background:transparent;box-shadow:none}
-#f3:not(.st1) .g-cab::after,#f3:not(.st2) .g-auto::after{opacity:1}
-#f3:not(.st1) .g-cab>*,#f3:not(.st2) .g-auto>*{opacity:0;transform:translateY(16px)}
-#f3.st1 .g-cab,#f3.st2 .g-auto{animation:gcin .7s var(--ease)}
+#f3:not(.st1) .g-auto{background:transparent;box-shadow:none}
+#f3:not(.st1) .g-auto::after{opacity:1}
+#f3:not(.st1) .g-auto>*{opacity:0;transform:translateY(16px)}
+#f3.st1 .g-auto{animation:gcin .7s var(--ease)}
 @keyframes gcin{from{transform:scale(.94)}60%{transform:scale(1.02)}to{transform:none}}
-#f3 .fuel{left:120px;top:972px;width:1700px;font-size:23px;font-weight:700;color:#5a5446}
+#f3 .fuel{left:120px;top:930px;width:1700px;font-size:23px;font-weight:700;color:#5a5446}
 #f3 .fuel b{color:#1d1b16;margin-right:10px}
+
+/* ===== shared agent window ===== */
+.agw{border-radius:26px;background:#15171c;box-shadow:0 0 0 2.5px rgba(155,140,255,.75) inset,0 0 80px rgba(155,140,255,.22),0 40px 100px rgba(0,0,0,.5);overflow:hidden}
+.agw .tb{display:flex;align-items:center;gap:9px;padding:18px 24px;background:#1d1f25;border-bottom:1px solid #2b2e36}
+.agw .tb i{width:14px;height:14px;border-radius:50%;background:#ff5f57}.agw .tb i:nth-child(2){background:#febc2e}.agw .tb i:nth-child(3){background:#28c840}
+.agw .tb b{margin-left:12px;font:700 22px/1 var(--en);color:#ddd}
+.agw .tb em{margin-left:auto;font-style:normal;font:700 17px/1 var(--en);padding:7px 12px;border-radius:20px;background:rgba(155,140,255,.18);color:#c9bfff}
+.agw .bd{padding:22px 26px}
+.agw .u{margin-left:auto;max-width:640px;padding:16px 20px;border-radius:20px 20px 6px 20px;background:var(--y);color:#111;font-size:20px;line-height:1.55;font-weight:700}
+.agw .u .att{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:8px;background:rgba(0,0,0,.12);font-size:16px}
+.agw .u2{margin-top:14px;max-width:600px}
+.agw .pl{margin:18px 0 8px;font-size:21px;font-weight:700;color:#c9bfff}
+.agw .tk{display:flex;align-items:center;gap:14px;margin:7px 0;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.045);box-shadow:0 0 0 1px rgba(255,255,255,.07) inset;font-size:20px;color:#e6e3dc;animation:tkin .45s var(--ease) both;animation-delay:calc(var(--n) * .9s + .3s)}
+.agw .tk s{position:relative;flex:none;width:28px;height:28px;text-decoration:none}
+.agw .tk b{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
+.agw .tk .o{border:2.5px solid rgba(155,140,255,.25);border-top-color:#b9adff;animation:tkspin 1s linear infinite}
+.agw .tk .k{background:#2bd9a0;color:#0a0b0e;font-size:16px;font-weight:900;animation:tkok .3s var(--ease) both;animation-delay:calc(var(--n) * .9s + 1.1s)}
+.agw .fo{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 16px;border-radius:14px;background:rgba(246,194,28,.1);box-shadow:0 0 0 1.5px rgba(246,194,28,.5) inset;font:700 20px/1.2 var(--en);color:#f4f1e9;animation:tkin .45s var(--ease) both;animation-delay:calc(var(--n) * .9s + .6s)}
+.agw .fo em{margin-left:auto;font-style:normal;font-size:17px;color:#2bd9a0}
+.agw .dn1{margin-top:16px;padding:10px 16px;border-radius:12px;background:rgba(43,217,160,.1);color:#7ef0c4;font-size:19px;font-weight:700}
+@keyframes tkin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes tkspin{to{transform:rotate(360deg)}}
+@keyframes tkok{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.static .agw .tk,.static .agw .fo,.static .agw .tk .k{animation:none;opacity:1;transform:none}
+.live2{display:inline-block;font-style:normal;font:900 20px/1 var(--zh);color:#fff;background:#e5484d;padding:9px 14px;border-radius:10px;letter-spacing:.06em;animation:livep 1.4s ease-in-out infinite}
 
 /* ===== shared pop-in ===== */
 .here .pop{animation:popin .8s var(--ease) both;animation-delay:var(--d,0s)}
@@ -430,99 +464,29 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .bkcap:empty{opacity:0}
 /* ---------------- F4 workbench vs agent ---------------- */
 #f4 .hd{left:120px;top:110px}
-#f4 .msw{left:1300px;top:150px;width:500px;height:76px;border-radius:40px;background:rgba(255,255,255,.07);box-shadow:0 0 0 1.5px rgba(255,255,255,.16) inset;display:flex}
-#f4 .msw span{flex:1;display:grid;place-items:center;font-size:26px;font-weight:900;position:relative;z-index:1;transition:color .5s}
-#f4 .msw i{position:absolute;left:6px;top:6px;width:244px;height:64px;border-radius:34px;background:#29E0F5;box-shadow:0 0 30px rgba(41,224,245,.5);transition:.6s var(--ease)}
-#f4 .msw .o0{color:#111}#f4 .msw .o1{color:#bbb}
-#f4.st1 .msw i{left:250px;background:#9B8CFF;box-shadow:0 0 40px rgba(155,140,255,.7)}
-#f4.st1 .msw .o0{color:#bbb}#f4.st1 .msw .o1{color:#111}
-#f4 .cw{left:120px;top:290px;width:760px;height:650px;border-radius:28px;background:#16181d;box-shadow:0 0 0 2px rgba(41,224,245,.55) inset,0 40px 100px rgba(0,0,0,.5);overflow:hidden;transition:box-shadow .6s}
-#f4.st1 .cw{box-shadow:0 0 0 2.5px rgba(155,140,255,.8) inset,0 0 80px rgba(155,140,255,.25),0 40px 100px rgba(0,0,0,.5)}
-#f4 .cw .tb{display:flex;align-items:center;gap:9px;padding:20px 26px;background:#1e2026;border-bottom:1px solid #2b2e36;font-size:22px;color:#ddd}
-#f4 .cw .tb i{width:14px;height:14px;border-radius:50%;background:#ff5f57}#f4 .cw .tb i:nth-child(2){background:#febc2e}#f4 .cw .tb i:nth-child(3){background:#28c840}
-#f4 .cw .tb b{margin-left:14px;font:700 22px/1 var(--en)}
-#f4 .cw .tb em{margin-left:auto;font-style:normal;font-size:18px;font-weight:700;padding:6px 14px;border-radius:20px;background:rgba(41,224,245,.15);color:#29E0F5}
-#f4 .cw .tb .m1{display:none;background:rgba(155,140,255,.18);color:#b9adff}
-#f4.st1 .cw .tb .m0{display:none}#f4.st1 .cw .tb .m1{display:block;margin-left:auto}
-#f4 .cw .u{margin:30px 30px 0 auto;width:fit-content;max-width:640px;padding:18px 24px;border-radius:22px 22px 6px 22px;background:var(--y);color:#111;font-size:25px;font-weight:700}
-#f4 .cw .rp{margin:24px 30px;padding:22px 26px;border-radius:22px 22px 22px 6px;background:#262930;color:#e4e1da;font-size:23px;line-height:1.7;white-space:pre-line;min-height:300px;transition:.5s}
-#f4.st1 .cw .rp{opacity:0;transform:translateY(20px)}
-#f4 .cw .lg{position:absolute;left:30px;right:30px;top:200px;padding:22px 26px;border-radius:20px;background:#0a0b0e;font-size:23px;line-height:1.95;color:#cfe9ee;opacity:0;transition:.5s .2s}
-#f4.st1 .cw .lg{opacity:1}
-#f4 .cw .lg div{opacity:0;transform:translateX(-10px);transition:.4s}
-#f4 .cw .lg .pl{color:#b9adff;font-weight:700;margin-bottom:6px}
-#f4 .cw .lg .tk{display:flex;align-items:center;gap:14px;margin:6px 0;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.04);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset}
-#f4 .cw .lg .tk s{position:relative;flex:none;width:30px;height:30px;text-decoration:none}
-#f4 .cw .lg .tk b{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
-#f4 .cw .lg .tk .o{box-shadow:0 0 0 2.5px #6d7385 inset}
-#f4 .cw .lg .tk .k{background:#2bd9a0;color:#0a0b0e;font-size:18px;font-weight:900;opacity:0;transform:scale(.4)}
-#f4.st1 .cw .lg .tk .o{animation:tkspin 1s linear infinite;box-shadow:0 0 0 2.5px rgba(155,140,255,.25) inset;border-top:2.5px solid #b9adff}
-#f4.st1 .cw .lg .tk .k{animation:tkok .35s var(--ease) both}
-@keyframes tkspin{to{transform:rotate(360deg)}}
-@keyframes tkok{to{opacity:1;transform:none}}
-#f4 .cw .lg .dn{margin-top:14px;color:var(--y);font-weight:900}
-#f4.st1 .cw .lg div{opacity:1;transform:none}
-#f4.st1 .cw .lg .pl{transition-delay:.4s}
-#f4.st1 .cw .lg .tk:nth-child(2){transition-delay:.8s}#f4.st1 .cw .lg .tk:nth-child(2) .k{animation-delay:1.9s}
-#f4.st1 .cw .lg .tk:nth-child(3){transition-delay:1s}#f4.st1 .cw .lg .tk:nth-child(3) .k{animation-delay:2.9s}
-#f4.st1 .cw .lg .tk:nth-child(4){transition-delay:1.2s}#f4.st1 .cw .lg .tk:nth-child(4) .k{animation-delay:3.9s}
-#f4.st1 .cw .lg .dn{transition-delay:4.3s}
-.static #f4 .cw .lg .tk .k{animation:none;opacity:1;transform:none}.static #f4 .cw .lg .tk .o{animation:none}
-#f4 .rt0,#f4 .rt1{left:960px;top:290px;width:840px;transition:.6s var(--ease)}
-#f4 .big{font-size:52px;font-weight:900;line-height:1.3}
-#f4 .rt0 .big{margin-top:60px}
-#f4 .todo{display:flex;flex-wrap:wrap;gap:16px;margin-top:50px}
-#f4 .nx{margin-top:70px;font-size:28px;font-weight:700;color:#b9adff}#f4 .nx b{display:inline-block;animation:nxb 1.2s ease-in-out infinite}
-@keyframes nxb{50%{transform:translateX(10px)}}
-#f4 .todo span{font-size:26px;font-weight:700;padding:14px 22px;border-radius:16px;background:rgba(255,255,255,.06);color:#bdb8ad;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
+#f4 .agw{left:120px;top:290px;width:800px;height:700px}
+#f4:not(.st1) .agw .r1{display:none}
+#f4 .rt0,#f4 .rt1{left:990px;top:290px;width:830px;transition:.6s var(--ease)}
+#f4 .news{width:520px;padding:24px 26px;border-radius:18px;background:#f4f1e9;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:rotate(-2deg)}
+#f4 .news b{font-size:26px;font-weight:900;color:#111}
+#f4 .news i{height:10px;border-radius:5px;background:#cfc9bc}#f4 .news i.s{width:62%}
+#f4 .rt0 .big{margin-top:46px;font-size:50px;font-weight:900;line-height:1.35}
+#f4 .nx{margin-top:44px;font-size:30px;font-weight:800;color:#b9adff}#f4 .nx b{display:inline-block;animation:nxb 1.2s ease-in-out infinite}
 #f4.st1 .rt0{opacity:0;transform:translateX(-40px);pointer-events:none}
 #f4 .rt1{opacity:0;transform:translateX(50px)}
 #f4.st1 .rt1{opacity:1;transform:none}
-#f4 .rt1 .big{font-size:44px;display:flex;align-items:center;gap:22px}
-#f4 .live{font-style:normal;font-size:20px;font-weight:900;color:#fff;background:#e5484d;padding:8px 14px;border-radius:10px;letter-spacing:.06em;animation:livep 1.4s ease-in-out infinite}
-@keyframes livep{50%{box-shadow:0 0 0 8px rgba(229,72,77,.25)}}
-#f4 .desk{position:relative;margin-top:26px;height:560px;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 20% 0%,#3b3270,transparent 60%),radial-gradient(ellipse at 100% 100%,#0f4a55,transparent 60%),#15172a;box-shadow:0 0 0 1.5px rgba(255,255,255,.12) inset}
-#f4 .desk .mb{display:flex;align-items:center;gap:22px;height:34px;padding:0 18px;background:rgba(0,0,0,.35);font-size:16px;color:#ddd}
-#f4 .desk .mb b{width:14px;height:16px;border-radius:4px;background:#ddd}#f4 .desk .mb em{margin-left:auto;font-style:normal}
-#f4 .aw{position:absolute;width:360px;border-radius:16px;background:#f7f6f2;color:#222;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;opacity:0;transform:scale(.6) translateY(30px)}
-#f4 .aw .at{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#e9e7e1;font-size:16px;font-weight:700;color:#555}
-#f4 .aw .at i{width:11px;height:11px;border-radius:50%;background:#ff5f57}#f4 .aw .at i:nth-child(2){background:#febc2e}#f4 .aw .at i:nth-child(3){background:#28c840;margin-right:8px}
-#f4.st1 .aw{animation:awpop .7s var(--ease) both;animation-delay:calc(.9s + var(--i) * 1s)}
-@keyframes awpop{from{opacity:0;transform:scale(.6) translateY(30px)}to{opacity:1;transform:none}}
-#f4 .cal .cb{display:flex;gap:16px;padding:16px}
-#f4 .cal .dy{width:86px;text-align:center;border-radius:12px;background:#fff;box-shadow:0 0 0 1px #e3e0d8 inset;padding:8px 0}
-#f4 .cal{width:390px}
-#f4 .cal .dy small{display:block;color:#e5484d;font-weight:700;font-size:16px}#f4 .cal .dy b{font-size:46px;line-height:1.1}
-#f4 .cal .ev{flex:1;border-left:5px solid #9B8CFF;background:#efeaff;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px;color:#555}
-#f4 .cal .ev b{font-size:18px;color:#3a2e8c;white-space:nowrap}
-#f4 .rem{width:300px}
-#f4 .rem .rb{padding:14px 18px;display:flex;flex-direction:column;gap:7px;font-size:16px}
-#f4 .rem .rb b{font-size:20px;color:#f08c00}
-#f4 .rem .rb span{display:flex;align-items:center;gap:10px}#f4 .rem .rb span::before{content:"";width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 2px #f08c00 inset}
-#f4 .note{width:380px;background:#fffbe6}#f4 .note .at{background:#f5e7a6}
-#f4 .note .nb{padding:12px 18px 14px;font-size:17px;line-height:1.75;color:#333;display:flex;flex-direction:column}#f4 .note .nb b{display:block;font-size:19px;margin-bottom:2px}
-#f4 .note .nb span::before{content:"☐ ";color:#c9a200}
-#f4 .saf{width:390px;background:#202124}#f4 .saf .at{background:#2c2d31;color:#aaa}
-#f4 .saf .url{flex:1;text-align:center;font-weight:500;font-size:14px;background:#3a3b40;border-radius:6px;padding:3px 0;color:#ddd}
-#f4 .saf .sb{position:relative;height:420px;padding:22px 24px;background:radial-gradient(ellipse at 80% 20%,rgba(229,72,77,.45),transparent 55%),linear-gradient(160deg,#2a2410,#141414 50%,#0d3a44);color:#fff;overflow:hidden}
-#f4 .saf .sb em{display:block;margin-top:40px;font:800 22px/1 var(--en);letter-spacing:.14em;color:#29E0F5;font-style:normal}
-#f4 .saf .sb .flag{position:absolute;left:0;right:0;bottom:0;height:34px;background:repeating-conic-gradient(#f4f1e9 0 25%,#141414 0 50%) 0 0/34px 34px;opacity:.9}
-#f4 .saf .sb img{height:40px}#f4 .saf .sb b{display:block;margin-top:12px;font-size:86px;line-height:1.02;font-weight:900;color:var(--y);font-style:italic;letter-spacing:-.02em;text-shadow:6px 6px 0 rgba(229,72,77,.55)}
-#f4 .saf .sb small{position:absolute;left:24px;bottom:52px;font-size:18px;font-weight:700;color:#e8e4da}
-#f4 .mus{width:220px;display:flex;align-items:center;gap:14px;padding:14px 16px;background:#1d1d22;color:#fff}
-#f4 .mus .vinyl{flex:none;width:62px;height:62px;border-radius:50%;background:radial-gradient(circle,var(--y) 0 18%,#111 19% 30%,#2a2a2a 31% 33%,#111 34% 60%,#2a2a2a 61% 63%,#111 64%);animation:spin 3s linear infinite}
-#f4 .mus b{display:block;font-size:18px}#f4 .mus small{font-size:13px;color:#ff6b9a}
-#f4 .mus .eq{display:flex;gap:4px;align-items:flex-end;height:20px;margin-top:6px}
-#f4 .mus .eq i{width:5px;background:#ff6b9a;border-radius:2px;animation:eqb .8s ease-in-out infinite alternate}
-#f4 .mus .eq i:nth-child(2){animation-delay:.2s}#f4 .mus .eq i:nth-child(3){animation-delay:.4s}#f4 .mus .eq i:nth-child(4){animation-delay:.1s}#f4 .mus .eq i:nth-child(5){animation-delay:.3s}
-@keyframes eqb{from{height:4px}to{height:20px}}
-@keyframes spin{to{transform:rotate(360deg)}}
-#f4 .who{left:120px;top:968px;display:flex;gap:40px;font-size:21px;color:#a9a49a}
-#f4 .who b{font-size:17px;font-weight:900;color:#111;background:#a9a49a;padding:4px 10px;border-radius:6px;margin-right:10px}
-#f4 .who span:nth-child(1) b{background:var(--y)}#f4 .who span:nth-child(3) b{background:#9B8CFF}
-#f4 .bot{left:1790px;top:800px;width:110px}
-.static#f4 .aw,.static #f4 .aw{animation:none;opacity:1;transform:none}
-.static #f4 .lg div,.static #f4 .lg,.static #f4 .rt1,.static #f4 .rt0,.static #f4 .msw i,.static #f4 .rp{transition:none!important}
+#f4 .rt1 .big{font-size:48px;font-weight:900;line-height:1.25;display:flex;align-items:center;gap:18px}
+#f4 .rt1 .pc{position:relative;margin-top:24px;width:760px;height:428px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--y),0 30px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(30px) scale(.96);transition:.8s var(--ease) 4.6s}
+#f4.st1 .rt1 .pc{opacity:1;transform:none}
+#f4 .rt1 .pc img{width:100%;height:100%;object-fit:cover}
+#f4 .rt1 .pc .cap{position:absolute;left:14px;bottom:14px;font-size:20px;font-weight:800;color:#111;background:var(--y);padding:8px 14px;border-radius:10px}
+#f4 .dirs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;opacity:0;transition:.6s 5.2s}
+#f4.st1 .dirs{opacity:1}
+#f4 .dirs b{font-size:20px;font-weight:900;color:#a9a49a;margin-right:4px}
+#f4 .dirs span{font-size:19px;font-weight:800;padding:8px 12px;border-radius:12px;background:rgba(43,217,160,.14);color:#6ff0c5;box-shadow:0 0 0 1.5px rgba(43,217,160,.5) inset}
+#f4 .lv{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:24px;font-weight:800;color:#e8e4da;opacity:0;transition:.5s 5.6s}
+#f4.st1 .lv{opacity:1}
+.static #f4 .rt1 .pc,.static #f4 .dirs,.static #f4 .lv{transition:none}
 
 /* ---------------- J5 voice clone ---------------- */
 #j5 .warn{margin-top:30px;font-size:20px;font-weight:700;color:#a9a49a}
@@ -876,121 +840,118 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 </section>
 
 <!-- ===================== F1 HOOK (inside the poster hologram) ===================== -->
-<section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="1" data-lv="PART 1 · 打破误会" data-hud="dark"
- data-note="先问：平时你们怎么用 AI？比如让它“帮我写一份周末活动方案”。它回你一大段字，写得不错。但答完了——复制到 Word、调字体排版、领导改完还得自己标修订、另存一份干净的……活，还得你自己干。按一下 → 同样一句话，现在的 AI：内容写好、直接生成 Word、字体格式排好，还给你一份带修订痕迹的、一份干净的定稿。你只要打开看一眼。它是怎么做到的？我们先打个比方。">
+<section class="frame dark" id="f1" data-in="f0:pt-f1" data-steps="2" data-lv="PART 1 · 打破误会" data-hud="dark"
+ data-note="先问：平时你们怎么用 AI？比如问它“今年有哪些数码产品值得买”。它回你一段字，答完了——查资料、核价格、做成好看的页面，还得自己干。按 → 现在的 AI：我把这段话和我们的 logo 丢给它，它先拆成 4 步，一步步做完，6 分钟给我一份带动画的数码推荐网页。按 → 但我一看，产品不是最新的、数据也不准。我就丢给它一个中关村在线的网址，它自己去核对，换成最新的产品和数据，每款都附上官方链接。说一个目标，它拆好任务做完；发现不对，丢个网址它自己改对。来，我打开给大家看看。（切到 ZOL 热门榜版的 HTML）">
   <div class="abs tl"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">你以为的 AI</div></div>
   <div class="abs tl2"><div class="eyebrow"><b>PART 1</b>先打破一个误会</div><div class="h1" style="margin-top:22px">现在的 AI</div></div>
   <div class="abs phone">
     <div class="ph"><i></i>AI 助手</div>
-    <div class="bub me">帮我写一份周末活动方案</div>
-    <div class="bub ai" id="f1ai">好的！活动方案如下：
-一、主题：周末赛车之夜
-二、时间：周六 19:00
-三、流程：签到 → 体验赛 → 颁奖……</div>
-    <div class="bub att">
-      <div class="dp"><b></b><i></i><i class="s"></i><i></i><i class="d"><del>周五</del><ins>周六</ins></i><i></i><i class="s"></i></div>
-      <div class="fl">
-        <div class="fc"><span class="w">W</span><div><b>活动方案.docx</b><small>字体、标题、目录都排好了</small></div></div>
-        <div class="fc"><span class="w r">W</span><div><b>活动方案-修订版.docx</b><small>改了哪里，红字标出来</small></div></div>
-        <div class="fc"><span class="w g">W</span><div><b>活动方案-定稿.docx</b><small>干净版，直接打印</small></div></div>
-      </div>
+    <div class="bub me">今年有哪些数码产品值得买？</div>
+    <div class="bub ai" id="f1ai">好的！2026 年值得关注的数码产品：
+📱 手机：……
+💻 笔记本：……
+📷 相机：……
+（以上仅供参考，建议以官网为准）</div>
+  </div>
+  <div class="abs agw" id="f1agw">
+    <div class="tb"><i></i><i></i><i></i><b>AI Agent</b><em>GPT-5.6</em></div>
+    <div class="bd">
+      <div class="u">做一个网页版 html：今年的数码产品推荐，手机、笔记本、相机，推荐及保值指南各五款，再做三款最不推荐入手的，要炫酷科技感的动画转场，用我们工作室的 LOGO。<br><span class="att">🖼 无限电 LOGO.png</span></div>
+      <div class="r1"><div class="pl">› 好的，我分 4 步来做：</div>
+        <div class="tk" style="--n:0"><s><b class="o"></b><b class="k">✓</b></s>搜集今年的手机、笔记本、相机新品</div><div class="tk" style="--n:1"><s><b class="o"></b><b class="k">✓</b></s>每类挑 5 款推荐，附上保值指南</div><div class="tk" style="--n:2"><s><b class="o"></b><b class="k">✓</b></s>选出 3 款今年最不推荐入手的</div><div class="tk" style="--n:3"><s><b class="o"></b><b class="k">✓</b></s>用 LOGO 做科技感网页，加动画转场</div>
+        <div class="fo" style="--n:4">📄 年度数码选购指南.html<em>✓ 6 分钟做好</em></div></div>
+      <div class="r2"><div class="dn1">✓ 第一版做好了 · 年度数码选购指南.html</div>
+        <div class="u u2">产品不是最新的，数据也不准。参考这个官方网址：zol.com.cn</div>
+        <div class="pl">› 收到，我去核对：</div>
+        <div class="tk" style="--n:0"><s><b class="o"></b><b class="k">✓</b></s>打开中关村在线，看最新的热门榜</div><div class="tk" style="--n:1"><s><b class="o"></b><b class="k">✓</b></s>换成最新的产品、价格和数据</div><div class="tk" style="--n:2"><s><b class="o"></b><b class="k">✓</b></s>每一款附上官方商品页链接</div>
+        <div class="fo" style="--n:3">📄 ZOL 热门榜版.html<em>✓ 更新好了</em></div></div>
     </div>
   </div>
   <div class="abs q0">
     <div class="big">问一句，<br>答一句。</div>
     <p>答完了——<br><span class="y">活，还得你自己干。</span></p>
-    <div class="left"><span>👆 复制到 Word</span><span>👆 调字体排版</span><span>👆 自己标修订</span><span>👆 另存一份干净的</span></div>
+    <div class="left"><span>👆 自己查资料</span><span>👆 自己核价格</span><span>👆 自己做页面</span><span>👆 自己配动画</span></div>
   </div>
-  <div class="abs q1">
-    <div class="big">同样一句话，<br>它把<span class="y">整件事</span>做完。</div>
-    <div class="outs"><span>✓ 内容写好</span><span>✓ 生成 Word</span><span>✓ 字体格式排好</span><span>✓ 修订版 + 定稿版</span></div>
-    <p class="snd">你只要打开看一眼。</p>
-    <div class="nx">它是怎么做到的？先打个比方 <b>→</b></div>
+  <div class="abs q1"><div class="big">说一个目标，<br>它<span class="y">拆好任务</span>，一步步做完。</div></div>
+  <div class="abs q2"><div class="big">发现不对？<br>丢个网址，它<span class="y">自己改对</span>。</div></div>
+  <div class="abs pv">
+    <div class="pc v1"><img data-src="assets/wb_v1.webp" alt=""><span class="cap">第一版 · 6 分钟做好</span></div><span class="stamp">✕ 产品不是最新</span>
+    <div class="pc v2"><img data-src="assets/wb_v2.webp" alt=""><span class="cap">第二版 · 中关村最新数据 · 每款带官方链接</span></div>
   </div>
+  <div class="abs lv"><em class="live2">● LIVE</em><span>接下来打开给大家看看</span></div>
 </section>
 
 <!-- ===================== F2 CAR ===================== -->
-<section class="frame navy" id="f2" data-pos="2500,250,1,3" data-steps="4" data-lv="PART 2 · AI 是什么" data-hud="dark"
- data-note="听到一堆名字别慌，记住开电动车这个比方就够了。按 → 一层一层讲：①电：Token，AI 的能源，按用量算；②发动机：大模型，决定 AI 多聪明；③驾驶舱：工作台，你坐进去选发动机、聊天的地方；④自动驾驶：Agent 模式——它不是另一个软件，是驾驶舱里的一个开关，拨过去，它自己开软件、把事做完。下一页看看这三样都有哪些牌子。">
+<section class="frame navy" id="f2" data-pos="2500,250,1,3" data-steps="3" data-lv="PART 2 · AI 是什么" data-hud="dark"
+ data-note="听到一堆名字别慌，用开电动车打个比方，记住三样就够了。按 →①电 = Token：AI 的能源，按用量算钱，活干得越大，用电越多。按 →②电池 = 大模型：决定能跑多远，也就是多聪明——一句话能替你办成多少事。就像电池都标 1000 公里，有的实际只跑两三百，顶尖的像 GPT、Claude，标 1000 能跑八九百。按 →③自动驾驶 = Agent：你说一个目的地，中途还要先去充电、到超市买瓶水、去麦当劳吃个汉堡、最后送回店里停好车——好的自动驾驶，像特斯拉 FSD，一路全办好；差一点的只能半自动，说多了就绕晕、找不到路。现在的 AI App 基本都能聊天、也能拨到自动驾驶，差别就在这个自动驾驶靠不靠谱。">
   <div class="abs hd"><div class="eyebrow"><b>PART 2</b>一分钟搞懂 AI</div><div class="h1" style="margin-top:22px">用「<span class="y">开电动车</span>」来理解</div></div>
-  <div class="abs car"><svg viewBox="0 0 800 390">
+  <div class="abs car"><svg viewBox="-60 0 860 390">
     <defs><linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f1e9"/><stop offset="1" stop-color="#b9c3d6"/></linearGradient>
       <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs>
     <ellipse cx="410" cy="352" rx="360" ry="22" fill="#000" opacity=".35"/>
     <path class="part" d="M60 262 Q66 206 150 194 L262 122 Q306 94 382 92 L520 92 Q592 94 642 150 L708 192 Q764 204 772 252 L772 292 Q772 304 760 304 L74 304 Q56 304 56 288 Z" fill="url(#body)"/>
     <path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="#203a62"/>
     <path d="M400 104 L400 152" stroke="#f4f1e9" stroke-width="6"/>
-    <g class="glowp g3"><path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="#29E0F5" filter="url(#gl)" opacity=".9"/><path d="M282 132 L336 104 L498 104 L556 152 L282 152 Z" fill="none" stroke="#29E0F5" stroke-width="4"/>
-      <circle cx="356" cy="136" r="16" fill="none" stroke="#fff" stroke-width="4"/></g>
-    <g class="glowp g1"><rect x="230" y="276" width="360" height="26" rx="8" fill="#F6C21C" filter="url(#gl)"/></g>
     <rect x="230" y="276" width="360" height="26" rx="8" fill="#3a4660"/>
-    <g class="glowp g1"><rect x="230" y="276" width="360" height="26" rx="8" fill="#F6C21C"/><path d="M414 280 L402 291 L412 291 L404 300 L420 288 L410 288 Z" fill="#141414"/></g>
-    <g class="glowp g2"><circle cx="640" cy="232" r="38" fill="#FF7A45" filter="url(#gl)"/><circle cx="640" cy="232" r="26" fill="#FF7A45"/><circle cx="640" cy="232" r="10" fill="#141414"/></g>
-    <g class="glowp g4"><path d="M414 92 Q414 72 430 66" stroke="#9B8CFF" stroke-width="5" fill="none"/><circle cx="432" cy="64" r="9" fill="#9B8CFF"/>
+    <g class="glowp g2"><rect x="230" y="276" width="360" height="26" rx="8" fill="#FF7A45" filter="url(#gl)"/><rect x="230" y="276" width="360" height="26" rx="8" fill="#FF7A45"/>
+      <path d="M290 280v18M350 280v18M410 280v18M470 280v18M530 280v18" stroke="#141414" stroke-width="3" opacity=".5"/></g>
+    <g class="glowp g1"><path d="M-50 330 C-10 330 10 250 66 238" stroke="#F6C21C" stroke-width="7" fill="none" filter="url(#gl)"/><path d="M-50 330 C-10 330 10 250 66 238" stroke="#F6C21C" stroke-width="7" fill="none"/>
+      <circle cx="70" cy="236" r="14" fill="#F6C21C"/><path d="M14 196 L2 212 L12 212 L4 226 L22 208 L12 208 Z" fill="#F6C21C"/></g>
+    <g class="glowp g3"><path d="M414 92 Q414 72 430 66" stroke="#9B8CFF" stroke-width="5" fill="none"/><circle cx="432" cy="64" r="9" fill="#9B8CFF"/>
       <path d="M452 50 Q472 64 452 82" stroke="#9B8CFF" stroke-width="4" fill="none"/><path d="M466 36 Q500 64 466 96" stroke="#9B8CFF" stroke-width="4" fill="none" opacity=".7"/><path d="M480 22 Q526 64 480 110" stroke="#9B8CFF" stroke-width="4" fill="none" opacity=".4"/></g>
     <circle cx="214" cy="304" r="54" fill="#141414"/><circle cx="214" cy="304" r="26" fill="#5b6478"/><circle cx="214" cy="304" r="9" fill="#141414"/>
     <circle cx="618" cy="304" r="54" fill="#141414"/><circle cx="618" cy="304" r="26" fill="#5b6478"/><circle cx="618" cy="304" r="9" fill="#141414"/>
     <rect x="740" y="206" width="26" height="12" rx="5" fill="#F6C21C"/><rect x="62" y="226" width="20" height="12" rx="5" fill="#ff5f57"/>
   </svg></div>
-  <div class="lay l1" style="--lc:#F6C21C;left:120px;top:330px"><div class="k"><i>⚡</i><div><small>TOKEN</small><h4><span>电</span> = Token</h4></div></div><p>AI 的能源，按用量计费。<br>没电，再好的车也跑不动。</p><div class="ex">相当于：充电桩</div></div>
-  <div class="lay l2" style="--lc:#FF7A45;left:120px;top:660px"><div class="k"><i>🧠</i><div><small>LARGE MODEL</small><h4><span>发动机</span> = 大模型</h4></div></div><p>决定 AI 有多聪明。<br>GPT、Claude、DeepSeek……就是不同品牌。</p><div class="ex">决定：跑多快、多稳</div></div>
-  <div class="lay l3" style="--lc:#29E0F5;left:1380px;top:330px"><div class="k"><i>🖥️</i><div><small>WORKBENCH</small><h4><span>驾驶舱</span> = 工作台</h4></div></div><p>你坐进去的地方：<br>选发动机、聊天、放资料。</p><div class="ex">Cherry Studio · Kelivo</div></div>
-  <div class="lay l4" style="--lc:#9B8CFF;left:1380px;top:660px"><div class="k"><i>🤖</i><div><small>AGENT MODE</small><h4><span>自动驾驶</span> = Agent 模式</h4></div></div><p>驾驶舱里的一个开关：<br>拨过去，它自己开软件干活。</p><div class="ex">Cherry Studio · Claude · Codex</div></div>
-  <div class="abs sum">坐进<b>驾驶舱</b>，可以自己开，也可以拨到<b>自动驾驶</b>；车跑多快看<b>发动机</b>；所有车都得<b>充电</b>。</div>
+  <div class="lay l1" style="--lc:#F6C21C"><div class="k"><i>⚡</i><div><small>TOKEN</small><h4><span>电</span> = Token</h4></div></div>
+    <p>AI 的能源，按用量算钱。</p><p>话说得越多、活干得越大，<br>用的电就越多。</p>
+    <div class="ex">相当于：充进车里的电</div></div>
+  <div class="lay l2" style="--lc:#FF7A45"><div class="k"><i>🔋</i><div><small>LARGE MODEL</small><h4><span>电池</span> = 大模型</h4></div></div>
+    <p>决定能跑多远——也就是<b>多聪明</b>：<br>一句话，能替你办成多少事。</p>
+    <div class="rg"><div class="r"><span>有的电池</span><s><i style="--w:27%"></i></s><b>标 1000 公里 · 实跑两三百</b></div>
+      <div class="r t"><span>顶尖电池</span><s><i style="--w:87%"></i></s><b>标 1000 公里 · 实跑八九百</b></div></div>
+    <div class="ex">GPT、Claude、DeepSeek…… 就像刀片电池、三元锂，不同的电池</div></div>
+  <div class="lay l3" style="--lc:#9B8CFF"><div class="k"><i>🤖</i><div><small>AGENT</small><h4><span>自动驾驶</span> = Agent</h4></div></div>
+    <div class="say2">“先去充电 → 超市买瓶水 → 麦当劳吃个汉堡 → 送我回店里，停好车”</div>
+    <div class="rt fsd"><em>全自动 · 像 FSD</em><div class="sp"><i style="--n:0">⚡</i><u></u><i style="--n:1">🛒</i><u></u><i style="--n:2">🍔</i><u></u><i style="--n:3">🅿️</i></div><b>一路办完 ✓</b></div>
+    <div class="rt semi"><em>半自动</em><div class="sp"><i style="--n:0">⚡</i><u></u><i style="--n:1">🛒</i><u class="x"></u><i class="x">❓</i><u class="x"></u><i class="x">🅿️</i></div><b>说多了就绕晕</b></div>
+    <div class="ex">现在的 AI App 都能聊也能自动开，差别在开得稳不稳</div></div>
 </section>
 
 <!-- ===================== F3 GUIDE ===================== -->
-<section class="frame light" id="f3" data-pos="5000,-100,1,-2.5" data-steps="2" data-lv="PART 2 · 选车指南" data-hud="light"
- data-note="刚才的比方，每一样都有不同牌子，一个个认一下。①发动机：今天演示用两台最强的——GPT-5.6（Sol、Astra）和 Claude Opus 5.5；国内也有 DeepSeek、通义千问、Kimi，中文好、便宜。按 → ②驾驶舱：就是你装在手机、电脑上聊天的软件——Kelivo、Chatbox、豆包、Cherry Studio。注意 Cherry Studio，它还带 Agent 模式，等会儿就用它。按 → ③自动驾驶：交代目标它自己干——WorkBuddy、Codex、Claude Code、Muse。最后说一句电费：海外的能力最强，但要海外账号、按美元算；国内的注册就能用，大多免费或便宜。">
-  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>选车指南</div><div class="h1" style="margin-top:22px">这三样，<span class="mark">都有哪些牌子</span></div></div>
-  <div class="abs gc g-eng" style="--lc:#FF7A45"><div class="gt"><i>🧠</i><div><b>发动机</b><small>大模型 · 决定多聪明</small></div></div>
-    <div class="pl td"><b>GPT-5.6</b><small>Sol · Astra · OpenAI</small><span class="wh">海外</span><em>今天用</em></div><div class="pl td"><b>Claude Opus 5.5</b><small>Anthropic</small><span class="wh">海外</span><em>今天用</em></div><div class="mini"><span>Gemini<u>海外</u></span><span>DeepSeek<u>国内</u></span><span>通义千问<u>国内</u></span><span>Kimi<u>国内</u></span></div></div>
-  <div class="abs gc g-cab" style="--lc:#29E0F5"><div class="gt"><i>🖥️</i><div><b>驾驶舱</b><small>工作台 · 坐进去聊天</small></div></div>
-    <div class="aps"><div class="ap td"><i style="background:linear-gradient(135deg,#8b6cff,#5b3df5)">K</i><b>Kelivo</b><em>今天用</em></div><div class="ap"><i style="background:linear-gradient(135deg,#3a8bff,#1f5fe0)">C</i><b>Chatbox</b></div><div class="ap"><i style="background:linear-gradient(135deg,#4f8bff,#2a63f0)">豆</i><b>豆包</b></div><div class="ap td"><i style="background:linear-gradient(135deg,#ff7a95,#e8435f)">🍒</i><b>Cherry Studio</b><small>带 Agent 模式</small><em>今天用</em></div></div></div>
-  <div class="abs gc g-auto" style="--lc:#9B8CFF"><div class="gt"><i>🤖</i><div><b>自动驾驶</b><small>Agent · 交代目标就干</small></div></div>
-    <div class="ags"><div class="ag" style="--k:0"><i style="background:#2a7bff">W</i><div><b>WorkBuddy</b><small>办公干活 · 国内</small></div><span class="run"><s></s>干活中</span></div><div class="ag td" style="--k:1"><i style="background:#10a37f">X</i><div><b>Codex</b><small>OpenAI · 海外</small></div><em>今天用</em><span class="run"><s></s>干活中</span></div><div class="ag td" style="--k:2"><i style="background:#d97757">C</i><div><b>Claude Code</b><small>Anthropic · 海外</small></div><em>今天用</em><span class="run"><s></s>干活中</span></div><div class="ag" style="--k:3"><i style="background:#1f1f1f">M</i><div><b>Muse</b><small></small></div><span class="run"><s></s>干活中</span></div></div></div>
+<section class="frame light" id="f3" data-pos="5000,-100,1,-2.5" data-steps="1" data-lv="PART 2 · 选车指南" data-hud="light"
+ data-note="电池和自动驾驶，都有哪些牌子？①电池（大模型）：今天演示用两块最顶的——GPT-5.6 和 Claude Opus 5.5；国内也有 DeepSeek、通义千问、Kimi、豆包，中文好、便宜。按 →②自动驾驶（Agent）：Codex、Claude、WorkBuddy、Cherry Studio、Muse、Kelivo……这些 App 都能聊天，也能拨到自动驾驶，差别是开得稳不稳。最后说一句电费：海外的能力最强，但要海外账号、按美元算；国内的注册就能用，大多免费或便宜。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>选车指南</div><div class="h1" style="margin-top:22px">电池和自动驾驶，<span class="mark">都有哪些牌子</span></div></div>
+  <div class="abs gc g-bat" style="--lc:#FF7A45"><div class="gt"><i>🔋</i><div><b>电池</b><small>大模型 · 决定多聪明</small></div></div>
+    <div class="pls"><div class="pl td"><b>GPT-5.6</b><small>Sol · Astra · OpenAI</small><span class="wh">海外</span><em>今天用</em></div><div class="pl td"><b>Claude Opus 5.5</b><small>Anthropic</small><span class="wh">海外</span><em>今天用</em></div></div><div class="mini"><span>Gemini<u>海外</u></span><span>DeepSeek<u>国内</u></span><span>通义千问<u>国内</u></span><span>Kimi<u>国内</u></span><span>豆包<u>国内</u></span><span>GLM<u>国内</u></span></div></div>
+  <div class="abs gc g-auto" style="--lc:#9B8CFF"><div class="gt"><i>🤖</i><div><b>自动驾驶</b><small>Agent · 这些 App 都能聊，也能自己干</small></div></div>
+    <div class="ags"><div class="ag" style="--k:0"><i style="background:#10a37f">X</i><div><b>Codex</b><small>OpenAI</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:1"><i style="background:#d97757">C</i><div><b>Claude</b><small>Claude Code · Anthropic</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:2"><i style="background:#2a7bff">W</i><div><b>WorkBuddy</b><small>办公干活</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:3"><i style="background:#e8435f">🍒</i><div><b>Cherry Studio</b><small>接各家电池</small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:4"><i style="background:#1f1f1f">M</i><div><b>Muse</b><small></small></div><span class="run"><s></s>能聊 · 能干活</span></div><div class="ag" style="--k:5"><i style="background:#7b61ff">K</i><div><b>Kelivo</b><small>手机上用</small></div><span class="run"><s></s>能聊 · 能干活</span></div></div></div>
   <div class="abs fuel">⚡ <b>电费（Token）</b>海外的能力最强，但要海外账号、按美元算；国内的注册就能用，大多免费或便宜。</div>
 </section>
 
-<!-- ===================== F4 CHAT MODE VS AGENT MODE ===================== -->
-<section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-steps="1" data-lv="PART 2 · 聊天模式 vs Agent 模式" data-hud="dark"
- data-note="区别不在用哪个软件，在开哪个模式。同一个 Cherry Studio，同一句话：「周日下午 2 点店里搞赛车模拟器活动，帮我安排下行程」。聊天模式：它告诉你怎么做——打开日历、建活动、列清单、做海报……剩下的还得你一步步点。按 → 拨到 Agent 模式：同一句话，它先把活拆成 3 步，然后一步一步自己做——日历建好、备忘录列好要准备的东西、朋友圈预热封面做好打开。从「它告诉你」变成「它替你干」。说完切到 Cherry Studio 现场跑一遍（提示词在「现场演示」文件夹里）。">
-  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>驾驶舱里的那个开关</div><div class="h1" style="margin-top:22px">同一个驾驶舱，<span class="y">两种开法</span></div></div>
-  <div class="abs msw"><span class="o0">💬 聊天模式</span><span class="o1">🤖 Agent 模式</span><i></i></div>
-  <div class="abs cw">
-    <div class="tb"><i></i><i></i><i></i><b>Cherry Studio</b><em class="m0">聊天</em><em class="m1">Agent</em></div>
-    <div class="u">周日下午 2 点搞赛车模拟器活动，帮我安排下</div>
-    <div class="rp" data-type data-speed="30">好的！你可以这样安排：
-① 打开「日历」，建周日 14:00 的活动，设个提醒
-② 在「备忘录」列采购清单：饮料、零食、奖品……
-③ 提前调好模拟器：方向盘、踏板、座椅
-④ 找个设计软件做张预热海报，发朋友圈</div>
-    <div class="lg">
-      <div class="pl">› 好的，我拆成 3 步来做：</div>
-      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>确认周日日期，日历建好活动</div>
-      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>想好要提前准备的，写进备忘录</div>
-      <div class="tk"><s><b class="o"></b><b class="k">✓</b></s>用无限电 logo 做朋友圈预热封面</div>
-      <div class="dn">全部完成，你看一眼就行 ✔</div>
+<!-- ===================== F4 NEWS DEMO ===================== -->
+<section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-steps="1" data-lv="PART 2 · 现场演示 ②" data-hud="dark"
+ data-note="刚才说了，好的自动驾驶，中途要停好几站也不迷路。我们来试一个“好几站”的：我看到一篇政策和宏观经济的新闻，想知道它对我们明年数码这块有什么影响。以前：自己读、自己查原文、自己想、再自己做 PPT，半天没了。按 → 交给它：它先把新闻读完、分清哪些是事实哪些是判断，再去官方原文核对数据，找出跟数码有关的变化，结合我们的业务给出明年的方向，最后直接做成新的一章，加进刚才那份数码 PPT。来，打开给大家看。（切到数据片 HTML）">
+  <div class="abs hd"><div class="eyebrow"><b>PART 2</b>现场演示 ② · 试试“好几站”</div><div class="h1" style="margin-top:22px">给一篇新闻，它跑完<span class="y">好几站</span></div></div>
+  <div class="abs agw" id="f4agw">
+    <div class="tb"><i></i><i></i><i></i><b>AI Agent</b><em>GPT-5.6</em></div>
+    <div class="bd">
+      <div class="u">这是一篇政策 / 宏观经济新闻。结合它分析一下，我们明年数码这块会有哪些变化、该往哪个方向走，给我几条思路，再加进刚才那份数码 PPT 里。<br><span class="att">📰 新闻链接</span></div>
+      <div class="r1"><div class="pl">› 好的，这一路我分 5 站：</div>
+        <div class="tk" style="--n:0"><s><b class="o"></b><b class="k">✓</b></s>读完新闻，分清哪些是事实、哪些是判断</div><div class="tk" style="--n:1"><s><b class="o"></b><b class="k">✓</b></s>去官方原文，核对关键数据</div><div class="tk" style="--n:2"><s><b class="o"></b><b class="k">✓</b></s>找出跟数码有关的变化</div><div class="tk" style="--n:3"><s><b class="o"></b><b class="k">✓</b></s>结合我们的业务，给出明年方向</div><div class="tk" style="--n:4"><s><b class="o"></b><b class="k">✓</b></s>做成新的一章，加进刚才那份 PPT</div>
+        <div class="fo" style="--n:5">📄 2026 → 2027 数码二手 · 行业数据片.html<em>✓ 加好了</em></div></div>
     </div>
   </div>
   <div class="abs rt0">
-    <div class="big">它<span class="y">告诉你</span>怎么做，<br>剩下的你自己点。</div>
-    <div class="todo"><span>👆 打开日历</span><span>👆 建活动</span><span>👆 设提醒</span><span>👆 列清单</span><span>👆 调设备</span><span>👆 做海报</span><span>👆 发朋友圈</span></div>
-    <div class="nx">同一句话，拨一下开关 <b>→</b></div>
+    <div class="news"><b>📰 一篇政策 / 宏观新闻</b><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div>
+    <div class="big">以前：自己读、自己查、<br>自己想、自己做 PPT——<br><span class="y">半天没了。</span></div>
+    <div class="nx">交给它，一句话 <b>→</b></div>
   </div>
   <div class="abs rt1">
-    <div class="big"><span>它<span class="y">拆好任务</span>，一步步做完。</span><em class="live">● LIVE 现场演示</em></div>
-    <div class="desk">
-      <div class="mb"><b></b><span>访达</span><span>文件</span><span>编辑</span><em>周日 14:00</em></div>
-      <div class="aw cal" style="--i:1;left:20px;top:50px"><div class="at"><i></i><i></i><i></i>日历</div>
-        <div class="cb"><div class="dy"><small>周日</small><b>🏎️</b></div><div class="ev"><b>14:00 赛车模拟器体验赛</b><span>📍 无限电 GAME CLUB</span><span>⏰ 提前 1 小时提醒</span></div></div></div>
-      <div class="aw note" style="--i:2;left:20px;top:250px"><div class="at"><i></i><i></i><i></i>备忘录</div>
-        <div class="nb"><b>赛车活动 · 准备清单</b><span>调试方向盘、踏板、座椅</span><span>计时排行榜</span><span>冠军奖品 + 参与小礼品</span><span>饮料、零食</span><span>拍照打卡位</span></div></div>
-      <div class="aw saf" style="--i:3;left:430px;top:60px"><div class="at"><i></i><i></i><i></i><span class="url">朋友圈预热封面.html</span></div>
-        <div class="sb"><img data-src="assets/logo_light.webp" alt=""><em>SUN 14:00</em><b>极速<br>挑战赛</b><small>赛车模拟器 · 无限电 GAME CLUB</small><i class="flag"></i></div></div>
-    </div>
+    <div class="big">它一站站跑完，<span class="y">还给你思路</span>。<em class="live2">● LIVE</em></div>
+    <div class="pc"><img data-src="assets/wb_v3.webp" alt=""><span class="cap">新的一章 · 2026 → 2027 数码二手数据片</span></div>
+    <div class="dirs"><b>它给的方向</b><span>客户预算与换机选择</span><span>回收服务规范化</span><span>进口成本与库存风险</span><span>优先保证现金回收</span></div>
   </div>
-  <div class="bot bob" data-bot="front"><img data-src="assets/robot_front.webp" alt=""></div>
 </section>
 
 <!-- ===================== F5 HUB ===================== -->
@@ -1179,9 +1140,9 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 </section>
 
 <!-- ===================== F6 PERSONAS ===================== -->
-<section class="frame light" id="f6" data-pos="-350,2650,1,-3" data-lv="PART 4 · 换成你" data-hud="light"
- data-note="换成在座的各位，也都有一件可以交给它的事。注意：不是问它问题，是交给它一件完整的事，它把成品交回来。可以请对应行业的朋友说说，自己最想交出去的是哪件事。">
-  <div class="abs hd"><div class="eyebrow"><b>PART 4</b>换成你，也一样</div><div class="h1" style="margin-top:22px">不是问它问题，是<span class="mark">交给它一件事</span></div></div>
+<section class="frame light" id="f6" data-pos="-350,2650,1,-3" data-lv="PART 5 · 换成你" data-hud="light"
+ data-note="刚才大家都玩了一把。其实换成在座的各位，各行各业都有一件可以交给它的事。注意：不是问它问题，是交给它一件完整的事，它把成品交回来。可以请对应行业的朋友说说，自己最想交出去的是哪件事。按 →，我们拉远看看今天走过的这一路。">
+  <div class="abs hd"><div class="eyebrow"><b>PART 5</b>换成你，也一样</div><div class="h1" style="margin-top:22px">不是问它问题，是<span class="mark">交给它一件事</span></div></div>
   <div class="abs grid">
     <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18M4 9v11h16V9M9 20v-6h6v6"/></svg></div><h4>开店的老板</h4></div><q>双十二做一套活动：海报、朋友圈文案、报名小页面全出好</q><div class="out"><em>交付 →</em><span>海报</span><span>文案</span><span>报名页</span></div></div>
     <div class="pc"><div class="top"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/></svg></div><h4>美妆造型 · 理发</h4></div><q>用顾客照片生成 3 款发型效果图，做成对比卡发给她</q><div class="out"><em>交付 →</em><span>效果图</span><span>对比卡</span></div></div>
@@ -1193,10 +1154,10 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 </section>
 
 <!-- ===================== F7 BOSS ===================== -->
-<section class="frame dark" id="f7" data-pos="-150,5050,1,2" data-lv="PART 5 · BOSS 关" data-hud="dark"
+<section class="frame dark" id="f7" data-pos="-150,5050,1,2" data-lv="PART 4 · BOSS 关" data-hud="dark"
  data-note="看了这么多，该大家上手了。6 个玩法：修图、出海报、照片变手办、做 PPT、做小工具，还有你自己的难题。每个都是一句话开局，几分钟出结果。点卡片能看到具体怎么说，可以直接照着用。谁先来？举手的先上。（做 PPT 最耗时，可以先开跑，最后回来看成品）">
   <div class="floor"></div>
-  <div class="abs hd"><div class="eyebrow"><b>PART 5</b>BOSS 关 · 今天的重头戏</div><br><div class="boss" data-t="大家一起玩">大家一起玩</div><div class="sub">一句话开局，几分钟出结果 · 点卡片看玩法</div></div>
+  <div class="abs hd"><div class="eyebrow"><b>PART 4</b>BOSS 关 · 今天的重头戏</div><br><div class="boss" data-t="大家一起玩">大家一起玩</div><div class="sub">一句话开局，几分钟出结果 · 点卡片看玩法</div></div>
   <div class="abs modes">
     <div class="mode" data-mode="0"><div class="no">01</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/></svg></div><h4>一键修图</h4><p>换背景、去路人、老照片修复上色</p><div class="who">👥 美业 · 摄影 · 所有人</div><div class="lv">难度 <i>★☆☆</i></div><span class="go">START ▶</span></div>
     <div class="mode" data-mode="1"><div class="no">02</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h4>3 分钟出海报</h4><p>报出你的活动，海报和朋友圈文案一起出</p><div class="who">👥 开店 · 餐饮 · 健身</div><div class="lv">难度 <i>★☆☆</i></div><span class="go">START ▶</span></div>
@@ -1238,7 +1199,7 @@ Momo
 
 <!-- ===================== F10 END ===================== -->
 <section class="frame dark" id="f10" data-pos="5100,5000,1,0" data-lv="SEE YOU" data-hud="none"
- data-note="收尾：把重复的事交给 AI，把时间留给更重要的事。我们每月一期，问问大家下期想聊什么。再按一次 →，镜头会拉远，看看今天走过的一整条路。">
+ data-note="收尾：别问它问题，交给它任务。把重复的事交给 AI，把时间留给更重要的事。我们每月一期，问问大家下期想聊什么。最后，按 → 抽小礼物！">
   <div class="floor"></div><div class="beam"></div>
   <img class="abs logo" data-src="assets/logo_light.webp" alt="">
   <div class="abs msg"><h2>把重复的事交给 AI，</h2><h2>把时间留给<span class="y">更重要的事</span>。</h2></div>
@@ -1324,7 +1285,7 @@ document.querySelectorAll('.frame').forEach(el=>{
 // nested frames: corner radius in their own units so that it matches the portal (14px in parent units)
 
 // the journey line that links every top-level slide
-(()=>{const ids=['f0','f2','f3','f4','f5','f6','f7','f8','f10'];const pts=ids.map(id=>camOf(F[id]).C);
+(()=>{const ids=['f0','f2','f3','f4','f5','f7','f6','f10','f8'];const pts=ids.map(id=>camOf(F[id]).C);
   const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);const x0=Math.min(...xs)-200,y0=Math.min(...ys)-200,w=Math.max(...xs)-x0+200,h=Math.max(...ys)-y0+200;
   let d='M'+pts[0].join(' ');for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const mx=(a[0]+b[0])/2;d+=` C${mx} ${a[1]} ${mx} ${b[1]} ${b[0]} ${b[1]}`;}
   const NS='http://www.w3.org/2000/svg';const sv=document.createElementNS(NS,'svg');
@@ -1411,7 +1372,7 @@ function fly(A,B,opt,done){
 }
 
 /* ---------- stops & steps ---------- */
-const STOPS=['f0','f1','f2','f3','f4','f5','z1','z2','z3','j1','j5','j2','j3','j4','f6','f7','f8','f10','ov'];
+const STOPS=['f0','f1','f2','f3','f4','f5','z1','z2','z3','j1','j5','j2','j3','j4','f7','f6','ov','f10','f8'];
 let si=-1,step=0,camNow=null;
 const camFor=id=>id==='ov'?camOverview():camOf(F[id]);
 function setStep(n){
@@ -1721,7 +1682,7 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','PageDown',' ','Enter','ArrowDown'].includes(k)){e.preventDefault();if(modal.classList.contains('show')){closeModal();return;}next();}
   else if(['ArrowLeft','PageUp','Backspace','ArrowUp'].includes(k)){e.preventDefault();prev();}
   else if(k==='Home')go(0);else if(k==='End')go(N-1);
-  else if(k==='o'||k==='O'){go(si===N-1?0:N-1);}
+  else if(k==='o'||k==='O'){const ov=STOPS.indexOf('ov');go(si===ov?0:ov);}
   else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
   else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('show');
   else if(k==='q'||k==='Q')openCheckin();
