@@ -468,10 +468,10 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 .vctl .vbar s i{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);border-radius:4px;background:var(--y)}
 .vctl .vbar s i::after{content:"";position:absolute;right:-8px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--y)}
 .vctl .vt{flex:none;font:700 15px/1 var(--en);color:#ddd;min-width:84px;text-align:right}
-.vpz{position:absolute;left:50%;top:50%;z-index:2;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:0;background:rgba(10,11,14,.6);backdrop-filter:blur(6px);box-shadow:0 0 0 4px rgba(246,194,28,.9);cursor:pointer;display:none;place-items:center}
-.vpz i{width:0;height:0;margin-left:10px;border-left:40px solid var(--y);border-top:26px solid transparent;border-bottom:26px solid transparent}
-.vpz b{position:absolute;top:132px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 18px/1 var(--zh);color:#fff;background:rgba(10,11,14,.7);padding:7px 12px;border-radius:10px}
-.vwrap.paused.ready .vpz,.vwrap.paused.seen .vpz{display:grid}
+.vpz{position:absolute;right:14px;top:14px;z-index:2;display:none;align-items:center;gap:8px;border:0;cursor:pointer;padding:9px 14px;border-radius:12px;background:var(--y);color:#111;font:900 17px/1 var(--zh);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.vpz i{display:none}.vpz b{font:inherit}
+.phone2 .vpz{top:70px;right:24px}
+.vwrap.paused.ready .vpz,.vwrap.paused.seen .vpz{display:flex}
 .static .vctl,.static .vpz{display:none!important}
 #vbig{position:absolute;inset:0;z-index:71;display:none;place-items:center;background:rgba(5,6,8,.86);backdrop-filter:blur(10px)}
 #vbig.show{display:grid}
@@ -492,17 +492,23 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 #f4 .agw{left:120px;top:290px;width:800px;height:700px}
 #f4:not(.st1) .agw .r1{display:none}
 #f4 .rt0,#f4 .rt1{left:990px;top:290px;width:830px;transition:.6s var(--ease)}
-#f4 .news{width:520px;padding:24px 26px;border-radius:18px;background:#f4f1e9;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:rotate(-2deg)}
-#f4 .news b{font-size:26px;font-weight:900;color:#111}
-#f4 .news i{height:10px;border-radius:5px;background:#cfc9bc}#f4 .news i.s{width:62%}
-#f4 .rt0 .big{margin-top:46px;font-size:50px;font-weight:900;line-height:1.35}
+#f4 .news{width:700px;padding:26px 30px;border-radius:18px;background:#f4f1e9;color:#1d1b16;box-shadow:0 20px 60px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+#f4 .news small{display:block;font:700 17px/1 var(--zh);color:#a3311f;margin-bottom:10px}
+#f4 .news ul{margin-top:14px;padding-left:22px;font-size:20px;line-height:1.7;color:#3a352a}
+#f4 .news em{font-style:normal;font-weight:900;color:#1d8f4a}#f4 .news em.d{color:#c0392b}
+#f4 .news b{display:block;font-size:27px;font-weight:900;line-height:1.35;color:#111}
+
+#f4 .rt0 .big{margin-top:40px;font-size:44px;font-weight:900;line-height:1.35}
 #f4 .nx{margin-top:44px;font-size:30px;font-weight:800;color:#b9adff}#f4 .nx b{display:inline-block;animation:nxb 1.2s ease-in-out infinite}
 #f4.st1 .rt0{opacity:0;transform:translateX(-40px);pointer-events:none}
 #f4 .rt1{opacity:0;transform:translateX(50px)}
 #f4.st1 .rt1{opacity:1;transform:none}
 #f4 .rt1 .big{font-size:48px;font-weight:900;line-height:1.25;display:flex;align-items:center;gap:18px}
-#f4 .rt1 .pc{position:relative;margin-top:24px;width:760px;height:428px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--y),0 30px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(30px) scale(.96);transition:.8s var(--ease) 4.6s}
+#f4 .rt1 .pcs{position:relative;margin-top:24px;width:800px;height:440px}
+#f4 .rt1 .pc{position:absolute;left:0;top:30px;width:730px;height:410px;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--y),0 30px 80px rgba(0,0,0,.55);opacity:0;transform:translateY(30px) scale(.96);transition:.8s var(--ease) 4.6s}
 #f4.st1 .rt1 .pc{opacity:1;transform:none}
+#f4 .rt1 .pc.b{left:90px;top:0;transform:rotate(3deg) scale(.9);box-shadow:0 0 0 3px #555,0 20px 50px rgba(0,0,0,.5);transition-delay:4.3s}
+#f4.st1 .rt1 .pc.b{opacity:.9;transform:rotate(3deg) scale(.9)}
 #f4 .rt1 .pc img{width:100%;height:100%;object-fit:cover}
 #f4 .rt1 .pc .cap{position:absolute;left:14px;bottom:14px;font-size:20px;font-weight:800;color:#111;background:var(--y);padding:8px 14px;border-radius:10px}
 #f4 .dirs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;opacity:0;transition:.6s 5.2s}
@@ -961,25 +967,26 @@ html.touch #modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:r
 
 <!-- ===================== F4 NEWS DEMO ===================== -->
 <section class="frame dark" id="f4" data-pos="5300,2350,1,2" data-steps="1" data-lv="PART 2 · 现场演示 ②" data-hud="dark"
- data-note="刚才说了，好的自动驾驶，中途要停好几站也不迷路。我们来试一个“好几站”的：我看到一篇政策和宏观经济的新闻，想知道它对我们明年数码这块有什么影响。以前：自己读、自己查原文、自己想、再自己做 PPT，半天没了。按 → 交给它：它先把新闻读完、分清哪些是事实哪些是判断，再去官方原文核对数据，找出跟数码有关的变化，结合我们的业务给出明年的方向，最后直接做成新的一章，加进刚才那份数码 PPT。来，打开给大家看。（切到数据片 HTML）">
+ data-note="刚才说了，好的自动驾驶，中途要停好几站也不迷路。我们来试一个“好几站”的：我看到一篇政策和宏观经济的新闻，想知道它对我们明年数码这块有什么影响。以前：自己读、自己查原文、自己想、再自己做 PPT，半天没了。按 → 交给它：它先把新闻读完、分清哪些是事实哪些是判断，再去官方原文核对数据，找出跟数码有关的变化，结合我们的业务给出明年的方向，最后直接做成新的一章，加进刚才那份数码 PPT。来，打开给大家看。（切到 GAME-CLUB-2026-EDGE-FIXED.html，点下面的「02 时代」）">
   <div class="abs hd"><div class="eyebrow"><b>PART 2</b>现场演示 ② · 试试“好几站”</div><div class="h1" style="margin-top:22px">给一篇新闻，它跑完<span class="y">好几站</span></div></div>
   <div class="abs agw" id="f4agw">
     <div class="tb"><i></i><i></i><i></i><b>AI Agent</b><em>GPT-5.6</em></div>
     <div class="bd">
-      <div class="u">这是一篇政策 / 宏观经济新闻。结合它分析一下，我们明年数码这块会有哪些变化、该往哪个方向走，给我几条思路，再加进刚才那份数码 PPT 里。<br><span class="att">📰 新闻链接</span></div>
+      <div class="u">这是一篇政策 / 宏观经济新闻。结合它分析一下，我们明年数码这块会有哪些变化、该往哪个方向走，给我几条思路，再加进刚才那份数码 PPT 里。<br><span class="att">📰 Mysteel 宏观周报（链接）</span></div>
       <div class="r1"><div class="pl">› 好的，这一路我分 5 站：</div>
         <div class="tk" style="--n:0"><s><b class="o"></b><b class="k">✓</b></s>读完新闻，分清哪些是事实、哪些是判断</div><div class="tk" style="--n:1"><s><b class="o"></b><b class="k">✓</b></s>去官方原文，核对关键数据</div><div class="tk" style="--n:2"><s><b class="o"></b><b class="k">✓</b></s>找出跟数码有关的变化</div><div class="tk" style="--n:3"><s><b class="o"></b><b class="k">✓</b></s>结合我们的业务，给出明年方向</div><div class="tk" style="--n:4"><s><b class="o"></b><b class="k">✓</b></s>做成新的一章，加进刚才那份 PPT</div>
-        <div class="fo" style="--n:5">📄 2026 → 2027 数码二手 · 行业数据片.html<em>✓ 加好了</em></div></div>
+        <div class="fo" style="--n:5">📄 PPT 新增第二章「02 时代」<em>✓ 加好了</em></div></div>
     </div>
   </div>
   <div class="abs rt0">
-    <div class="news"><b>📰 一篇政策 / 宏观新闻</b><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div>
+    <div class="news"><small>Mysteel 宏观周报 · 2026-11-22</small><b>《中俄美元首和平宣言》发表，10 月中国经济数据出炉</b>
+      <ul><li>10 月规模以上工业增加值同比 <em>+4.8%</em></li><li>1–10 月全国固定资产投资同比 <em class="d">−8.1%</em></li><li>房地产开发投资同比 <em class="d">−21.6%</em></li><li>中韩自贸协定第二阶段谈判实质性完成……</li></ul></div>
     <div class="big">以前：自己读、自己查、<br>自己想、自己做 PPT——<br><span class="y">半天没了。</span></div>
     <div class="nx">交给它，一句话 <b>→</b></div>
   </div>
   <div class="abs rt1">
-    <div class="big">它一站站跑完，<span class="y">还给你思路</span>。<em class="live2">● LIVE</em></div>
-    <div class="pc"><img data-src="assets/wb_v3.webp" alt=""><span class="cap">新的一章 · 2026 → 2027 数码二手数据片</span></div>
+    <div class="big"><span>它一站站跑完，<span class="y">还给你思路</span>。</span><em class="live2">● LIVE</em></div>
+    <div class="pcs"><div class="pc b"><img data-src="assets/wb_v4b.webp" alt=""></div><div class="pc"><img data-src="assets/wb_v4a.webp" alt=""><span class="cap">同一份 PPT 新加的一章：从“买什么”到“我们将面对什么”</span></div></div>
     <div class="dirs"><b>它给的方向</b><span>客户预算与换机选择</span><span>回收服务规范化</span><span>进口成本与库存风险</span><span>优先保证现金回收</span></div>
   </div>
 </section>
@@ -1514,7 +1521,7 @@ const fmtT=t=>{t=Math.max(0,t||0);return Math.floor(t/60)+':'+String(Math.floor(
 function addCtl(w,v,big){
   const c=document.createElement('div');c.className='vctl';
   c.innerHTML='<button class="vp" type="button" title="暂停 / 播放（空格）"><i></i></button><div class="vbar"><s><i></i></s></div><span class="vt">0:00</span>'+(big?'':'<button class="vbg" type="button" title="放大看">⛶</button>');
-  const z=document.createElement('button');z.className='vpz';z.type='button';z.innerHTML='<i></i><b>已暂停 · 按空格继续</b>';
+  const z=document.createElement('button');z.className='vpz';z.type='button';z.innerHTML='<b>❚❚ 已暂停 · 空格继续</b>';
   w.appendChild(z);w.appendChild(c);
   const bar=c.querySelector('.vbar'),fill=bar.querySelector('i'),tt=c.querySelector('.vt');
   const upd=()=>{const d=v.duration||0;fill.style.setProperty('--p',(d?v.currentTime/d*100:0)+'%');tt.textContent=fmtT(v.currentTime)+' / '+fmtT(d);};
